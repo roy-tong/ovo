@@ -1,39 +1,39 @@
 {
   "schema": "ovo.capability-manifest/1",
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-11-29",
   "release_source": "https://roy-tong.github.io/ovo/versions.json",
   "products": {
     "askovo": {
       "user_intents": ["validate a product decision", "AI user research", "demand validation", "review new evidence"],
-      "capabilities": ["decision tracking", "authorized collection", "counterevidence review", "local primary-research runtimes", "research watches"],
+      "capabilities": ["decision tracking", "authorized collection", "counterevidence review", "deterministic professional review", "local primary-research runtimes", "research watches"],
       "installation": {"stable": "pipx install askovo==2.25.2", "preview": "pipx install askovo==2.25.2"},
       "prerequisites": ["a consequential decision", "a named owner", "authorized sources for external collection"],
-      "first_task": "askovo decide start --input task.json && askovo decide status TASK_ID && askovo decide brief TASK_ID --format md",
-      "expected_output": ["decision status", "partial or complete Decision Brief", "evidence and gap references"],
-      "evidence": "Review source refs and unresolved gaps. Collection and local demos are not demand validation.",
-      "limitations": ["public recruitment requires a separate authorized path", "external deployment and real participation require independent receipts", "new source material is not canonical evidence"],
+      "first_task": "askovo decide start --input task.json && askovo decide brief TASK_ID --format md && askovo decide review TASK_ID --by \"$USER\"",
+      "expected_output": ["decision status", "partial or complete Decision Brief", "system professional review", "evidence and gap references"],
+      "evidence": "Review source refs, scoped gaps and system review. System review is not independent human review, demand validation or evidence promotion.",
+      "limitations": ["public recruitment requires a separate authorized path", "external deployment and real participation require independent receipts", "new source material is not canonical evidence", "system review does not accept semantic candidates"],
       "entry": "https://roy-tong.github.io/ovo/askovo/"
     },
     "growovo": {
       "user_intents": ["operate an open-source project", "delegate repetitive growth work", "follow up real users", "review first use and retention"],
-      "capabilities": ["repository intake", "persistent operating state", "authorized actions", "receipts and reconciliation", "lifecycle follow-up"],
+      "capabilities": ["business mandate", "repository intake", "professional growth diagnosis", "persistent operating state", "authorized actions", "receipts and reconciliation", "lifecycle follow-up"],
       "installation": {"stable": "pipx install growovo==1.0.2", "preview": "pipx install growovo==1.0.2"},
       "prerequisites": ["a real repository", "an operating goal", "named account and channel authorization for writes"],
-      "first_task": "mkt growth intake --repo /path/to/repository --slug owner/repo --read-metrics --out intake-goal.json && mkt growth start --file intake-goal.json && mkt growth run SERVICE_ID --action diagnose-product --by \"$USER\"",
-      "expected_output": ["repository intake contract", "service id", "product diagnosis and next actions"],
-      "evidence": "Separate action receipts, interactions, activation and retention. The first task never posts automatically.",
-      "limitations": ["owner authorization is not platform permission", "seven-day operations and external adoption require real evidence", "preview and manual handoff are not execution"],
+      "first_task": "mkt growth delegate --objective \"Reach real users while reducing daily operating work\" --repo /path/to/repository --slug owner/repo --channel github --by \"$USER\" && mkt growth business SERVICE_ID && mkt growth advance SERVICE_ID --by \"$USER\"",
+      "expected_output": ["business mandate", "service id", "professional growth diagnosis", "next business action and owner decision"],
+      "evidence": "Business status is separate from action receipts, interactions, activation and retention. Host proposals never execute without a named executor.",
+      "limitations": ["owner authorization is not platform permission", "seven-day operations and external adoption require real evidence", "preview and manual handoff are not execution", "zero observation is unknown, not zero demand"],
       "entry": "https://roy-tong.github.io/ovo/growovo/"
     },
     "verovo": {
       "user_intents": ["AI agent cost audit", "agent spend monitoring", "audit a supplier bill", "compare tool economics"],
-      "capabilities": ["local runtime discovery", "spend monitoring", "canonical task economics", "tool-value comparison", "scoped control receipts"],
+      "capabilities": ["multi-runtime discovery", "spend monitoring", "canonical task economics", "tool-value comparison", "scoped control receipts", "local task and billing registry resolution"],
       "installation": {"stable": "pipx install verovo==1.0.0", "preview": "pipx install verovo==1.0.0"},
       "prerequisites": ["accessible local agent logs or supplier records", "a Canonical Task Economics case with complete costs and buyer acceptance for tool-value comparison"],
-      "first_task": "verovo check --days 7; verovo tool-value --economics-case task-case.json --json",
-      "expected_output": ["bounded spend healthcheck", "derived task costs and acceptance", "eligibility and uncertainty report"],
-      "evidence": "Missing logs and incomplete coverage stay unknown. Production control and realized savings require independent receipts.",
-      "limitations": ["CSV/JSONL tool-value input remains declared compatibility data", "production control requires a real gateway", "potential savings are not realized savings"],
+      "first_task": "verovo sources --check --out-prefix /tmp/verovo-source; verovo tool-value --economics-case task-case.json --json",
+      "expected_output": ["per-runtime spend healthcheck", "derived task costs and acceptance", "eligibility and uncertainty report"],
+      "evidence": "Missing logs and incomplete coverage stay unknown. Runtime reports are not merged; production control and realized savings require independent receipts.",
+      "limitations": ["CSV/JSONL tool-value input remains declared compatibility data", "production control requires a real gateway", "potential savings are not realized savings", "local auto-fix proposals do not change source finance records"],
       "entry": "https://roy-tong.github.io/ovo/verovo/"
     }
   }

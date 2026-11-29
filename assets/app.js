@@ -44,6 +44,101 @@ document.querySelectorAll('.simulation').forEach((demo) => {
   }));
 });
 
+const delegation = document.querySelector('.delegation-builder');
+if (delegation) {
+  const english = document.documentElement.lang === 'en';
+  const services = english ? {
+    askovo: {
+      name: 'Askovo',
+      goal: 'Decide whether a product direction is worth pursuing and return an executable product plan.',
+      acceptance: 'Real demand, counterevidence, product boundaries and next development actions.'
+    },
+    growovo: {
+      name: 'Growovo',
+      goal: 'Reach real users while reducing the owner’s daily operating work.',
+      acceptance: 'Record real interactions, first use, retention and decisions that need the owner.'
+    },
+    verovo: {
+      name: 'Verovo',
+      goal: 'Find and resolve unusual AI spend, then improve return on investment.',
+      acceptance: 'Deliver confirmed charges, billing differences, optimization experiments and open items.'
+    }
+  } : {
+    askovo: {
+      name: 'Askovo',
+      goal: '判断一个产品方向是否值得投入，并给出可执行的产品方案。',
+      acceptance: '得到真实需求、反例、产品边界和下一步研发建议。'
+    },
+    growovo: {
+      name: 'Growovo',
+      goal: '持续获得真实用户，并减少负责人每天指挥运营的时间。',
+      acceptance: '记录真实互动、首次使用、留存和需要负责人决定的事项。'
+    },
+    verovo: {
+      name: 'Verovo',
+      goal: '发现并解决 AI 使用中的费用异常，提高投入产出。',
+      acceptance: '交付已确认费用、账单差异、优化实验和仍未核清的事项。'
+    }
+  };
+  const modes = english ? {
+    immediate: ['One task', 'Deliver the result and open items after this defined task.'],
+    target: ['Goal managed', 'Keep working within authorization, budget and deadline until the goal is met, resources run out, or the goal is shown to be infeasible.'],
+    ongoing: ['Long-running', 'Carry an ongoing business responsibility and report results and owner decisions on the agreed cadence.']
+  } : {
+    immediate: ['即时任务', '完成本次明确业务后交付结果和未决事项。'],
+    target: ['目标托管', '在授权、预算和期限内持续推进，达到目标、资源耗尽或确认不可行时交付诊断。'],
+    ongoing: ['长期托管', '持续承担一项业务职责，按约定周期汇报结果和需要负责人决定的事项。']
+  };
+  const serviceButtons = delegation.querySelectorAll('[data-delegate-service]');
+  const modeButtons = delegation.querySelectorAll('[data-delegate-mode]');
+  const prompt = document.getElementById('delegate-prompt');
+  const modeLabel = document.getElementById('delegate-mode-label');
+  const hint = document.getElementById('delegate-hint');
+  const copy = document.getElementById('delegate-copy');
+  let service = 'askovo';
+  let mode = 'immediate';
+  function renderDelegation() {
+    const selected = services[service];
+    const selectedMode = modes[mode];
+    const text = english ? `OVO business delegation
+Product: ${selected.name}
+Goal: ${selected.goal}
+Mode: ${selectedMode[0]}. ${selectedMode[1]}
+Success: ${selected.acceptance}
+Constraints: Use existing authorized material first; resolve ordinary problems yourself; label unsupported conclusions as hypotheses; never invent demand, growth, savings or external adoption; escalate only material business decisions.` : `OVO 业务委托
+产品：${selected.name}
+目标：${selected.goal}
+委托方式：${selectedMode[0]}。${selectedMode[1]}
+成功标准：${selected.acceptance}
+约束：先使用已有授权资料；普通问题自行解决；没有证据的判断标为假设；不虚构需求、增长、节省或外部采用；重大经营决定再请求确认。`;
+    prompt.textContent = text;
+    copy.dataset.copy = text;
+    modeLabel.textContent = selectedMode[0];
+    serviceButtons.forEach((button) => button.setAttribute(
+      'aria-pressed', String(button.dataset.delegateService === service)));
+    modeButtons.forEach((button) => button.setAttribute(
+      'aria-pressed', String(button.dataset.delegateMode === mode)));
+    hint.textContent = (english ? {
+      askovo: 'For a clear product question that needs real research judgment and an executable plan.',
+      growovo: 'For teams that need continuous acquisition, user follow-up or less daily operating work.',
+      verovo: 'For teams using several AI tools that need to verify charges and improve return on investment.'
+    } : {
+      askovo: '适合已经有一个明确产品问题、希望拿回研究判断和可执行方案的场景。',
+      growovo: '适合需要持续获客、跟进用户或减少日常运营劳动的产品团队。',
+      verovo: '适合同时使用多个 AI 工具、希望核清费用并改善投入产出的团队。'
+    })[service];
+  }
+  serviceButtons.forEach((button) => button.addEventListener('click', () => {
+    service = button.dataset.delegateService;
+    renderDelegation();
+  }));
+  modeButtons.forEach((button) => button.addEventListener('click', () => {
+    mode = button.dataset.delegateMode;
+    renderDelegation();
+  }));
+  renderDelegation();
+}
+
 async function copyText(value) {
   if (navigator.clipboard && window.isSecureContext) {
     try {

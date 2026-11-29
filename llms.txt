@@ -1,22 +1,22 @@
 # OVO
 
-让 Agent 交付真实工作，而不只是建议。三个独立开源产品，可单独安装，也可由宿主 Agent 按需组合。你带来真实任务，OVO 提供数据、服务、执行和可复核的结果。
+Do more than you know how to do. 把产品研究、增长运营和 AI 经济管理交给专业服务。三个独立开源产品，可单独安装，也可由宿主 Agent 按需组合；用户只提出业务目标、提供必要授权并验收结果。
 
-OVO lets general agents deliver real work, not just prompts. Each product can be installed independently or composed by a host agent. Bring a real task; OVO supplies data, services, execution and inspectable results.
+OVO is AI-native professional services for product research, growth operations and AI economics. Each product can be installed independently or composed by a host agent. Bring a business outcome; OVO diagnoses, executes, resolves ordinary problems and returns an inspectable result.
 
 ## 产品、版本与入口 / Products, releases and entry points
 
-- **Askovo**：在研发之前找出真实需求、替代方案与反证，让产品决定有外部证据和复审入口。Stable `2.25.0`；Preview `2.25.1rc3`。
+- **Askovo**：在研发之前找出真实需求、替代方案与反证，让产品决定有外部证据、系统专业复核和复审入口。Stable `2.25.2`；Preview `2.25.2`。
   Find real demand, alternatives and counterevidence before you build, with an evidence-backed decision you can reopen.
   Product entry: https://roy-tong.github.io/ovo/askovo/ and https://roy-tong.github.io/ovo/askovo/en.html
   Repository: https://github.com/roy-tong/Askovo
 
-- **Growovo**：在授权范围内持续处理机会、回复、跟进和结果回读，让发布之后的工作持续发生。Stable `0.23.0`；Preview `0.23.1rc3`。
+- **Growovo**：一句话建立长期增长委托，在授权范围内诊断瓶颈、处理机会、回复、跟进和结果回读。Stable `1.0.2`；Preview `1.0.2`。
   Keep opportunity screening, replies, follow-up and result readback moving inside clear authorization.
   Product entry: https://roy-tong.github.io/ovo/growovo/ and https://roy-tong.github.io/ovo/growovo/en.html
   Repository: https://github.com/roy-tong/Growovo
 
-- **Verovo**：从调用记录和账单中发现重复、异常与低效环节，把费用对应到具体任务和合格结果。Stable `0.20.0`；Preview `0.20.1rc4`。
+- **Verovo**：自动发现 Codex、Claude 等本地运行时，从调用记录和账单中发现重复、异常与低效环节，把费用对应到具体任务和合格结果。Stable `1.0.0`；Preview `1.0.0`。
   Find duplicates, anomalies and inefficient work in usage logs and supplier bills, then connect charges to tasks and accepted outcomes.
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html
   Repository: https://github.com/roy-tong/Verovo
@@ -57,8 +57,8 @@ verovo review --sample<!--/OVO:verovo-preview-->
 
 也可以让 Agent 先试用 / Or let your agent try first:
 
-> 安装并运行 OVO 的本地 Demo。告诉我它交付了什么、证据保存在哪里，以及哪些结果仍无法确认。
-> Install and run OVO’s local demo. Tell me what it delivered, where the evidence is stored, and which results remain unconfirmed.
+> 选择与我的业务最接近的一项 OVO 专业服务。先复述目标、成功标准和授权边界，再自行诊断和执行。普通问题由你解决；只有新增预算、重大承诺或目标不可行时才询问我。最后交付已完成成果、未决事项和下一步。
+> Choose the OVO professional service closest to my business. Restate the goal, success criteria and authorization boundary, then diagnose and execute. Resolve ordinary problems yourself; ask me only for new budget, material commitments or an infeasible goal. Finish with the achieved result, open items and next step.
 
 ## 第一项真实任务 / First real tasks
 
@@ -67,15 +67,16 @@ verovo review --sample<!--/OVO:verovo-preview-->
 askovo decide start --input task.json
 askovo decide status TASK_ID
 askovo decide brief TASK_ID --format md
+askovo decide review TASK_ID --by "$USER"
 
 # Growovo: read a real repository; this never posts automatically
-mkt growth intake --repo /path/to/repository \
-  --slug owner/repo --read-metrics --out intake-goal.json
-mkt growth start --file intake-goal.json
-mkt growth run SERVICE_ID --action diagnose-product --by "$USER"
+mkt growth delegate --objective "Reach real users while reducing daily operating work" \
+  --repo /path/to/repository --slug owner/repo --channel github --by "$USER"
+mkt growth business SERVICE_ID
+mkt growth advance SERVICE_ID --by "$USER"
 
 # Verovo: discover local agent logs and compare eligible task records
-verovo check --days 7
+verovo sources --check --out-prefix /tmp/verovo-source
 verovo tool-value --economics-case task-case.json --json
 ```
 
