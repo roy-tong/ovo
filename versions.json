@@ -1,24 +1,24 @@
 {
   "schema": "ovo.release-channels/1",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-29",
   "products": {
     "askovo": {
-      "stable": "2.25.2",
-      "preview": "2.25.2",
+      "stable": "2.26.0",
+      "preview": "2.26.0",
       "package": "askovo",
       "command": "askovo",
       "demo": "askovo demo"
     },
     "growovo": {
-      "stable": "1.0.2",
-      "preview": "1.0.2",
+      "stable": "1.1.0",
+      "preview": "1.1.0",
       "package": "growovo",
       "command": "mkt",
       "demo": "mkt demo"
     },
     "verovo": {
-      "stable": "1.0.0",
-      "preview": "1.0.0",
+      "stable": "1.1.0",
+      "preview": "1.1.0",
       "package": "verovo",
       "command": "verovo",
       "demo": "verovo review --sample"
