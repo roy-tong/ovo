@@ -8,7 +8,7 @@
     "askovo": {
       "user_intents": ["validate a product decision", "AI user research", "demand validation", "review new evidence"],
       "capabilities": ["decision tracking", "authorized collection", "counterevidence review", "deterministic professional review", "local primary-research runtimes", "research watches"],
-      "installation": {"stable": "pipx install askovo==2.26.0", "preview": "pipx install askovo==2.26.0"},
+      "installation": {"stable": "pipx install askovo==2.26.1", "preview": "pipx install askovo==2.26.1"},
       "prerequisites": ["a consequential decision", "a named owner", "authorized sources for external collection"],
       "first_task": "askovo decide start --input task.json && askovo decide brief TASK_ID --format md && askovo decide review TASK_ID --by \"$USER\"",
       "expected_output": ["decision status", "partial or complete Decision Brief", "system professional review", "evidence and gap references"],
@@ -19,7 +19,7 @@
     "growovo": {
       "user_intents": ["operate an open-source project", "delegate repetitive growth work", "follow up real users", "review first use and retention"],
       "capabilities": ["business mandate", "repository intake", "professional growth diagnosis", "persistent operating state", "authorized actions", "receipts and reconciliation", "lifecycle follow-up"],
-      "installation": {"stable": "pipx install growovo==1.1.0", "preview": "pipx install growovo==1.1.0"},
+      "installation": {"stable": "pipx install growovo==1.1.1", "preview": "pipx install growovo==1.1.1"},
       "prerequisites": ["a real repository", "an operating goal", "named account and channel authorization for writes"],
       "first_task": "mkt growth delegate --objective \"Reach real users while reducing daily operating work\" --repo /path/to/repository --slug owner/repo --channel github --by \"$USER\" && mkt growth business SERVICE_ID && mkt growth advance SERVICE_ID --by \"$USER\"",
       "expected_output": ["business mandate", "service id", "professional growth diagnosis", "next business action and owner decision"],
@@ -30,7 +30,7 @@
     "verovo": {
       "user_intents": ["measure agent task economics", "AI agent cost audit", "agent spend monitoring", "audit a supplier bill", "compare tool economics"],
       "capabilities": ["task-linked execution evidence", "multi-runtime discovery", "spend monitoring", "canonical task economics", "tool-value comparison", "scoped control receipts", "local task and billing registry resolution"],
-      "installation": {"stable": "pipx install verovo==1.1.0", "preview": "pipx install verovo==1.1.0"},
+      "installation": {"stable": "pipx install verovo==1.1.1", "preview": "pipx install verovo==1.1.1"},
       "prerequisites": ["accessible local agent logs or supplier records", "a Canonical Task Economics case with complete costs and buyer acceptance for tool-value comparison"],
       "first_task": "verovo sources --check --out-prefix /tmp/verovo-source; verovo tool-value --economics-case task-case.json --json",
       "expected_output": ["per-runtime spend healthcheck", "derived task costs and acceptance", "eligibility and uncertainty report"],
