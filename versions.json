@@ -3,22 +3,22 @@
   "updated_at": "2026-11-29",
   "products": {
     "askovo": {
-      "stable": "2.26.0",
-      "preview": "2.26.0",
+      "stable": "2.26.1",
+      "preview": "2.26.1",
       "package": "askovo",
       "command": "askovo",
       "demo": "askovo demo"
     },
     "growovo": {
-      "stable": "1.1.0",
-      "preview": "1.1.0",
+      "stable": "1.1.1",
+      "preview": "1.1.1",
       "package": "growovo",
       "command": "mkt",
       "demo": "mkt demo"
     },
     "verovo": {
-      "stable": "1.1.0",
-      "preview": "1.1.0",
+      "stable": "1.1.1",
+      "preview": "1.1.1",
       "package": "verovo",
       "command": "verovo",
       "demo": "verovo review --sample"
