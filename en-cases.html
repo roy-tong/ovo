@@ -18,7 +18,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><div class="frame nav"><a class="brand" href="en.html" aria-label="OVO">ovo</a><nav><a href="en.html#products">Products</a><a href="en-cases.html" aria-current="page">Cases & demos</a><a href="en-journal.html">Journal</a></nav><div class="nav-end"><a class="language" href="cases.html">中文</a><a class="pill" href="en-start.html">Get started ↗</a></div></div></header>
+  <header><div class="frame nav"><a class="brand" href="en.html" aria-label="OVO">ovo</a><nav><a href="en.html#products">Products</a><a href="en-cases.html" aria-current="page">Cases & demos</a><a href="en-journal.html">Journal</a><a href="en-about.html">About</a></nav><div class="nav-end"><a class="language" href="cases.html">中文</a><a class="pill" href="en-start.html">Get started ↗</a></div></div></header>
 
   <main id="main"><div class="frame inner">
     <div class="page-title"><div class="kicker">REAL WORK, INSPECTABLE RESULTS</div><h1>See the results before you try</h1><p>Three public records and three replayable demos. See how the products change real work, then explore the mechanisms with synthetic data.</p></div>
@@ -50,6 +50,34 @@
       </div>
       <div class="demo"><div class="kicker">DEMO / SAMPLE DATA</div><h3>Economic verification: deduplicate before calculating value</h3><p>Three rows share a message ID and each reports 100 tokens. Summing rows gives 300 tokens.</p><div class="simulation"><div class="sim-controls"><span>Choose blocks per response</span><div><button type="button" data-result="Row sum: 100 tokens. Unique message: 100 tokens. Duplicate count: 0 tokens." aria-pressed="false">1</button><button type="button" data-result="Row sum: 200 tokens. Unique message: 100 tokens. Duplicate count: 100 tokens." aria-pressed="false">2</button><button type="button" data-result="Row sum: 300 tokens. Unique message: 100 tokens. Duplicate count: 200 tokens." aria-pressed="true">3</button></div></div><output aria-live="polite">Row sum: 300 tokens. Unique message: 100 tokens. Duplicate count: 200 tokens.</output></div><noscript><details><summary>Recount by message ID</summary><p>3 rows → 1 unique message → 100 tokens. The original total included 200 duplicate tokens. A supplier bill is needed to verify charges.</p></details></noscript><a class="line-link" href="https://roy-tong.github.io/Verovo/examples/replayable-period.html">Open the full product example ↗</a></div>
     </article>
+
+    <section class="frame section" id="flagship">
+      <div class="section-title"><div class="kicker">FLAGSHIP END-TO-END CASES</div><h2>Three end-to-end flagship cases</h2><p>Not feature demos: complete business cycles with real input, execution, inspectable results and open boundaries. Cases update as real delivery happens; vision never poses as current capability.</p></div>
+      <article class="product tone-0" id="flagship-askovo">
+        <div class="product-name"><span class="dot"></span>Askovo<small>Real demand validation</small></div>
+        <div><h3>From product hypothesis to an executable plan</h3><p>A real product question enters research: collection, counterevidence, demand validation and product definition, ending in a plan and validation backlog a team can execute. Conclusions and evidence boundaries stay separate.</p><dl><dt>Real input</dt><dd>A product decision + existing material</dd><dt>Business result</dt><dd>Decision Brief + product plan + validation backlog</dd><dt>Current boundary</dt><dd>Real participant recruitment requires separate authorization</dd></dl><div class="links"><a href="https://github.com/roy-tong/Askovo">Explore Askovo ↗</a></div></div>
+      </article>
+      <article class="product tone-1" id="flagship-growovo">
+        <div class="product-name"><span class="dot"></span>Growovo<small>Real growth operations</small></div>
+        <div><h3>A week of operations, from authorized execution to business review</h3><p>Give the product, the goal and channel authorization. The system screens opportunities, replies, follows up and reads back results; sends, interactions, first use and reuse are recorded separately, and unknown outcomes are never retried.</p><dl><dt>Real input</dt><dd>Product + operating goal + channel authorization</dd><dt>Business result</dt><dd>Operating record + real interactions + next step</dd><dt>Current boundary</dt><dd>Seven-day managed operations and external first use still to validate</dd></dl><div class="links"><a href="https://github.com/roy-tong/Growovo">Explore Growovo ↗</a></div></div>
+      </article>
+      <article class="product tone-2" id="flagship-verovo">
+        <div class="product-name"><span class="dot"></span>Verovo<small>Real AI spend verification</small></div>
+        <div><h3>One billing period, from spend healthcheck to an economic decision</h3><p>Discover every local agent runtime, analyze spend and anomalies per runtime, keep confirmed, estimated and unresolved amounts separate, then decide whether a tool or workflow is worth optimizing.</p><dl><dt>Real input</dt><dd>Local agent logs + supplier bill</dd><dt>Business result</dt><dd>Spend verification + exception handling + optimization advice</dd><dt>Current boundary</dt><dd>Real supplier periods and disputes still to connect</dd></dl><div class="links"><a href="https://github.com/roy-tong/Verovo">Explore Verovo ↗</a></div></div>
+      </article>
+    </section>
+
+    <section class="frame section" id="collaboration">
+      <div class="section-title"><div class="kicker">OVO ECOSYSTEM</div><h2>Cross-product collaboration</h2><p>Each product creates value independently first; collaboration stays business-level and lightweight, not a unified platform.</p></div>
+      <div class="collaboration-flow">
+        <div><strong>Askovo</strong><span>Find what is worth building</span></div>
+        <div class="arrow">→</div>
+        <div><strong>Growovo</strong><span>Bring the product to real users</span></div>
+        <div class="arrow">→</div>
+        <div><strong>Verovo</strong><span>Verify the economics of each accepted result</span></div>
+      </div>
+      <p class="collaboration-note">One real business chain: research judgment → growth execution → economic review. The three products work independently or compose through a host agent.</p>
+    </section>
   </div></main>
 
   <footer><div class="frame foot"><a class="brand" href="en.html">ovo</a><span>MIT · Open source</span><div><a href="https://github.com/roy-tong/Askovo">Askovo ↗</a> <a href="https://github.com/roy-tong/Growovo">Growovo ↗</a> <a href="https://github.com/roy-tong/Verovo">Verovo ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>

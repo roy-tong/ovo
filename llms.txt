@@ -1,8 +1,10 @@
 # OVO
 
-Do more than you know how to do. 把产品研究、增长运营和 AI 经济管理交给专业服务。三个独立开源产品，可单独安装，也可由宿主 Agent 按需组合；用户只提出业务目标、提供必要授权并验收结果。
+Beyond Assistance. Deliver Outcomes. 不止于辅助，交付业务结果。把产品研究、增长运营和 AI 经济管理交给专业服务。三个独立开源产品，可单独安装，也可由宿主 Agent 按需组合；用户只提出业务目标、提供必要授权并验收结果。
 
 OVO is AI-native professional services for product research, growth operations and AI economics. Each product can be installed independently or composed by a host agent. Bring a business outcome; OVO diagnoses, executes, resolves ordinary problems and returns an inspectable result.
+
+Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and https://roy-tong.github.io/ovo/en-about.html (en)
 
 ## 产品、版本与入口 / Products, releases and entry points
 
