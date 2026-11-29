@@ -14,7 +14,7 @@ root = Path(sys.argv[1]).resolve()
 products = ("askovo", "growovo", "verovo")
 pages = (
     {"index.html", "en.html"}
-    | {p + n + ".html" for p in ("", "en-") for n in ("cases", "journal", "start")}
+    | {p + n + ".html" for p in ("", "en-") for n in ("cases", "journal", "start", "about")}
     | {product + "/" + page for product in products for page in ("index.html", "en.html")}
 )
 allowed = pages | {

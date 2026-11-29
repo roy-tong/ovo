@@ -2,6 +2,8 @@
   "schema": "ovo.capability-manifest/1",
   "updated_at": "2026-11-29",
   "release_source": "https://roy-tong.github.io/ovo/versions.json",
+  "positioning": "AI-native professional services. Beyond Assistance. Deliver Outcomes.",
+  "about": {"zh": "https://roy-tong.github.io/ovo/about.html", "en": "https://roy-tong.github.io/ovo/en-about.html"},
   "products": {
     "askovo": {
       "user_intents": ["validate a product decision", "AI user research", "demand validation", "review new evidence"],

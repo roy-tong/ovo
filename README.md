@@ -1,6 +1,6 @@
 # OVO
 
-**Do more than you know how to do.** 把产品研究、增长运营和 AI 经济管理交给专业服务，只验收业务结果。三个独立开源产品：
+**Beyond Assistance. Deliver Outcomes.** 不止于辅助，交付业务结果。把产品研究、增长运营和 AI 经济管理交给专业服务，只验收业务结果。三个独立开源产品：
 
 | 产品 | 你会得到什么 |
 | --- | --- |
@@ -30,7 +30,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## OVO in English
 
-**Do more than you know how to do.** Delegate product research, growth operations and AI economics, then review the business result. Three independent open-source products:
+**Beyond Assistance. Deliver Outcomes.** Delegate product research, growth operations and AI economics, then review the business result. Three independent open-source products:
 
 | Product | What you get |
 | --- | --- |
