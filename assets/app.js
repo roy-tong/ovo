@@ -55,12 +55,12 @@ if (delegation) {
     },
     growovo: {
       name: 'Growovo',
-      goal: 'Reach real users while reducing the owner’s daily operating work.',
+      goal: 'Find real users and grow adoption while reducing the owner’s daily operating work.',
       acceptance: 'Record real interactions, first use, retention and decisions that need the owner.'
     },
     verovo: {
       name: 'Verovo',
-      goal: 'Find and resolve unusual AI spend, then improve return on investment.',
+      goal: 'Know what the agents cost and deliver: audit AI spend and improve return on investment.',
       acceptance: 'Deliver confirmed charges, billing differences, optimization experiments and open items.'
     }
   } : {
@@ -71,12 +71,12 @@ if (delegation) {
     },
     growovo: {
       name: 'Growovo',
-      goal: '持续获得真实用户，并减少负责人每天指挥运营的时间。',
+      goal: '找到真正的用户、推动产品增长，并减少负责人每天指挥运营的时间。',
       acceptance: '记录真实互动、首次使用、留存和需要负责人决定的事项。'
     },
     verovo: {
       name: 'Verovo',
-      goal: '发现并解决 AI 使用中的费用异常，提高投入产出。',
+      goal: '知道 Agent 花了多少钱、又交付了什么：核验费用异常并改善投入产出。',
       acceptance: '交付已确认费用、账单差异、优化实验和仍未核清的事项。'
     }
   };

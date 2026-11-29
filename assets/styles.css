@@ -193,3 +193,6 @@ button.line-link{background:transparent;border:0;padding:0;color:inherit}
 @media (max-width: 760px) {
   .delegation-steps { grid-template-columns: 1fr; }
 }
+
+/* Hero positioning note. */
+.hero-note { margin-top: 14px; color: var(--secondary); font-size: 14px; line-height: 1.7; }
