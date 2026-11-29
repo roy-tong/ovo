@@ -18,8 +18,8 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Product entry: https://roy-tong.github.io/ovo/growovo/ and https://roy-tong.github.io/ovo/growovo/en.html
   Repository: https://github.com/roy-tong/Growovo
 
-- **Verovo**：自动发现 Codex、Claude 等本地运行时，从调用记录和账单中发现重复、异常与低效环节，把费用对应到具体任务和合格结果。Stable `1.0.0`；Preview `1.0.0`。
-  Find duplicates, anomalies and inefficient work in usage logs and supplier bills, then connect charges to tasks and accepted outcomes.
+- **Verovo**：从一项任务出发，自动发现 Codex、Claude 等本地运行时，连接工具选择、执行尝试、业务操作、供应商费用和验收结果，核清费用、度量行为并比较工具价值。Stable `1.0.0`；Preview `1.0.0`。
+  Give every agent task an economic record: discover local runtimes, connect tool choices, attempts, operations, supplier charges and accepted outcomes, then audit the money, measure the behavior and compare tool value.
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html
   Repository: https://github.com/roy-tong/Verovo
 
@@ -35,26 +35,26 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 ## Stable 安装 / Stable installation
 
-<!--OVO:askovo-stable-->pipx install askovo==2.25.2
+<!--OVO:askovo-stable-->pipx install askovo==2.26.0
 askovo demo<!--/OVO:askovo-stable-->
 
-<!--OVO:growovo-stable-->pipx install growovo==1.0.2
+<!--OVO:growovo-stable-->pipx install growovo==1.1.0
 mkt demo<!--/OVO:growovo-stable-->
 
-<!--OVO:verovo-stable-->pipx install verovo==1.0.0
+<!--OVO:verovo-stable-->pipx install verovo==1.1.0
 verovo review --sample<!--/OVO:verovo-stable-->
 
 ## Preview 安装 / Prerelease installation
 
 Preview 只用于验收预发行能力，不与 Stable 的能力承诺混用。Use Preview only to evaluate prerelease capabilities.
 
-<!--OVO:askovo-preview-->pipx install askovo==2.25.2
+<!--OVO:askovo-preview-->pipx install askovo==2.26.0
 askovo demo<!--/OVO:askovo-preview-->
 
-<!--OVO:growovo-preview-->pipx install growovo==1.0.2
+<!--OVO:growovo-preview-->pipx install growovo==1.1.0
 mkt demo<!--/OVO:growovo-preview-->
 
-<!--OVO:verovo-preview-->pipx install verovo==1.0.0
+<!--OVO:verovo-preview-->pipx install verovo==1.1.0
 verovo review --sample<!--/OVO:verovo-preview-->
 
 也可以让 Agent 先试用 / Or let your agent try first:

@@ -1,4 +1,78 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verovo · 独立经济核验</title><meta name="description" content="自动检查本机 Agent 使用记录，归集真实任务成本，核验工具优化是否值得采用。"><link rel="canonical" href="https://roy-tong.github.io/ovo/verovo/"><link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/verovo/"><link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/verovo/en.html"><link rel="stylesheet" href="/ovo/assets/styles.css"><script defer src="/ovo/assets/app.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header><div class="frame nav"><a class="brand" href="/ovo/">ovo</a><nav><a href="/ovo/verovo/">Verovo</a><a href="/ovo/cases.html">案例</a><a href="/ovo/start.html">开始使用</a></nav><div class="nav-end"><a class="language" href="en.html">EN</a></div></div></header><main id="main"><div class="frame inner"><div class="page-title"><div class="kicker">VEROVO · INDEPENDENT ECONOMIC INTELLIGENCE</div><h1>发现费用异常，更要知道优化是否值得。</h1><p>面向开发者、AI 团队、财务和采购。连接 Agent 日志、供应商记录和独立验收结果，区分估算费用、确认账单、控制覆盖、潜在节省与实际节省。</p></div><article class="quick tone-2"><div><h2>第一项真实任务</h2><p>自动发现本机可访问的 Agent 日志；有真实任务记录后，按统一验收与成本合同比较工具，覆盖不完整时保持未知。</p><a class="line-link" href="https://github.com/roy-tong/Verovo">源码与完整文档 ↗</a></div><div class="terminal"><div class="kicker">REAL TASK</div><pre><code>verovo check --days 7
-verovo tool-value --economics-case task-case.json --json</code></pre><div class="kicker">STABLE</div><!--VERSION:verovo-stable--><pre><code>pipx install verovo==1.0.0
-verovo review --sample</code></pre><!--/VERSION:verovo-stable--><div class="kicker">PREVIEW</div><!--VERSION:verovo-preview--><pre><code>pipx install verovo==1.0.0
-verovo review --sample</code></pre><!--/VERSION:verovo-preview--><p class="sample-output">没有日志会明确报告。生产控制和实际节省需要独立回读及后续费用覆盖。</p></div></article></div></main><footer><div class="frame foot"><a class="brand" href="/ovo/">ovo</a><span><a href="/ovo/askovo/">Askovo</a> · <a href="/ovo/growovo/">Growovo</a> · <a href="https://x.com/elliwoodtong">X ↗</a> · <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></span></div></footer></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verovo · 让每一项 Agent 任务都有可复核的经济记录</title>
+  <meta name="description" content="Verovo 从买方任务出发，连接工具选择、执行尝试、供应商费用和验收结果：核清费用、度量行为、判断下一项任务该交给谁。">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/verovo/">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/verovo/">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/verovo/en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Verovo · 让每一项 Agent 任务都有可复核的经济记录">
+  <meta property="og:description" content="核清费用，度量行为，判断价值。开源、可重放、从一项真实任务开始。">
+  <meta property="og:url" content="https://roy-tong.github.io/ovo/verovo/">
+  <meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/ovo/assets/styles.css">
+  <script defer src="/ovo/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header><div class="frame nav"><a class="brand" href="/ovo/" aria-label="OVO 首页">ovo</a><nav aria-label="产品导航"><a href="/ovo/verovo/" aria-current="page">Verovo</a><a href="/ovo/cases.html">案例</a><a href="/ovo/start.html">开始使用</a></nav><div class="nav-end"><a class="language" href="en.html" lang="en">EN</a></div></div></header>
+
+  <main id="main"><div class="frame inner">
+    <div class="page-title">
+      <div class="kicker">VEROVO · AGENT ECONOMIC MEASUREMENT</div>
+      <h1>让每一项 Agent 任务，<br>都有可复核的经济记录。</h1>
+      <p>Verovo 从买方任务出发，连接工具选择、执行尝试、业务操作、供应商费用和独立验收结果。你可以核清这笔钱该不该付，看清工具实际承担了什么，再决定下一项同类任务交给谁。</p>
+      <div class="links"><a class="line-link" href="#start">运行离线样例 ↓</a><a class="line-link" href="https://roy-tong.github.io/Verovo/examples/replayable-period.html">查看可重放账期 ↗</a><a class="line-link" href="https://github.com/roy-tong/Verovo">GitHub 源码 ↗</a></div>
+    </div>
+
+    <section class="section" aria-labelledby="layers">
+      <div class="section-title"><h2 id="layers">一项任务，回答三个经济问题。</h2></div>
+      <article class="product tone-2">
+        <div class="product-name"><span class="dot"></span>核清费用<small>AUDIT THE MONEY</small></div>
+        <div><h3>这笔钱该付、该挂起，还是该补证？</h3><p>按供应商自己的计费规则重算支持范围内的收费，找出重复、异常和越权支出。每一行都保留来源、证据状态和下一步，不把账单正确与业务合理混为一谈。</p></div>
+        <dl><dt>你会得到</dt><dd>逐行应付与差额、待补证项、处置建议、预算与停止回执核验</dd></dl>
+      </article>
+      <article class="product tone-2">
+        <div class="product-name"><span class="dot"></span>度量行为<small>MEASURE THE BEHAVIOR</small></div>
+        <div><h3>从任务到账单，中间到底发生了什么？</h3><p>当前先把任务、运行、工具决策、尝试和业务操作连起来，分别报告参与次数、末轮位置、响应错误和任务验收。下一步再接通适用、召回、实际呈现和选择来源，定位发现链在哪里断开。</p></div>
+        <dl><dt>当前可交付</dt><dd>任务成本与覆盖、重试和操作归属、异常记录、每个已验收成功任务的成本</dd><dt>下一步建设</dt><dd>发现—呈现—选择诊断；不可见字段保持不可观察</dd></dl>
+      </article>
+      <article class="product tone-2">
+        <div class="product-name"><span class="dot"></span>判断价值<small>ATTRIBUTE THE VALUE</small></div>
+        <div><h3>下一项同类任务，还值得选它吗？</h3><p>在同一任务集和验收标准下比较成本、通过率、质量与返工。需要判断增量时，用受控干预把「被选择」和「有效果」分开；证据不足时保留无法判断。</p></div>
+        <dl><dt>你会得到</dt><dd>可比任务分析、受控本地实验、统计区间、保留或替换的复核依据</dd></dl>
+      </article>
+    </section>
+
+    <article class="quick tone-2" aria-labelledby="chain">
+      <div><h2 id="chain">不是一张更大的看板，<br>是一条可以重放的证据链。</h2><p>当软件开始代表人做经济决策，平台提供的用量和账单之外，还需要一份买方可以独立复核的任务记录。同一项任务贯穿执行、财务和验收。估算费用、平台用量、实际账单和已验收结果各自保留口径；缺少的记录不会被补成零。</p><p>买方最后留下的不是一份孤立的分析，而是一项真实决定：付款、挂起、补证、换工具，或维持现状。</p></div>
+      <div class="terminal"><div class="kicker">ONE TASK / ONE EVIDENCE CHAIN</div><pre><code>Task
+  → Decision / Candidate Set
+  → Selection
+  → Operation → Attempt → Result
+  → Charge
+  → Accepted Outcome
+  → Next Decision</code></pre><p class="sample-output">财务正确性、控制有效性、交付验收和经济价值分别得出结论。</p></div>
+    </article>
+
+    <article class="quick tone-2" aria-labelledby="status">
+      <div><h2 id="status">今天就能运行。</h2><p>本机 Runtime 发现、持续费用监测、异常记录、独立买方复核、逐行处置、任务经济性、受控本地实验和 Proof 重放已经开源。</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/docs/feature-status.md">查看功能状态 ↗</a></div>
+      <div><h2>下一步用真实任务验证。</h2><p>接入一个 Harness 的适用、召回、呈现和选择记录，完成一个真实供应商账期和实际买方处置，再检验受控工具干预能否改变下一次选择。长期再把多个账期连成工具组合视图，观察复用、替换、任务扩张和供应商集中度；复用本身不解释为忠诚。</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/docs/development-plan.zh-CN.md">阅读研发计划 ↗</a></div>
+    </article>
+
+    <article class="quick tone-2" id="start" aria-labelledby="first-task">
+      <div><h2 id="first-task">先跑一个样例，<br>再带来一项真实任务。</h2><p>离线样例不需要上传数据。准备好本机 Agent 记录后，可以从一次费用检查开始；有同一批任务的成本和验收记录后，再比较工具。</p><a class="line-link" href="https://roy-tong.github.io/Verovo/first-look.html#contact">描述你的任务 ↗</a></div>
+      <div class="terminal"><div class="kicker">FIRST REAL TASK</div><pre><code>verovo check --days 7
+verovo tool-value --economics-case task-case.json --json</code></pre><div class="kicker">STABLE</div><!--VERSION:verovo-stable--><pre><code>pipx install verovo==1.1.0
+verovo review --sample</code></pre><!--/VERSION:verovo-stable--><div class="kicker">PREVIEW</div><!--VERSION:verovo-preview--><pre><code>pipx install verovo==1.1.0
+verovo review --sample</code></pre><!--/VERSION:verovo-preview--><p class="sample-output">离线样例使用合成数据。真实控制与增量价值需要相应的授权、干预和独立验收证据。</p></div>
+    </article>
+  </div></main>
+
+  <footer><div class="frame foot"><a class="brand" href="/ovo/" aria-label="OVO 首页">ovo</a><span><a href="/ovo/askovo/">Askovo</a> · <a href="/ovo/growovo/">Growovo</a> · <a href="https://x.com/elliwoodtong">X ↗</a> · <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></span></div></footer>
+</body>
+</html>

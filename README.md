@@ -6,7 +6,7 @@
 | --- | --- |
 | [Askovo](https://github.com/roy-tong/Askovo) | 真实研究证据、反证和可复审的产品决定 |
 | [Growovo](https://github.com/roy-tong/Growovo) | 授权内的持续运营、业务回执和后续行动 |
-| [Verovo](https://github.com/roy-tong/Verovo) | 独立经济事实、工具比较和优化复核 |
+| [Verovo](https://github.com/roy-tong/Verovo) | 任务级经济记录、独立账单核验与工具价值比较 |
 
 **官网**：[中文](https://roy-tong.github.io/ovo/) · [English](https://roy-tong.github.io/ovo/en.html) · [案例与 Demo](https://roy-tong.github.io/ovo/cases.html) · [不用安装先看结果](https://roy-tong.github.io/ovo/start.html)
 
@@ -36,7 +36,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 | --- | --- |
 | [Askovo](https://github.com/roy-tong/Askovo) | Real research evidence, counterevidence and reviewable product decisions |
 | [Growovo](https://github.com/roy-tong/Growovo) | Authorized continuous operations, business receipts and next actions |
-| [Verovo](https://github.com/roy-tong/Verovo) | Independent economic facts, tool comparisons and optimization review |
+| [Verovo](https://github.com/roy-tong/Verovo) | Task-level economic records, independent bill audits and tool-value comparisons |
 
 **Website**: [English](https://roy-tong.github.io/ovo/en.html) · [中文](https://roy-tong.github.io/ovo/) · [Cases & demos](https://roy-tong.github.io/ovo/en-cases.html) · [See results before installing](https://roy-tong.github.io/ovo/en-start.html)
 

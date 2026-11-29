@@ -1,4 +1,78 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verovo · Independent economic intelligence</title><meta name="description" content="Discover local agent usage, derive real task economics and verify whether an optimization is worth adopting."><link rel="canonical" href="https://roy-tong.github.io/ovo/verovo/en.html"><link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/verovo/"><link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/verovo/en.html"><link rel="stylesheet" href="/ovo/assets/styles.css"><script defer src="/ovo/assets/app.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="frame nav"><a class="brand" href="/ovo/en.html">ovo</a><nav><a href="/ovo/verovo/en.html">Verovo</a><a href="/ovo/en-cases.html">Cases</a><a href="/ovo/en-start.html">Get started</a></nav><div class="nav-end"><a class="language" href="/ovo/verovo/">中文</a></div></div></header><main id="main"><div class="frame inner"><div class="page-title"><div class="kicker">VEROVO · INDEPENDENT ECONOMIC INTELLIGENCE</div><h1>Find abnormal spend. Verify the optimization too.</h1><p>For developers, AI teams, finance and procurement. Connect agent logs, supplier records and independently accepted outcomes while keeping estimates, confirmed bills, control coverage, potential savings and realized savings separate.</p></div><article class="quick tone-2"><div><h2>Your first real task</h2><p>Discover accessible local agent logs. With real task records, compare tools under one acceptance and cost contract; incomplete coverage remains unknown.</p><a class="line-link" href="https://github.com/roy-tong/Verovo">Source & full documentation ↗</a></div><div class="terminal"><div class="kicker">REAL TASK</div><pre><code>verovo check --days 7
-verovo tool-value --economics-case task-case.json --json</code></pre><div class="kicker">STABLE</div><!--VERSION:verovo-stable--><pre><code>pipx install verovo==1.0.0
-verovo review --sample</code></pre><!--/VERSION:verovo-stable--><div class="kicker">PREVIEW</div><!--VERSION:verovo-preview--><pre><code>pipx install verovo==1.0.0
-verovo review --sample</code></pre><!--/VERSION:verovo-preview--><p class="sample-output">Missing logs are reported explicitly. Production control and realized savings need independent readback and subsequent-spend coverage.</p></div></article></div></main><footer><div class="frame foot"><a class="brand" href="/ovo/en.html">ovo</a><span><a href="/ovo/askovo/en.html">Askovo</a> · <a href="/ovo/growovo/en.html">Growovo</a> · <a href="https://x.com/elliwoodtong">X ↗</a> · <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></span></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verovo · Give every agent task an economic record</title>
+  <meta name="description" content="Verovo connects each buyer task to tool choices, attempts, operations, supplier charges and accepted outcomes: audit the money, measure the behavior and choose what deserves the next task.">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/verovo/en.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/verovo/">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/verovo/en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Verovo · Give every agent task an economic record">
+  <meta property="og:description" content="Audit the money. Measure the behavior. Attribute the value. Open source, replayable and ready for one real task.">
+  <meta property="og:url" content="https://roy-tong.github.io/ovo/verovo/en.html">
+  <meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/ovo/assets/styles.css">
+  <script defer src="/ovo/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="frame nav"><a class="brand" href="/ovo/en.html" aria-label="OVO home">ovo</a><nav aria-label="Product navigation"><a href="/ovo/verovo/en.html" aria-current="page">Verovo</a><a href="/ovo/en-cases.html">Cases</a><a href="/ovo/en-start.html">Get started</a></nav><div class="nav-end"><a class="language" href="/ovo/verovo/" lang="zh-CN">中文</a></div></div></header>
+
+  <main id="main"><div class="frame inner">
+    <div class="page-title">
+      <div class="kicker">VEROVO · AGENT ECONOMIC MEASUREMENT</div>
+      <h1>Give every agent task<br>an economic record.</h1>
+      <p>Verovo starts with the buyer’s task and connects tool choices, attempts, operations, supplier charges and independently accepted outcomes. Verify whether a charge should be paid, understand the work behind it, then decide which tool or workflow deserves the next comparable task.</p>
+      <div class="links"><a class="line-link" href="#start">Run the offline sample ↓</a><a class="line-link" href="https://roy-tong.github.io/Verovo/examples/replayable-period.html">Open a replayable period ↗</a><a class="line-link" href="https://github.com/roy-tong/Verovo">GitHub source ↗</a></div>
+    </div>
+
+    <section class="section" aria-labelledby="layers">
+      <div class="section-title"><h2 id="layers">One task. Three economic questions.</h2></div>
+      <article class="product tone-2">
+        <div class="product-name"><span class="dot"></span>Audit the money<small>FINANCIAL VERIFICATION</small></div>
+        <div><h3>Should this charge be paid, held or sent back for evidence?</h3><p>Recalculate supported charges under the supplier’s own rules. Surface duplicates, anomalies and unauthorized spend while preserving the source, evidence status and next action for every line. A correct bill and a sensible purchase remain separate questions.</p></div>
+        <dl><dt>What you get</dt><dd>Line-level charges and differences, evidence requests, spend dispositions, and budget or stop-receipt checks</dd></dl>
+      </article>
+      <article class="product tone-2">
+        <div class="product-name"><span class="dot"></span>Measure the behavior<small>BEHAVIORAL MEASUREMENT</small></div>
+        <div><h3>What happened between the task and the charge?</h3><p>Today, Verovo connects tasks, runs, tool decisions, attempts and business operations, while keeping participation, final-step position, response errors and accepted outcomes separate. Next, it will add eligibility, retrieval, actual presentation and selection source to locate breaks in the discovery chain.</p></div>
+        <dl><dt>Available now</dt><dd>Task cost and coverage, retry and operation attribution, anomaly records, and cost per verified success</dd><dt>Next to build</dt><dd>Discovery, presentation and selection diagnostics; invisible fields stay unobservable</dd></dl>
+      </article>
+      <article class="product tone-2">
+        <div class="product-name"><span class="dot"></span>Attribute the value<small>TASK-LEVEL VALUE</small></div>
+        <div><h3>Which option deserves the next comparable task?</h3><p>Compare cost, acceptance, quality and rework on the same task set and rubric. When the question is incremental value, use a controlled intervention to separate selection from effect; when the evidence cannot decide, say so.</p></div>
+        <dl><dt>What you get</dt><dd>Comparable task analysis, controlled local experiments, statistical intervals, and evidence for keeping or replacing an option</dd></dl>
+      </article>
+    </section>
+
+    <article class="quick tone-2" aria-labelledby="chain">
+      <div><h2 id="chain">Not a bigger dashboard.<br>A replayable evidence chain.</h2><p>When software makes economic decisions on someone’s behalf, platform usage and invoices need an independent, buyer-reviewable task record. One task connects execution, finance and acceptance. Estimates, platform usage, actual bills and accepted outcomes retain their own basis; missing records never become zero.</p><p>The final artifact is a real buyer decision: pay, hold, request evidence, replace a tool or keep the current setup.</p></div>
+      <div class="terminal"><div class="kicker">ONE TASK / ONE EVIDENCE CHAIN</div><pre><code>Task
+  → Decision / Candidate Set
+  → Selection
+  → Operation → Attempt → Result
+  → Charge
+  → Accepted Outcome
+  → Next Decision</code></pre><p class="sample-output">Financial correctness, control effectiveness, delivery and economic value remain separate conclusions.</p></div>
+    </article>
+
+    <article class="quick tone-2" aria-labelledby="status">
+      <div><h2 id="status">Run it today.</h2><p>Local runtime discovery, persistent spend monitoring, anomaly records, independent buyer review, line-level spend actions, task economics, controlled local experiments and proof replay are open source.</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/docs/feature-status.md">Inspect feature status ↗</a></div>
+      <div><h2>Prove the next step on real work.</h2><p>Record eligibility, retrieval, presentation and selection in one harness, complete one real supplier period with an actual buyer disposition, then test whether a controlled tool intervention changes the next choice. Over time, connect periods into a portfolio view of reuse, replacement, task expansion and supplier concentration; reuse alone does not establish loyalty.</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/docs/development-plan.md">Read the R&amp;D plan ↗</a></div>
+    </article>
+
+    <article class="quick tone-2" id="start" aria-labelledby="first-task">
+      <div><h2 id="first-task">Run the sample.<br>Then bring one real task.</h2><p>The offline sample needs no data upload. Start with a spend healthcheck when local agent records are available; compare tools once the same tasks have complete costs and buyer acceptance.</p><a class="line-link" href="https://roy-tong.github.io/Verovo/first-look.html#contact">Describe your task ↗</a></div>
+      <div class="terminal"><div class="kicker">FIRST REAL TASK</div><pre><code>verovo check --days 7
+verovo tool-value --economics-case task-case.json --json</code></pre><div class="kicker">STABLE</div><!--VERSION:verovo-stable--><pre><code>pipx install verovo==1.1.0
+verovo review --sample</code></pre><!--/VERSION:verovo-stable--><div class="kicker">PREVIEW</div><!--VERSION:verovo-preview--><pre><code>pipx install verovo==1.1.0
+verovo review --sample</code></pre><!--/VERSION:verovo-preview--><p class="sample-output">Offline samples use synthetic data. Real control and incremental value require appropriate authorization, intervention and independent acceptance evidence.</p></div>
+    </article>
+  </div></main>
+
+  <footer><div class="frame foot"><a class="brand" href="/ovo/en.html" aria-label="OVO home">ovo</a><span><a href="/ovo/askovo/en.html">Askovo</a> · <a href="/ovo/growovo/en.html">Growovo</a> · <a href="https://x.com/elliwoodtong">X ↗</a> · <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></span></div></footer>
+</body>
+</html>
