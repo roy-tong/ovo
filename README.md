@@ -1,13 +1,13 @@
 # OVO
 
-**Beyond Assistance. Deliver Outcomes.** 不止于辅助，交付业务结果。把产品研究、增长运营、内容生产和 AI 经济管理交给专业服务，只验收业务结果。四个独立开源产品：
+**Beyond Assistance. Deliver Outcomes.** 不止于辅助，交付业务结果。把产品研究、增长运营、内容与文档生产和 AI 经济管理交给专业服务，只验收业务结果。四个独立开源产品：
 
 | 产品 | 你会得到什么 |
 | --- | --- |
 | [Askovo](https://github.com/roy-tong/Askovo) | 真实研究证据、反证和可复审的产品决定 |
 | [Growovo](https://github.com/roy-tong/Growovo) | 授权内的持续运营、业务回执和后续行动 |
 | [Verovo](https://github.com/roy-tong/Verovo) | 任务级经济记录、独立账单核验与工具价值比较 |
-| [Topicovo](https://github.com/roy-tong/Topicovo) | 证据支撑的选题、大纲与平台成稿；early preview |
+| [Folovo](https://github.com/roy-tong/Folovo) | 证据支撑的选题、大纲与平台成稿；early preview |
 
 **官网**：[中文](https://roy-tong.github.io/ovo/) · [English](https://roy-tong.github.io/ovo/en.html) · [案例与 Demo](https://roy-tong.github.io/ovo/cases.html) · [不用安装先看结果](https://roy-tong.github.io/ovo/start.html)
 
@@ -15,7 +15,7 @@
 
 公共入口规则：每个公开 HTML 页脚都必须保留 X `@elliwoodtong` 与 OVO Discord 两条链接；新增顶层或产品页时一并复制。
 
-Stable：Askovo `2.26.1`、Growovo `1.4.0`、Verovo `1.1.1`；Preview 与 Stable 同版。Topicovo 处于 early preview，v0.7.1，从 Git tag 安装，尚未发布 PyPI 包。`versions.json` 仍是三个可委托产品的版本事实源，安装块由 `python3 assets/sync_versions.py` 同步；Topicovo 的版本以仓库 tag 为准。产品级入口为 `/askovo/`、`/growovo/`、`/verovo/`、`/topicovo/`，Agent 任务清单为 `agent-tools.json`。本地 Demo 使用合成数据，公开案例链接原始来源。这里展示产品机制与实际交付，不把它写成外部采用证明。
+Stable：Askovo `2.26.1`、Growovo `1.4.0`、Verovo `1.1.1`；Preview 与 Stable 同版。Folovo 处于 early preview，v0.8.0，从 Git tag 安装，尚未发布 PyPI 包。`versions.json` 仍是三个可委托产品的版本事实源，安装块由 `python3 assets/sync_versions.py` 同步；Folovo 的版本以仓库 tag 为准。产品级入口为 `/askovo/`、`/growovo/`、`/verovo/`、`/folovo/`，Agent 任务清单为 `agent-tools.json`。本地 Demo 使用合成数据，公开案例链接原始来源。这里展示产品机制与实际交付，不把它写成外部采用证明。
 
 ## 本地预览
 
@@ -38,12 +38,12 @@ python3 -m http.server 4173 --bind 127.0.0.1
 | [Askovo](https://github.com/roy-tong/Askovo) | Real research evidence, counterevidence and reviewable product decisions |
 | [Growovo](https://github.com/roy-tong/Growovo) | Authorized continuous operations, business receipts and next actions |
 | [Verovo](https://github.com/roy-tong/Verovo) | Task-level economic records, independent bill audits and tool-value comparisons |
-| [Topicovo](https://github.com/roy-tong/Topicovo) | Evidence-backed topics, outlines and platform drafts; early preview |
+| [Folovo](https://github.com/roy-tong/Folovo) | Evidence-backed topics, outlines and platform drafts; early preview |
 
 **Website**: [English](https://roy-tong.github.io/ovo/en.html) · [中文](https://roy-tong.github.io/ovo/) · [Cases & demos](https://roy-tong.github.io/ovo/en-cases.html) · [See results before installing](https://roy-tong.github.io/ovo/en-start.html)
 
 **Follow the build:** [X @elliwoodtong](https://x.com/elliwoodtong) · [Join the OVO Discord](https://discord.gg/UqrM8MCXb)
 
-Stable: Askovo `2.26.1`, Growovo `1.4.0` and Verovo `1.1.1`. Preview uses the same versions. Topicovo is in early preview at v0.7.1 and installs from its Git tag; no PyPI package yet. `versions.json` remains the release source for the three delegable products; run `python3 assets/sync_versions.py` to synchronize marked install blocks. Topicovo versioning follows its repository tags. Product entries live under `/askovo/`, `/growovo/`, `/verovo/` and `/topicovo/`; `agent-tools.json` describes real first tasks. Local demos use synthetic data and public cases link to their sources. This demonstrates product mechanisms and deliverables, not external adoption.
+Stable: Askovo `2.26.1`, Growovo `1.4.0` and Verovo `1.1.1`. Preview uses the same versions. Folovo is in early preview at v0.8.0 and installs from its Git tag; no PyPI package yet. `versions.json` remains the release source for the three delegable products; run `python3 assets/sync_versions.py` to synchronize marked install blocks. Folovo versioning follows its repository tags. Product entries live under `/askovo/`, `/growovo/`, `/verovo/` and `/folovo/`; `agent-tools.json` describes real first tasks. Local demos use synthetic data and public cases link to their sources. This demonstrates product mechanisms and deliverables, not external adoption.
 
 Run the same preview command above, then check both languages, product switching, filters, demo output, copy actions, mobile navigation and links before publishing.
