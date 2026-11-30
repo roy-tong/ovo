@@ -38,7 +38,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 <!--OVO:askovo-stable-->pipx install askovo==2.26.1
 askovo demo<!--/OVO:askovo-stable-->
 
-<!--OVO:growovo-stable-->pipx install growovo==1.3.1
+<!--OVO:growovo-stable-->pipx install growovo==1.4.0
 mkt demo<!--/OVO:growovo-stable-->
 
 <!--OVO:verovo-stable-->pipx install verovo==1.1.1
@@ -51,7 +51,7 @@ Preview 只用于验收预发行能力，不与 Stable 的能力承诺混用。U
 <!--OVO:askovo-preview-->pipx install askovo==2.26.1
 askovo demo<!--/OVO:askovo-preview-->
 
-<!--OVO:growovo-preview-->pipx install growovo==1.3.1
+<!--OVO:growovo-preview-->pipx install growovo==1.4.0
 mkt demo<!--/OVO:growovo-preview-->
 
 <!--OVO:verovo-preview-->pipx install verovo==1.1.1

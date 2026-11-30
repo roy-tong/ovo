@@ -19,7 +19,7 @@
     "growovo": {
       "user_intents": ["operate an open-source project", "delegate repetitive growth work", "follow up real users", "review first use and retention"],
       "capabilities": ["business mandate", "repository intake", "professional growth diagnosis", "persistent operating state", "authorized actions", "receipts and reconciliation", "lifecycle follow-up"],
-      "installation": {"stable": "pipx install growovo==1.3.1", "preview": "pipx install growovo==1.3.1"},
+      "installation": {"stable": "pipx install growovo==1.4.0", "preview": "pipx install growovo==1.4.0"},
       "prerequisites": ["a real repository", "an operating goal", "named account and channel authorization for writes"],
       "first_task": "mkt growth delegate --objective \"Reach real users while reducing daily operating work\" --repo /path/to/repository --slug owner/repo --channel github --by \"$USER\" && mkt growth business SERVICE_ID && mkt growth advance SERVICE_ID --by \"$USER\"",
       "expected_output": ["business mandate", "service id", "professional growth diagnosis", "next business action and owner decision"],
