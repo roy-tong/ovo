@@ -41,7 +41,7 @@
     "topicovo": {
       "user_intents": ["turn a topic into an article", "content research", "topic discovery", "platform-specific draft"],
       "capabilities": ["open input intake", "evidence ledger", "evidence gate", "short search plan", "topic and outline generation", "platform variants", "quality review", "local-first project workspace"],
-      "installation": {"preview": "pipx install \"git+https://github.com/roy-tong/Topicovo.git@v0.7.0\""},
+      "installation": {"preview": "pipx install \"git+https://github.com/roy-tong/Topicovo.git@v0.7.1\""},
       "prerequisites": ["Python 3.9+", "a host agent that can search the web", "a topic you actually want to publish"],
       "first_task": "topicovo start \"Humanoid robots are entering mass production. Is 2026 the commercialization inflection point?\" --project demo && topicovo next demo --json && topicovo search-plan demo",
       "expected_output": ["task card", "evidence ledger with gaps", "3-5 topics", "confirmed outline", "platform draft with citations", "review verdict"],
