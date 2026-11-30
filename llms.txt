@@ -1,8 +1,8 @@
-# OVO
+# OVO Lab
 
 Beyond Assistance. Deliver Outcomes. 不止于辅助，交付业务结果。把产品研究、增长运营、内容与文档和 AI 经济管理交给专业服务。四个开源产品：三个可委托，Folovo 处于 early preview。可单独安装，也可由宿主 Agent 按需组合；用户只提出业务目标、提供必要授权并验收结果。
 
-OVO is AI-native professional services for product research, growth operations and AI economics. Each product can be installed independently or composed by a host agent. Bring a business outcome; OVO diagnoses, executes, resolves ordinary problems and returns an inspectable result.
+OVO Lab is AI-native professional services for product research, growth operations and AI economics. Each product can be installed independently or composed by a host agent. Bring a business outcome; OVO Lab diagnoses, executes, resolves ordinary problems and returns an inspectable result.
 
 Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and https://roy-tong.github.io/ovo/en-about.html (en)
 
@@ -70,8 +70,8 @@ folovo --version
 
 也可以让 Agent 先试用 / Or let your agent try first:
 
-> 选择与我的业务最接近的一项 OVO 专业服务。先复述目标、成功标准和授权边界，再自行诊断和执行。普通问题由你解决；只有新增预算、重大承诺或目标不可行时才询问我。最后交付已完成成果、未决事项和下一步。
-> Choose the OVO professional service closest to my business. Restate the goal, success criteria and authorization boundary, then diagnose and execute. Resolve ordinary problems yourself; ask me only for new budget, material commitments or an infeasible goal. Finish with the achieved result, open items and next step.
+> 选择与我的业务最接近的一项 OVO Lab 专业服务。先复述目标、成功标准和授权边界，再自行诊断和执行。普通问题由你解决；只有新增预算、重大承诺或目标不可行时才询问我。最后交付已完成成果、未决事项和下一步。
+> Choose the OVO Lab professional service closest to my business. Restate the goal, success criteria and authorization boundary, then diagnose and execute. Resolve ordinary problems yourself; ask me only for new budget, material commitments or an infeasible goal. Finish with the achieved result, open items and next step.
 
 ## 第一项真实任务 / First real tasks
 
