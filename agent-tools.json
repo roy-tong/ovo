@@ -8,7 +8,7 @@
     "askovo": {
       "user_intents": ["validate a product decision", "AI user research", "demand validation", "review new evidence"],
       "capabilities": ["decision tracking", "authorized collection", "counterevidence review", "deterministic professional review", "local primary-research runtimes", "research watches"],
-      "installation": {"stable": "pipx install askovo==2.26.1", "preview": "pipx install askovo==2.26.1"},
+      "installation": {"stable": "pipx install askovo==2.27.0", "preview": "pipx install askovo==2.27.0"},
       "prerequisites": ["a consequential decision", "a named owner", "authorized sources for external collection"],
       "first_task": "askovo decide start --input task.json && askovo decide brief TASK_ID --format md && askovo decide review TASK_ID --by \"$USER\"",
       "expected_output": ["decision status", "partial or complete Decision Brief", "system professional review", "evidence and gap references"],
@@ -19,7 +19,7 @@
     "growovo": {
       "user_intents": ["operate an open-source project", "delegate repetitive growth work", "follow up real users", "review first use and retention"],
       "capabilities": ["business mandate", "repository intake", "professional growth diagnosis", "persistent operating state", "authorized actions", "receipts and reconciliation", "lifecycle follow-up"],
-      "installation": {"stable": "pipx install growovo==1.4.0", "preview": "pipx install growovo==1.4.0"},
+      "installation": {"stable": "pipx install growovo==1.5.0", "preview": "pipx install growovo==1.5.0"},
       "prerequisites": ["a real repository", "an operating goal", "named account and channel authorization for writes"],
       "first_task": "mkt growth delegate --objective \"Reach real users while reducing daily operating work\" --repo /path/to/repository --slug owner/repo --channel github --by \"$USER\" && mkt growth business SERVICE_ID && mkt growth advance SERVICE_ID --by \"$USER\"",
       "expected_output": ["business mandate", "service id", "professional growth diagnosis", "next business action and owner decision"],
@@ -41,7 +41,7 @@
     "folovo": {
       "user_intents": ["turn a topic into an article", "content research", "topic discovery", "platform-specific draft"],
       "capabilities": ["open input intake", "evidence ledger", "evidence gate", "short search plan", "topic and outline generation", "platform variants", "quality review", "local-first project workspace"],
-      "installation": {"preview": "pipx install \"git+https://github.com/roy-tong/Folovo.git@v0.8.0\""},
+      "installation": {"preview": "pipx install \"git+https://github.com/roy-tong/Folovo.git@v0.9.0\""},
       "prerequisites": ["Python 3.9+", "a host agent that can search the web", "a topic you actually want to publish"],
       "first_task": "folovo start \"Humanoid robots are entering mass production. Is 2026 the commercialization inflection point?\" --project demo && folovo next demo --json && folovo search-plan demo",
       "expected_output": ["task card", "evidence ledger with gaps", "3-5 topics", "confirmed outline", "platform draft with citations", "review verdict"],
