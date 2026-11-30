@@ -11,7 +11,7 @@ import posixpath
 import sys
 
 root = Path(sys.argv[1]).resolve()
-products = ("askovo", "growovo", "verovo")
+products = ("askovo", "growovo", "verovo", "topicovo")
 pages = (
     {"index.html", "en.html"}
     | {p + n + ".html" for p in ("", "en-") for n in ("cases", "journal", "start", "about")}
