@@ -10,8 +10,8 @@
       "demo": "askovo demo"
     },
     "growovo": {
-      "stable": "1.6.0",
-      "preview": "1.6.0",
+      "stable": "1.6.1",
+      "preview": "1.6.1",
       "package": "growovo",
       "command": "mkt",
       "demo": "mkt demo"
