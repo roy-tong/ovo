@@ -18,12 +18,13 @@ pages = (
     | {product + "/" + page for product in products for page in ("index.html", "en.html")}
 )
 allowed = pages | {
-    ".nojekyll", "LICENSE", "README.md", "llms.txt", "robots.txt", "sitemap.xml",
+    ".nojekyll", "LICENSE", "README.md", "DESIGN.md", "llms.txt", "robots.txt", "sitemap.xml",
     # 发版口径与 Agent 清单：站点自己发布，必须在清单里
     "versions.json", "agent-tools.json", "assets/sync_versions.py", "assets/check_public.py",
-    "assets/styles.css", "assets/app.js", "assets/social-preview.png",
+    "assets/app.js", "assets/ovo.css", "assets/home.js", "assets/social-preview.png",
     "assets/askovo.webp", "assets/growovo.webp", "assets/verovo.webp",
     "assets/fonts/Geist-Variable.woff2", "assets/fonts/GeistMono-Variable.woff2",
+    "assets/fonts/Archivo-Variable.woff2",
 }
 present = {p.relative_to(root).as_posix() for p in root.rglob("*")
            if not {".git", ".github"} & set(p.relative_to(root).parts)
