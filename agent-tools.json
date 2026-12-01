@@ -30,7 +30,7 @@
     "verovo": {
       "user_intents": ["measure agent task economics", "AI agent cost audit", "agent spend monitoring", "audit a supplier bill", "compare tool economics"],
       "capabilities": ["task-linked execution evidence", "multi-runtime discovery", "spend monitoring", "canonical task economics", "tool-value comparison", "scoped control receipts", "local task and billing registry resolution"],
-      "installation": {"stable": "pipx install verovo==1.3.0", "preview": "pipx install verovo==1.3.0"},
+      "installation": {"stable": "pipx install verovo==1.3.1", "preview": "pipx install verovo==1.3.1"},
       "prerequisites": ["accessible local agent logs or supplier records", "a Canonical Task Economics case with complete costs and buyer acceptance for tool-value comparison"],
       "first_task": "verovo sources --check --out-prefix /tmp/verovo-source; verovo tool-value --economics-case task-case.json --json",
       "expected_output": ["per-runtime spend healthcheck", "derived task costs and acceptance", "eligibility and uncertainty report"],
