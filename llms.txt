@@ -8,17 +8,17 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 ## 产品、版本与入口 / Products, releases and entry points
 
-- **Askovo**：在研发之前找出真实需求、替代方案与反证，让产品决定有外部证据、系统专业复核和复审入口。Stable `2.28.1`；Preview `2.28.1`。
+- **Askovo**：在研发之前找出真实需求、替代方案与反证，让产品决定有外部证据、系统专业复核和复审入口。Stable `2.29.0`；Preview `2.29.0`。
   Find real demand, alternatives and counterevidence before you build, with an evidence-backed decision you can reopen.
   Product entry: https://roy-tong.github.io/ovo/askovo/ and https://roy-tong.github.io/ovo/askovo/en.html
   Repository: https://github.com/roy-tong/Askovo
 
-- **Growovo**：一句话建立长期增长委托，在授权范围内诊断瓶颈、处理机会、回复、跟进和结果回读。Stable `1.6.1`；Preview `1.6.1`。
+- **Growovo**：一句话建立长期增长委托，在授权范围内诊断瓶颈、处理机会、回复、跟进和结果回读。Stable `1.7.1`；Preview `1.7.1`。
   Keep opportunity screening, replies, follow-up and result readback moving inside clear authorization.
   Product entry: https://roy-tong.github.io/ovo/growovo/ and https://roy-tong.github.io/ovo/growovo/en.html
   Repository: https://github.com/roy-tong/Growovo
 
-- **Verovo**：从一项任务出发，自动发现 Codex、Claude 等本地运行时，连接工具选择、执行尝试、业务操作、供应商费用和验收结果，核清费用、度量行为并比较工具价值。Stable `1.2.0`；Preview `1.2.0`。
+- **Verovo**：从一项任务出发，自动发现 Codex、Claude 等本地运行时，连接工具选择、执行尝试、业务操作、供应商费用和验收结果，核清费用、度量行为并比较工具价值。Stable `1.3.1`；Preview `1.3.1`。
   Give every agent task an economic record: discover local runtimes, connect tool choices, attempts, operations, supplier charges and accepted outcomes, then audit the money, measure the behavior and compare tool value.
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html
   Repository: https://github.com/roy-tong/Verovo
@@ -44,7 +44,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 <!--OVO:askovo-stable-->pipx install askovo==2.29.0
 askovo demo<!--/OVO:askovo-stable-->
 
-<!--OVO:growovo-stable-->pipx install growovo==1.7.0
+<!--OVO:growovo-stable-->pipx install growovo==1.7.1
 mkt demo<!--/OVO:growovo-stable-->
 
 <!--OVO:verovo-stable-->pipx install verovo==1.3.1
@@ -57,7 +57,7 @@ Preview 只用于验收预发行能力，不与 Stable 的能力承诺混用。U
 <!--OVO:askovo-preview-->pipx install askovo==2.29.0
 askovo demo<!--/OVO:askovo-preview-->
 
-<!--OVO:growovo-preview-->pipx install growovo==1.7.0
+<!--OVO:growovo-preview-->pipx install growovo==1.7.1
 mkt demo<!--/OVO:growovo-preview-->
 
 <!--OVO:verovo-preview-->pipx install verovo==1.3.1
