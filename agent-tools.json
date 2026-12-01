@@ -8,7 +8,7 @@
     "askovo": {
       "user_intents": ["validate a product decision", "AI user research", "demand validation", "review new evidence"],
       "capabilities": ["decision tracking", "authorized collection", "counterevidence review", "deterministic professional review", "local primary-research runtimes", "research watches"],
-      "installation": {"stable": "pipx install askovo==2.28.0", "preview": "pipx install askovo==2.28.0"},
+      "installation": {"stable": "pipx install askovo==2.28.1", "preview": "pipx install askovo==2.28.1"},
       "prerequisites": ["a consequential decision", "a named owner", "authorized sources for external collection"],
       "first_task": "askovo decide start --input task.json && askovo decide brief TASK_ID --format md && askovo decide review TASK_ID --by \"$USER\"",
       "expected_output": ["decision status", "partial or complete Decision Brief", "system professional review", "evidence and gap references"],

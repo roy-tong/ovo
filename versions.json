@@ -3,8 +3,8 @@
   "updated_at": "2026-12-01",
   "products": {
     "askovo": {
-      "stable": "2.28.0",
-      "preview": "2.28.0",
+      "stable": "2.28.1",
+      "preview": "2.28.1",
       "package": "askovo",
       "command": "askovo",
       "demo": "askovo demo"
