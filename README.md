@@ -15,7 +15,7 @@
 
 公共入口规则：每个公开 HTML 页脚都必须保留 X `@elliwoodtong` 与 OVO Lab Discord 两条链接；新增顶层或产品页时一并复制。
 
-Stable：Askovo `2.28.1`、Growovo `1.6.1`、Verovo `1.2.0`；Preview 与 Stable 同版。Folovo 处于 early preview，v0.10.0，从 Git tag 安装，尚未发布 PyPI 包。`versions.json` 仍是三个可委托产品的版本事实源，安装块由 `python3 assets/sync_versions.py` 同步；Folovo 的版本以仓库 tag 为准。产品级入口为 `/askovo/`、`/growovo/`、`/verovo/`、`/folovo/`，Agent 任务清单为 `agent-tools.json`。本地 Demo 使用合成数据，公开案例链接原始来源。这里展示产品机制与实际交付，不把它写成外部采用证明。
+Stable：Askovo `2.28.1`、Growovo `1.6.1`、Verovo `1.2.0`；Preview 与 Stable 同版。Folovo 处于 early preview，v0.11.0，从 Git tag 安装，尚未发布 PyPI 包。`versions.json` 仍是三个可委托产品的版本事实源，安装块由 `python3 assets/sync_versions.py` 同步；Folovo 的版本以仓库 tag 为准。产品级入口为 `/askovo/`、`/growovo/`、`/verovo/`、`/folovo/`，Agent 任务清单为 `agent-tools.json`。本地 Demo 使用合成数据，公开案例链接原始来源。这里展示产品机制与实际交付，不把它写成外部采用证明。
 
 ## 本地预览
 
@@ -26,6 +26,8 @@ python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
 发布前检查中英文文案、产品切换、案例筛选、Demo 输出、命令复制、移动导航和所有链接。
+
+全站共用一套视觉系统：`assets/ovo.css` 管首页与内页，`assets/home.js` 管首页产品切换，`assets/fonts/Archivo-Variable.woff2` 提供拉丁展示字体。规则记录在 [`DESIGN.md`](DESIGN.md)，改版面前先读它。
 
 ---
 
@@ -44,6 +46,8 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 **Follow the build:** [X @elliwoodtong](https://x.com/elliwoodtong) · [Join the OVO Lab Discord](https://discord.gg/UqrM8MCXb)
 
-Stable: Askovo `2.28.1`, Growovo `1.6.1` and Verovo `1.2.0`. Preview uses the same versions. Folovo is in early preview at v0.10.0 and installs from its Git tag; no PyPI package yet. `versions.json` remains the release source for the three delegable products; run `python3 assets/sync_versions.py` to synchronize marked install blocks. Folovo versioning follows its repository tags. Product entries live under `/askovo/`, `/growovo/`, `/verovo/` and `/folovo/`; `agent-tools.json` describes real first tasks. Local demos use synthetic data and public cases link to their sources. This demonstrates product mechanisms and deliverables, not external adoption.
+Stable: Askovo `2.28.1`, Growovo `1.6.1` and Verovo `1.2.0`. Preview uses the same versions. Folovo is in early preview at v0.11.0 and installs from its Git tag; no PyPI package yet. `versions.json` remains the release source for the three delegable products; run `python3 assets/sync_versions.py` to synchronize marked install blocks. Folovo versioning follows its repository tags. Product entries live under `/askovo/`, `/growovo/`, `/verovo/` and `/folovo/`; `agent-tools.json` describes real first tasks. Local demos use synthetic data and public cases link to their sources. This demonstrates product mechanisms and deliverables, not external adoption.
 
 Run the same preview command above, then check both languages, product switching, filters, demo output, copy actions, mobile navigation and links before publishing.
+
+The whole site shares one visual system: `assets/ovo.css` for both homepages and every inner page, `assets/home.js` for the homepage folio switch, and `assets/fonts/Archivo-Variable.woff2` for the Latin display face. The rules live in [`DESIGN.md`](DESIGN.md); read it before changing a surface.

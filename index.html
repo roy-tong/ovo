@@ -4,141 +4,380 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>不止于辅助，交付业务结果 · OVO Lab</title>
-  <meta name="description" content="OVO Lab 是 AI 原生专业服务，补上产品研究、增长运营、内容与文档生产和 AI 经济管理的专业能力缺口。你只验收业务结果、必要决策和下一步。">
+  <meta name="description" content="OVO Lab 是 AI 原生专业服务：产品研究、增长运营、内容与文档生产、AI 经济管理，在你的 Agent 里、你的授权内运行，交付可核对的结果。">
   <link rel="canonical" href="https://roy-tong.github.io/ovo/">
   <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/">
   <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/en.html">
   <meta property="og:title" content="不止于辅助，交付业务结果 · OVO Lab">
-  <meta property="og:description" content="Beyond Assistance. Deliver Outcomes. 把产品研究、增长运营和 AI 经济管理交给专业服务，只验收业务结果。">
+  <meta property="og:description" content="四项 AI 原生专业服务，围绕产品做成之后的工作。结果连同证据一起交回。">
   <meta property="og:url" content="https://roy-tong.github.io/ovo/">
-  <meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png?v=ovo-lab">
+  <meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png?v=desk-v1">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/styles.css?v=delegate-v3">
+  <meta name="theme-color" content="#12130c">
+  <link rel="stylesheet" href="assets/ovo.css?v=site-v2">
   <script defer src="assets/app.js?v=delegate-v3"></script>
+  <script defer src="assets/home.js?v=home-v1"></script>
 </head>
 <body>
+  <!--
+  THESIS  专业服务只有交回的东西算数。首页不做「大标题 + 产品卡」，而是交一张工单、一本回执台账、一张可填写的委托单。
+  OWN-WORLD 印刷车间的纸件：冷色表单纸、墨黑、朱红印章、档案标签、发丝线、编号。中文字形走系统黑体，拉丁与数字走 Archivo，数据走 Geist Mono。
+  STORY  先看到一份真实回执，再理解四项服务，最后写一张工单。
+  FIRST VIEWPORT 两行主张横跨整宽；下方左列说明与行动，右列为带标签的交付工单，盖「样例」印章。
+  FORM  交付台，七个候选中的第 1 个。seed: manual roll（环境无 node）。
+  FINISH unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+  -->
   <a class="skip" href="#main">跳到正文</a>
-  <header><div class="frame nav"><a class="brand" href="index.html" aria-label="OVO Lab">ovo lab</a><nav><a href="index.html#products">产品</a><a href="cases.html">案例与演示</a><a href="journal.html">工程手记</a><a href="about.html">理念</a></nav><div class="nav-end"><a class="language" href="en.html">EN</a><a class="pill" href="start.html">开始使用 ↗</a></div></div></header>
+
+  <header class="topbar">
+    <div class="frame bar">
+      <a class="brand" href="index.html" aria-label="OVO Lab 首页">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="14.2" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M10.4 13.4 16 21 21.6 13.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="wordmark">ovo lab</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#products">产品</a>
+        <a href="#proof">交付记录</a>
+        <a href="journal.html">工程手记</a>
+        <a href="about.html">理念</a>
+      </nav>
+      <div class="bar-end">
+        <a class="lang" href="en.html" hreflang="en" lang="en">EN</a>
+        <a class="btn btn-paper btn-sm" href="start.html">开始使用</a>
+      </div>
+    </div>
+  </header>
 
   <main id="main">
-    <section class="cover"><div class="frame hero">
-      <div class="intro">
-        <div class="eyebrow"><i></i> OVO LAB / AI-NATIVE PROFESSIONAL SERVICES</div>
-        <h1>不止于辅助，<br>交付<em>业务结果。</em></h1>
-        <p>产品研究、增长运营、内容与文档、AI 经济管理。把超出自身专业边界的业务工作交给专业服务：可委托的由 OVO Lab 执行，早期的先在 Agent 里用；你只处理必要授权和重大经营决定。</p>
-        <p class="hero-note">Coding Agent 帮你创造产品，OVO Lab 帮你解决围绕产品的经营问题。</p>
-        <a class="primary" href="#delegate">选择要交出去的工作 ↓</a>
-        <a class="quiet" href="cases.html">先看实际交付结果 ↗</a>
-      </div>
-      <div class="task-preview">
-        <div class="preview-choices" role="group" aria-label="选择产品示例">
-          <button type="button" data-select="0" aria-pressed="true" aria-controls="preview-askovo">Askovo<span>研究需求</span></button>
-          <button type="button" data-select="1" aria-pressed="false" aria-controls="preview-growovo">Growovo<span>跟进用户</span></button>
-          <button type="button" data-select="2" aria-pressed="false" aria-controls="preview-verovo">Verovo<span>核对费用</span></button>
-        </div>
-        <section class="sample-sheet" id="preview-askovo" data-plate="0" aria-labelledby="question-askovo">
-          <div class="sheet-type"><span>研究简报</span><small>合成样例</small></div>
-          <h2 id="question-askovo">导出功能值得重做吗？</h2>
-          <dl class="sample-record"><dt>用户反馈</dt><dd>“每次分享报告，我都得先改一遍导出的表格。”</dd><dt>初步建议</dt><dd>先弄清用户在改哪些内容，再定开发范围。</dd></dl>
-          <details class="sample-review"><summary>加入一条访谈</summary><p>“我只想把内部备注这一列去掉。”</p><p><strong>复审建议</strong> 先测试能否在导出时选择字段。</p></details>
-          <a class="sample-link" href="cases.html#askovo-evidence">看需求验证案例 ↗</a>
-        </section>
-        <section class="sample-sheet" id="preview-growovo" data-plate="1" aria-labelledby="question-growovo">
-          <div class="sheet-type"><span>跟进记录</span><small>合成样例</small></div>
-          <h2 id="question-growovo">试用邀请发出后，该跟进谁？</h2>
-          <dl class="sample-record"><dt>投递回执</dt><dd>邮件服务已接受邀请，尚未收到用户回复。</dd><dt>下一步</dt><dd>记下投递回执，等待回复。</dd></dl>
-          <details class="sample-review"><summary>查看用户回复</summary><p>“装好了，第一份报告在哪里看？”</p><p><strong>下一步</strong> 发给对方上手指引，等首份报告生成后再记录首次使用。</p></details>
-          <a class="sample-link" href="cases.html#growovo-evidence">看持续运营案例 ↗</a>
-        </section>
-        <section class="sample-sheet" id="preview-verovo" data-plate="2" aria-labelledby="question-verovo">
-          <div class="sheet-type"><span>费用核对单</span><small>合成样例</small></div>
-          <h2 id="question-verovo">同一条回复算了几次？</h2>
-          <dl class="sample-record"><dt>用量记录</dt><dd>同一个消息 ID 出现三行，每行都记了 100 tokens。</dd><dt>初步统计</dt><dd>逐行相加得到 300 tokens，需要核对重复项。</dd></dl>
-          <details class="sample-review"><summary>按消息核对</summary><p>三行来自同一条回复，携带的是同一份用量。</p><p><strong>核对结果</strong> 去重后为 100 tokens。实际收费还需与账单核对。</p></details>
-          <a class="sample-link" href="cases.html#verovo-evidence">看经济核验案例 ↗</a>
-        </section>
-      </div>
-    </div></section>
+    <section class="hero">
+      <div class="frame">
+        <h1><span class="soft">不止于辅助，</span><span class="hard">交付业务结果。</span></h1>
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p class="lede">四项 AI 原生专业服务，围绕产品做成之后的工作：产品研究、增长运营、内容与文档生产、AI 经济管理。它们在你的 Agent 里、在你的授权内运行，交回你能核对的结果。</p>
+            <div class="cta">
+              <a class="btn btn-signal" href="#delegate">选择要交出去的工作</a>
+              <a class="link" href="#proof">先看交付记录</a>
+            </div>
+            <p class="memo">Coding Agent 帮你创造产品，<b>OVO Lab</b> 帮你解决围绕产品的经营问题。</p>
+          </div>
 
-    <section id="proof" class="frame section">
-      <div class="section-title"><div class="kicker">PROOF OF WORK</div><h2>结果，比承诺更有说服力。</h2></div>
-      <article class="product tone-0">
-        <div class="product-name"><span class="dot"></span>真实研究</div>
-        <div><h3>109,429 条评论，改变研发顺序</h3><p>分析八个社区、两年的真实评论后，团队先验证软件和导出，再决定是否投入专用硬件。你也能在写代码之前，先弄清用户真正卡在哪里。</p><div class="links"><a href="cases.html#askovo-evidence">看看研究如何改变决定 ↗</a></div></div>
-        <dl><dt>你会看到</dt><dd>真实材料如何改变产品取舍，而不是只生成一份报告</dd></dl>
-      </article>
-      <article class="product tone-1">
-        <div class="product-name"><span class="dot"></span>真实执行</div>
-        <div><h3>一条评论，从授权执行到独立回读</h3><p>GitHub Issue 和评论通过获批路径创建，再用独立读取核对链接、正文、作者和目标。发布之后发生了什么，不必只听 Agent 自己汇报。</p><div class="links"><a href="https://github.com/roy-tong/Growovo/issues/41#issuecomment-7122950093">查看公开回执 ↗</a></div></div>
-        <dl><dt>你会看到</dt><dd>执行动作和独立证据如何一一对应</dd></dl>
-      </article>
-      <article class="product tone-2">
-        <div class="product-name"><span class="dot"></span>真实修复</div>
-        <div><h3>100 tokens，不再被算成 300</h3><p>同一条回复的多个内容块重复携带整份用量。公开修复按消息身份归并，避免逐行累加放大费用。你的数据，也值得这样核一遍。</p><div class="links"><a href="https://github.com/zhangferry/tokendash/pull/37">查看已合并修复 ↗</a></div></div>
-        <dl><dt>你会看到</dt><dd>重复记录如何被发现、归并并形成可复核结果</dd></dl>
-      </article>
+          <div class="docket-wrap">
+            <div class="task-preview">
+              <div class="tabs" role="group" aria-label="样例交付物">
+                <button type="button" data-select="0" aria-pressed="true" aria-controls="preview-askovo"><b>Askovo</b><span>研究</span></button>
+                <button type="button" data-select="1" aria-pressed="false" aria-controls="preview-growovo"><b>Growovo</b><span>跟进</span></button>
+                <button type="button" data-select="2" aria-pressed="false" aria-controls="preview-verovo"><b>Verovo</b><span>费用</span></button>
+              </div>
+              <div class="sheets">
+                <article class="sheet" id="preview-askovo" data-plate="0" aria-labelledby="q-askovo">
+                  <div class="sheet-head"><span>交付工单</span><span>编号 A-018 · 样例</span></div>
+                  <h2 id="q-askovo">导出功能值得重做吗？</h2>
+                  <dl class="fields">
+                    <div><dt>用户反馈</dt><dd>“每次分享报告，我都得先改一遍导出的表格。”</dd></div>
+                    <div><dt>初步建议</dt><dd>先弄清用户在改哪些内容，再定开发范围。</dd></div>
+                  </dl>
+                  <details class="more">
+                    <summary>加入一条访谈</summary>
+                    <p>“我只想把内部备注这一列去掉。”</p>
+                    <p class="revised"><span>复审建议</span>先测试能否在导出时选择字段。</p>
+                  </details>
+                  <div class="sheet-foot">
+                    <a href="cases.html#askovo-evidence">看研究案例 ↗</a>
+                    <span class="stamp">样例</span>
+                  </div>
+                </article>
+
+                <article class="sheet" id="preview-growovo" data-plate="1" aria-labelledby="q-growovo">
+                  <div class="sheet-head"><span>交付工单</span><span>编号 G-014 · 样例</span></div>
+                  <h2 id="q-growovo">试用邀请发出后，该跟进谁？</h2>
+                  <dl class="fields">
+                    <div><dt>投递回执</dt><dd>邮件服务已接受邀请，尚未收到用户回复。</dd></div>
+                    <div><dt>下一步</dt><dd>记下投递回执，等待回复。</dd></div>
+                  </dl>
+                  <details class="more">
+                    <summary>查看用户回复</summary>
+                    <p>“装好了，第一份报告在哪里看？”</p>
+                    <p class="revised"><span>下一步</span>发给对方上手指引，等首份报告生成后再记录首次使用。</p>
+                  </details>
+                  <div class="sheet-foot">
+                    <a href="cases.html#growovo-evidence">看持续运营案例 ↗</a>
+                    <span class="stamp">样例</span>
+                  </div>
+                </article>
+
+                <article class="sheet" id="preview-verovo" data-plate="2" aria-labelledby="q-verovo">
+                  <div class="sheet-head"><span>交付工单</span><span>编号 V-009 · 样例</span></div>
+                  <h2 id="q-verovo">同一条回复算了几次？</h2>
+                  <dl class="fields">
+                    <div><dt>用量记录</dt><dd>同一个消息 ID 出现三行，每行都记了 100 tokens。</dd></div>
+                    <div><dt>初步统计</dt><dd>逐行相加得到 300 tokens，需要核对重复项。</dd></div>
+                  </dl>
+                  <details class="more">
+                    <summary>按消息核对</summary>
+                    <p>三行来自同一条回复，携带的是同一份用量。</p>
+                    <p class="revised"><span>核对结果</span>去重后为 100 tokens，实际收费仍需与账单核对。</p>
+                  </details>
+                  <div class="sheet-foot">
+                    <a href="cases.html#verovo-evidence">看经济核验案例 ↗</a>
+                    <span class="stamp">样例</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="products" class="frame section">
-      <div class="section-title"><div class="kicker">CHOOSE YOUR FIRST TASK</div><h2>今天，你想先解决哪件事？</h2></div>
-      <article class="product tone-0" id="askovo">
-        <div class="product-name"><span class="dot"></span>Askovo<small>发现真实需求 · Build what people actually need.</small></div>
-        <div><h3>少凭感觉做产品。</h3><p>在研发之前，先把真实需求弄清楚。Askovo 从评论、访谈和公开材料中找出需求、替代方案与反例，让你知道该坚持什么，也该放弃什么。</p><p class="difference">通用 Agent 能帮你写研究计划。Askovo 更进一步，把外部证据带回来，让产品决定不再只依赖 prompt 里的假设。</p><div class="links"><a href="cases.html#askovo-evidence">看需求如何改变研发 ↗</a><a href="askovo/">进入 Askovo →</a></div></div>
-        <dl><dt>适合谁</dt><dd>创始人、产品经理和用户研究员</dd><dt>从什么开始</dt><dd>一项有投入代价的产品决定 + 现有材料</dd><dt>你会得到</dt><dd>证据、反证和可复审的决定依据</dd></dl>
-      </article>
-      <article class="product tone-1" id="growovo">
-        <div class="product-name"><span class="dot"></span>Growovo<small>找到真正的用户 · Find users. Grow adoption.</small></div>
-        <div><h3>发布之后，工作才刚开始。</h3><p>机会筛选、回复、跟进和结果回读，Growovo 在你的授权范围内持续执行。你保留目标、账号和关键决策，不必每天重新启动 Agent。</p><p class="difference">发送量不是唯一答案。你还能看到对方有没有回应、是否首次使用，以及下一次该跟进什么。</p><div class="links"><a href="cases.html#growovo-evidence">看运营如何持续发生 ↗</a><a href="growovo/">进入 Growovo →</a></div></div>
-        <dl><dt>适合谁</dt><dd>独立开发者、开源维护者和小团队</dd><dt>从什么开始</dt><dd>产品目标 + 渠道与账号授权</dd><dt>你会得到</dt><dd>持续运营记录、业务回执与后续行动</dd></dl>
-      </article>
-      <article class="product tone-2" id="verovo">
-        <div class="product-name"><span class="dot"></span>Verovo<small>消费审计与价值度量 · Know what your agents cost. Know what they deliver.</small></div>
-        <div><h3>从一项任务，看清钱、工作和价值。</h3><p>Verovo 把工具选择、执行尝试、业务操作、供应商费用和验收结果连到同一条任务记录。你可以核清账单、定位异常，再比较哪个工具或工作流值得接手下一项同类任务。</p><p class="difference">不只告诉你收了多少，还把费用对应到实际工作和合格结果；需要判断增量时，用受控实验把选择与效果分开。</p><div class="links"><a href="cases.html#verovo-evidence">看重复费用如何被发现 ↗</a><a href="verovo/">进入 Verovo →</a></div></div>
-        <dl><dt>适合谁</dt><dd>AI 工程团队、技术负责人、财务和采购</dd><dt>从什么开始</dt><dd>一项任务 + 调用日志 + 供应商账单与验收记录</dd><dt>你会得到</dt><dd>任务级经济记录、独立账单核验与工具价值比较</dd></dl>
-      </article>
-      <article class="product tone-3" id="folovo">
-        <div class="product-name"><span class="dot"></span>Folovo<small>内容与文档 · From signal to folio.</small></div>
-        <div><h3>先有证据，再动笔。</h3><p>给一个链接、一个产品、一家公司、一个事件，或一段没想清楚的想法。Folovo 在你的 Agent 里找证据、提选题、搭大纲，再按要发布的平台成稿。</p><p class="difference">通用 Agent 能按 prompt 写两千字。Folovo 把来源、反证和平台限制放进生产线；证据不够时，它会停下来。</p><div class="links"><a href="folovo/">进入 Folovo →</a><a href="https://github.com/roy-tong/Folovo">看源码 ↗</a></div></div>
-        <dl><dt>适合谁</dt><dd>内容创作者、编辑、独立开发者与研究者</dd><dt>从什么开始</dt><dd>一个真想写的题 + 你的 Agent</dd><dt>你会得到</dt><dd>选题、证据简报、大纲与平台成稿</dd><dt>状态</dt><dd>Early preview · 本地孵化，暂不可委托</dd></dl>
-      </article>
-
+    <section class="section" id="proof">
+      <div class="frame">
+        <div class="section-head">
+          <h2>三件工作，三份回执。</h2>
+          <p>每一个数字都对应一条公开记录。打开它，自己核对一遍——要证据就是为了这个。</p>
+        </div>
+        <div class="register">
+          <div class="register-head" aria-hidden="true"><span>数字</span><span>工作</span><span>交回了什么</span><span>回执</span></div>
+          <a class="row" href="cases.html#askovo-evidence">
+            <span class="fig">109,429</span>
+            <span class="job">评论改变了研发顺序<em>Askovo · 研究</em></span>
+            <span class="got">八个社区、两年的真实评论，让团队先验证软件和导出，再决定是否投入专用硬件。改变取舍的材料，而不是又一份报告。</span>
+            <span class="go">读案例 ↗</span>
+          </a>
+          <a class="row" href="https://github.com/roy-tong/Growovo/issues/41#issuecomment-7122950093">
+            <span class="fig">#41</span>
+            <span class="job">一条评论，从授权执行到独立回读<em>Growovo · 运营</em></span>
+            <span class="got">GitHub Issue 和评论通过获批路径创建，再用独立读取核对链接、正文、作者和目标。发布之后发生了什么，不必只听 Agent 自己汇报。</span>
+            <span class="go">看回执 ↗</span>
+          </a>
+          <a class="row" href="https://github.com/zhangferry/tokendash/pull/37">
+            <span class="fig fig-cmp">100 ≠ 300</span>
+            <span class="job">重复用量，归并到一条回复<em>Verovo · 账单</em></span>
+            <span class="got">同一条回复的多个内容块重复携带整份用量。公开修复按消息身份归并，而不是逐行累加——重复记录变成可复核的总额。</span>
+            <span class="go">看修复 ↗</span>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <section class="frame section" id="delegate">
-      <div class="section-title"><div class="kicker">DELEGATE A BUSINESS OUTCOME</div><h2>你想把什么工作交出去？</h2><p>先选专业服务，再选委托方式。生成的业务委托可以交给你的 Agent；当前页面只复制委托内容，不会直接启动托管服务。</p></div>
-      <div class="delegation-builder">
-        <div class="delegation-options">
-          <div class="delegation-group" role="group" aria-label="选择专业服务">
-            <button type="button" data-delegate-service="askovo" aria-pressed="true">Askovo<span>产品研究与需求验证</span></button>
-            <button type="button" data-delegate-service="growovo" aria-pressed="false">Growovo<span>市场进入与增长运营</span></button>
-            <button type="button" data-delegate-service="verovo" aria-pressed="false">Verovo<span>消费审计与价值度量</span></button>
-          </div>
-          <div class="delegation-group delegation-mode" role="group" aria-label="选择委托方式">
-            <button type="button" data-delegate-mode="immediate" aria-pressed="true">即时任务</button>
-            <button type="button" data-delegate-mode="target" aria-pressed="false">目标托管</button>
-            <button type="button" data-delegate-mode="ongoing" aria-pressed="false">长期托管</button>
-          </div>
-          <p class="delegation-hint" id="delegate-hint">适合已经有一个明确产品问题、希望拿回研究判断和可执行方案的场景。</p>
+    <section class="section" id="products">
+      <div class="frame">
+        <div class="section-head">
+          <h2>你能交出去什么。</h2>
+          <p>四项服务，一套交付标准：范围、证据、执行、验收。三项现在可以委托，第四项还在 early preview。</p>
         </div>
-        <div class="delegation-prompt">
-          <div class="sheet-type"><span>业务委托</span><small id="delegate-mode-label">即时任务</small></div>
-          <pre><code id="delegate-prompt">OVO Lab 业务委托
+
+        <div class="folio" data-folios>
+          <div class="folio-index" role="group" aria-label="选择一项服务">
+            <button type="button" data-folio="askovo" aria-pressed="true" aria-controls="folio-askovo">
+              <span class="idx">01</span><span class="pname">Askovo</span>
+              <span class="role">发现真实需求，验证产品想法。</span>
+              <span class="role-en">Build what people actually need.</span>
+            </button>
+            <button type="button" data-folio="growovo" aria-pressed="false" aria-controls="folio-growovo">
+              <span class="idx">02</span><span class="pname">Growovo</span>
+              <span class="role">找到真正的用户，推动产品增长。</span>
+              <span class="role-en">Find users. Grow adoption.</span>
+            </button>
+            <button type="button" data-folio="verovo" aria-pressed="false" aria-controls="folio-verovo">
+              <span class="idx">03</span><span class="pname">Verovo</span>
+              <span class="role">知道 Agent 花了多少，也知道它们交付了什么。</span>
+              <span class="role-en">Know what your agents cost. Know what they deliver.</span>
+            </button>
+            <button type="button" data-folio="folovo" aria-pressed="false" aria-controls="folio-folovo">
+              <span class="idx">04</span><span class="pname">Folovo</span>
+              <span class="role">把信号变成可交付的作品。</span>
+              <span class="role-en">From signal to folio.</span>
+            </button>
+            <p class="index-note">每项服务交回工作本身，也交回它的证据——不是一句“已完成”。</p>
+          </div>
+
+          <div class="folio-panels">
+            <article class="folio-panel" id="folio-askovo" data-folio-panel="askovo" style="--accent:var(--askovo)">
+              <div class="folio-head"><span class="state">可委托 · 单次任务或长期托管</span><span>01 / 04</span></div>
+              <h3>少凭感觉做产品。</h3>
+              <p>在研发之前，先把真实需求弄清楚。Askovo 从评论、访谈和公开材料中找出需求、替代方案与反例，让你知道该坚持什么，也该放弃什么。</p>
+              <p class="diff">通用 Agent 能帮你写研究计划。Askovo 更进一步，把外部证据带回来，让产品决定不再只依赖 prompt 里的假设。</p>
+              <dl class="spec">
+                <div><dt>适合谁</dt><dd>创始人、产品经理和用户研究员</dd></div>
+                <div><dt>带什么</dt><dd>一项有投入代价的产品决定 + 现有材料</dd></div>
+                <div><dt>带走什么</dt><dd>证据、反证和可复审的决定依据</dd></div>
+              </dl>
+              <div class="folio-links">
+                <a href="cases.html#askovo-evidence">看需求如何改变研发 ↗</a>
+                <a href="askovo/">进入 Askovo →</a>
+              </div>
+            </article>
+
+            <article class="folio-panel" id="folio-growovo" data-folio-panel="growovo" style="--accent:var(--growovo)">
+              <div class="folio-head"><span class="state">可委托 · 授权内长期运行</span><span>02 / 04</span></div>
+              <h3>发布之后，工作才刚开始。</h3>
+              <p>机会筛选、回复、跟进和结果回读，Growovo 在你的授权范围内持续执行。你保留目标、账号和关键决策，不必每天重新启动 Agent。</p>
+              <p class="diff">发送量不是唯一答案。你还能看到对方有没有回应、是否首次使用，以及下一次该跟进什么。</p>
+              <dl class="spec">
+                <div><dt>适合谁</dt><dd>独立开发者、开源维护者和小团队</dd></div>
+                <div><dt>带什么</dt><dd>产品目标 + 渠道与账号授权</dd></div>
+                <div><dt>带走什么</dt><dd>持续运营记录、业务回执与后续行动</dd></div>
+              </dl>
+              <div class="folio-links">
+                <a href="cases.html#growovo-evidence">看运营如何持续发生 ↗</a>
+                <a href="growovo/">进入 Growovo →</a>
+              </div>
+            </article>
+
+            <article class="folio-panel" id="folio-verovo" data-folio-panel="verovo" style="--accent:var(--verovo)">
+              <div class="folio-head"><span class="state">可委托 · 单次任务或长期审计</span><span>03 / 04</span></div>
+              <h3>从一项任务，看清钱、工作和价值。</h3>
+              <p>Verovo 把工具选择、执行尝试、业务操作、供应商费用和验收结果连到同一条任务记录。你可以核清账单、定位异常，再比较哪个工具或工作流值得接手下一项同类任务。</p>
+              <p class="diff">不只告诉你收了多少，还把费用对应到实际工作和合格结果；需要判断增量时，用受控实验把选择与效果分开。</p>
+              <dl class="spec">
+                <div><dt>适合谁</dt><dd>AI 工程团队、技术负责人、财务和采购</dd></div>
+                <div><dt>带什么</dt><dd>一项任务 + 调用日志 + 供应商账单与验收记录</dd></div>
+                <div><dt>带走什么</dt><dd>任务级经济记录、独立账单核验与工具价值比较</dd></div>
+              </dl>
+              <div class="folio-links">
+                <a href="cases.html#verovo-evidence">看重复费用如何被发现 ↗</a>
+                <a href="verovo/">进入 Verovo →</a>
+              </div>
+            </article>
+
+            <article class="folio-panel" id="folio-folovo" data-folio-panel="folovo" style="--accent:var(--folovo)">
+              <div class="folio-head"><span class="state">Early preview · 暂不可委托</span><span>04 / 04</span></div>
+              <h3>先有证据，再动笔。</h3>
+              <p>给一个链接、一个产品、一家公司、一个事件，或一段没想清楚的想法。Folovo 在你的 Agent 里找证据、提选题、搭大纲，再按要发布的平台成稿。</p>
+              <p class="diff">通用 Agent 能按 prompt 写两千字。Folovo 把来源、反证和平台限制放进生产线；证据不够时，它会停下来。</p>
+              <dl class="spec">
+                <div><dt>适合谁</dt><dd>内容创作者、编辑、独立开发者与研究者</dd></div>
+                <div><dt>从什么开始</dt><dd>一个真想写的题 + 你的 Agent</dd></div>
+                <div><dt>你会得到</dt><dd>选题、证据简报、大纲与平台成稿</dd></div>
+              </dl>
+              <div class="folio-links">
+                <a href="folovo/">进入 Folovo →</a>
+                <a href="https://github.com/roy-tong/Folovo">看源码 ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="loop">
+      <div class="frame">
+        <h2>工作是一个循环，不是一次 prompt。</h2>
+        <ol class="steps">
+          <li><span class="n">01</span><h3>范围</h3><p>一项任务，写清楚：问题、材料、成功标准，以及什么情况不能发生。</p></li>
+          <li><span class="n">02</span><h3>证据</h3><p>先找来源。反例也算数。缺失的证据保持可见，不被抹平成故事。</p></li>
+          <li><span class="n">03</span><h3>执行</h3><p>工作在授权内运行：账号、配额和升级规则始终明确。</p></li>
+          <li><span class="n">04</span><h3>验收</h3><p>你核对结果和回执，然后决定重放、修改还是停止。决定权始终在你。</p></li>
+        </ol>
+        <p class="loop-note">你验收的是<span>结果</span>，不是过程记录。</p>
+      </div>
+    </section>
+
+    <section class="section" id="delegate">
+      <div class="frame">
+        <h2>写一张工单。</h2>
+        <p class="order-intro">先选服务，再选方式。工单会复制到你的 Agent；这个页面不会启动任何托管服务。</p>
+
+        <div class="delegation-builder order-grid">
+          <div class="delegation-options">
+            <p class="field-label" aria-hidden="true">服务</p>
+            <div class="svc-group" role="group" aria-label="选择一项服务">
+              <button type="button" data-delegate-service="askovo" aria-pressed="true">
+                <span class="svc-name"><span class="svc-tick" aria-hidden="true">✓</span>Askovo</span>
+                <span class="svc-role">产品研究与需求验证</span>
+              </button>
+              <button type="button" data-delegate-service="growovo" aria-pressed="false">
+                <span class="svc-name"><span class="svc-tick" aria-hidden="true">✓</span>Growovo</span>
+                <span class="svc-role">市场进入与增长运营</span>
+              </button>
+              <button type="button" data-delegate-service="verovo" aria-pressed="false">
+                <span class="svc-name"><span class="svc-tick" aria-hidden="true">✓</span>Verovo</span>
+                <span class="svc-role">消费审计与价值度量</span>
+              </button>
+            </div>
+
+            <p class="field-label" aria-hidden="true">方式</p>
+            <div class="mode-group" role="group" aria-label="选择委托方式">
+              <button type="button" data-delegate-mode="immediate" aria-pressed="true">即时任务</button>
+              <button type="button" data-delegate-mode="target" aria-pressed="false">目标托管</button>
+              <button type="button" data-delegate-mode="ongoing" aria-pressed="false">长期托管</button>
+            </div>
+            <p class="hint" id="delegate-hint">适合已经有一个明确产品问题、希望拿回研究判断和可执行方案的场景。</p>
+          </div>
+
+          <div class="delegation-prompt ticket">
+            <div class="ticket-head"><span>工单</span><span id="delegate-mode-label">即时任务</span></div>
+            <pre><code id="delegate-prompt">OVO 业务委托
 产品：Askovo
 目标：判断一个产品方向是否值得投入，并给出可执行的产品方案。
-委托方式：即时任务
+委托方式：即时任务。完成本次明确业务后交付结果和未决事项。
 成功标准：得到真实需求、反例、产品边界和下一步研发建议。
-约束：先使用已有授权资料；没有证据的判断标为假设；不虚构需求或外部采用。</code></pre>
-          <button type="button" class="primary" id="delegate-copy" data-copy="OVO Lab 业务委托&#10;产品：Askovo&#10;目标：判断一个产品方向是否值得投入，并给出可执行的产品方案。&#10;委托方式：即时任务&#10;成功标准：得到真实需求、反例、产品边界和下一步研发建议。&#10;约束：先使用已有授权资料；没有证据的判断标为假设；不虚构需求或外部采用。" data-copied="已复制" data-failed="复制失败，请手动选择">复制业务委托</button>
-          <p class="delegation-boundary">复制的是委托说明，不是已启动的服务。实际能力、账号授权和运行环境分别验收。</p>
+约束：先使用已有授权资料；普通问题自行解决；没有证据的判断标为假设；不虚构需求、增长、节省或外部采用；重大经营决定再请求确认。</code></pre>
+            <button type="button" class="btn btn-ink" id="delegate-copy" data-copy="OVO 业务委托&#10;产品：Askovo&#10;目标：判断一个产品方向是否值得投入，并给出可执行的产品方案。&#10;委托方式：即时任务。完成本次明确业务后交付结果和未决事项。&#10;成功标准：得到真实需求、反例、产品边界和下一步研发建议。&#10;约束：先使用已有授权资料；普通问题自行解决；没有证据的判断标为假设；不虚构需求、增长、节省或外部采用；重大经营决定再请求确认。" data-copied="已复制" data-failed="复制失败，请手动选择">复制工单</button>
+            <p class="ticket-note">复制的是委托说明，不是已启动的服务。实际能力、账号授权和运行环境分别验收。</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="frame section" id="model">
-      <div class="section-title"><div class="kicker">START WITH ONE REAL TASK</div><h2>你带来任务，OVO Lab 让结果可检查。</h2><p>你提出问题，Agent 组合所需的数据、服务和执行能力；你拿到结果时，也能看到过程、证据和下一步。无需先学会一套内部工作流。</p><p>结果可以重放、复审和继续。先试用一个小任务，再决定把多少真实工作交出去。</p></div>
+    <section class="close" id="model">
+      <div class="frame close-grid">
+        <div>
+          <h2>从一件真实的工作开始。</h2>
+          <p>带来任务，检查结果。重放、复审，再决定把多少真实工作交出去——不需要先学一套内部工作流。</p>
+          <div class="cta">
+            <a class="btn btn-paper" href="start.html">开始使用</a>
+            <a class="link" href="cases.html">先看交付记录</a>
+            <a class="link" href="https://github.com/roy-tong/Askovo">看源码</a>
+          </div>
+        </div>
+        <svg class="seal" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="seal-top-zh" d="M80 80 m -58 0 a 58 58 0 1 1 116 0"/>
+            <path id="seal-bottom-zh" d="M80 80 m -52 0 a 52 52 0 1 0 104 0"/>
+          </defs>
+          <circle cx="80" cy="80" r="76" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="80" cy="80" r="46" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <text fill="currentColor" font-family="Mono, monospace" font-size="11.5" letter-spacing="4.2">
+            <textPath href="#seal-top-zh" startOffset="50%" text-anchor="middle">OVO LAB</textPath>
+          </text>
+          <text fill="currentColor" font-family="Mono, monospace" font-size="9" letter-spacing="3">
+            <textPath href="#seal-bottom-zh" startOffset="50%" text-anchor="middle">AI-NATIVE SERVICES</textPath>
+          </text>
+          <path d="M64 73 80 92 96 73" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
     </section>
   </main>
 
-  <footer><div class="frame foot"><a class="brand" href="index.html">ovo lab</a><span>MIT · Open source</span><div><a href="https://github.com/roy-tong/Askovo">Askovo ↗</a> <a href="https://github.com/roy-tong/Growovo">Growovo ↗</a> <a href="https://github.com/roy-tong/Verovo">Verovo ↗</a> <a href="https://github.com/roy-tong/Folovo">Folovo ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
+  <footer>
+    <div class="frame">
+      <div class="foot">
+        <div class="foot-brand">
+          <a class="brand" href="index.html">
+            <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <circle cx="16" cy="16" r="14.2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M10.4 13.4 16 21 21.6 13.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="wordmark">ovo lab</span>
+          </a>
+          <p>OVO Lab 是 AI 原生专业服务工作室。四项服务，一套交付标准。MIT 许可，公开构建。</p>
+        </div>
+        <div class="foot-links" aria-label="其他入口">
+          <a href="https://github.com/roy-tong/Askovo">Askovo ↗</a>
+          <a href="https://github.com/roy-tong/Growovo">Growovo ↗</a>
+          <a href="https://github.com/roy-tong/Verovo">Verovo ↗</a>
+          <a href="https://github.com/roy-tong/Folovo">Folovo ↗</a>
+          <a href="https://x.com/elliwoodtong">X ↗</a>
+          <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a>
+        </div>
+      </div>
+      <div class="edition"><span>© 2026 OVO Lab</span><span>2026.12 版</span><span>中文 · <a href="en.html" hreflang="en" lang="en">English</a></span></div>
+    </div>
+  </footer>
 </body>
 </html>
