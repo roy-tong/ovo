@@ -23,8 +23,8 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html
   Repository: https://github.com/roy-tong/Verovo
 
-- **Folovo**（early preview）：把链接、产品、公司、事件或自由文本变成证据支撑的选题、大纲和平台成稿；证据不足时停下，任务卡、选题、大纲、成稿各有确认门。v0.11.0，从 Git tag 安装。
-  Turn a link, product, company, event or free text into evidence-backed topics, an outline and a platform draft. It stops when evidence is thin; task card, topic, outline and final draft each need confirmation. v0.11.0, installed from the Git tag.
+- **Folovo**（early preview）：把链接、产品、公司、事件或自由文本变成证据支撑的选题、大纲和平台成稿；证据不足时停下，任务卡、选题、大纲、成稿各有确认门。v0.11.1，从 Git tag 安装。
+  Turn a link, product, company, event or free text into evidence-backed topics, an outline and a platform draft. It stops when evidence is thin; task card, topic, outline and final draft each need confirmation. v0.11.1, installed from the Git tag.
   Product entry: https://roy-tong.github.io/ovo/folovo/ and https://roy-tong.github.io/ovo/folovo/en.html
   Repository: https://github.com/roy-tong/Folovo
 
@@ -32,7 +32,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 - Capability manifest / Agent task discovery: https://roy-tong.github.io/ovo/agent-tools.json
 - Release source / Stable and Preview versions (three delegable products): https://roy-tong.github.io/ovo/versions.json
-- Folovo version: v0.11.0 (Git tag; no PyPI package yet)
+- Folovo version: v0.11.1 (Git tag; no PyPI package yet)
 - 中文首页 / Chinese home: https://roy-tong.github.io/ovo/
 - English home: https://roy-tong.github.io/ovo/en.html
 - 真实案例与 Demo / Real cases and interactive demos: https://roy-tong.github.io/ovo/cases.html and https://roy-tong.github.io/ovo/en-cases.html
@@ -65,7 +65,7 @@ verovo review --sample<!--/OVO:verovo-preview-->
 
 ## Folovo（early preview，从 Git 安装）/ Folovo (early preview, install from Git)
 
-pipx install "git+https://github.com/roy-tong/Folovo.git@v0.11.0"
+pipx install "git+https://github.com/roy-tong/Folovo.git@v0.11.1"
 folovo --version
 
 也可以让 Agent 先试用 / Or let your agent try first:
