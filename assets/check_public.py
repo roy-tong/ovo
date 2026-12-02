@@ -27,6 +27,7 @@ allowed = pages | {
     ".nojekyll", "LICENSE", "README.md", "DESIGN.md", "llms.txt", "robots.txt", "sitemap.xml",
     "versions.json", "agent-tools.json", "assets/sync_versions.py", "assets/check_public.py",
     "assets/app.js", "assets/ovo.css", "assets/home.js", "assets/social-preview.png",
+    "assets/x-banner-20261202-en.png",
     "assets/askovo.webp", "assets/growovo.webp", "assets/verovo.webp",
     "assets/fonts/Geist-Variable.woff2", "assets/fonts/GeistMono-Variable.woff2",
     "assets/fonts/Archivo-Variable.woff2",

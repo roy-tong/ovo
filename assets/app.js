@@ -50,34 +50,34 @@ if (delegation) {
   const services = english ? {
     askovo: {
       name: 'Askovo',
-      goal: 'Decide whether a product direction is worth pursuing and return an executable product plan.',
-      acceptance: 'Real demand, counterevidence, product boundaries and next development actions.'
+      goal: 'Validate a product assumption that changes R&D investment with primary evidence, and return a reviewable decision basis.',
+      acceptance: 'Primary evidence, counterevidence, coverage gaps and a product decision recommendation.'
     },
     growovo: {
       name: 'Growovo',
-      goal: 'Find real users and grow adoption while reducing the owner’s daily operating work.',
-      acceptance: 'Record real interactions, first use, retention and decisions that need the owner.'
+      goal: 'Run a small B2B acquisition and follow-up batch, and deliver buyer-accepted qualified opportunities or attended meetings.',
+      acceptance: 'Qualified opportunities, attended meetings, follow-up records and full cost.'
     },
     verovo: {
       name: 'Verovo',
-      goal: 'Know what the agents cost and deliver: audit AI spend and improve return on investment.',
-      acceptance: 'Deliver confirmed charges, billing differences, optimization experiments and open items.'
+      goal: 'Audit one supplier billing period: map charges to actual tasks and return differences, missing evidence and disposition.',
+      acceptance: 'Line-level reconciliation, difference evidence, missing-item list and open items.'
     }
   } : {
     askovo: {
       name: 'Askovo',
-      goal: '判断一个产品方向是否值得投入，并给出可执行的产品方案。',
-      acceptance: '得到真实需求、反例、产品边界和下一步研发建议。'
+      goal: '用一手证据验证一项会影响研发投入的产品假设，并交回可复审的决定依据。',
+      acceptance: '一手证据、反例、覆盖缺口和产品决定建议。'
     },
     growovo: {
       name: 'Growovo',
-      goal: '找到真正的用户、推动产品增长，并减少负责人每天指挥运营的时间。',
-      acceptance: '记录真实互动、首次使用、留存和需要负责人决定的事项。'
+      goal: '代 B2B 团队执行一小批获客与跟进，交付买家认可的合格商机或实际到会的会议。',
+      acceptance: '合格商机、实际到会、跟进记录和完整成本。'
     },
     verovo: {
       name: 'Verovo',
-      goal: '知道 Agent 花了多少钱、又交付了什么：核验费用异常并改善投入产出。',
-      acceptance: '交付已确认费用、账单差异、优化实验和仍未核清的事项。'
+      goal: '核验一个供应商账期的 AI 支出：把费用对应到实际任务，列出差异、待补证据和处置建议。',
+      acceptance: '逐项复核表、差异证据、待补材料清单，以及仍未核清的事项。'
     }
   };
   const modes = english ? {
@@ -95,7 +95,7 @@ if (delegation) {
   const modeLabel = document.getElementById('delegate-mode-label');
   const hint = document.getElementById('delegate-hint');
   const copy = document.getElementById('delegate-copy');
-  let service = 'askovo';
+  let service = 'verovo';
   let mode = 'immediate';
   function renderDelegation() {
     const selected = services[service];
@@ -119,13 +119,13 @@ Constraints: Use existing authorized material first; resolve ordinary problems y
     modeButtons.forEach((button) => button.setAttribute(
       'aria-pressed', String(button.dataset.delegateMode === mode)));
     hint.textContent = (english ? {
-      askovo: 'For a clear product question that needs real research judgment and an executable plan.',
-      growovo: 'For teams that need continuous acquisition, user follow-up or less daily operating work.',
-      verovo: 'For teams using several AI tools that need to verify charges and improve return on investment.'
+      askovo: 'For a consequential product decision that needs primary evidence and counterevidence.',
+      growovo: 'For B2B teams with a sellable product but no full sales development function.',
+      verovo: 'For teams with recurring AI spend that need to audit one supplier billing period first.'
     } : {
-      askovo: '适合已经有一个明确产品问题、希望拿回研究判断和可执行方案的场景。',
-      growovo: '适合需要持续获客、跟进用户或减少日常运营劳动的产品团队。',
-      verovo: '适合同时使用多个 AI 工具、希望核清费用并改善投入产出的团队。'
+      askovo: '适合已经有一项有投入代价的产品决定、需要一手证据和反例的团队。',
+      growovo: '适合已有可销售产品、缺少完整销售开发团队的 B2B 科技企业。',
+      verovo: '适合有持续 AI 支出、希望先核清一个供应商账期的团队。'
     })[service];
   }
   serviceButtons.forEach((button) => button.addEventListener('click', () => {

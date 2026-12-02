@@ -69,20 +69,25 @@ def sync_file(path, products, html=False):
 
 
 def render_manifest(text, products):
+    """Update installation commands in the manifest without assuming compact JSON.
+
+    The manifest is hand-edited and pretty-printed; matching its serialized
+    form made this check fail whenever someone formatted the file.
+    """
+    document = json.loads(text)
+    changed = False
     for name, product in products.items():
-        record = json.loads(text)["products"][name]
-        previous = json.dumps(record["installation"], ensure_ascii=False)
+        record = document["products"][name]
         installation = {
             channel: "pipx install %s==%s" % (product["package"], product[channel])
-            for channel in ("stable", "preview")
+            for channel in ("stable", "preview") if channel in product
         }
-        replacement = json.dumps(installation, ensure_ascii=False)
-        text, count = re.subn(
-            r'"installation": ' + re.escape(previous),
-            '"installation": ' + replacement.replace("\\", "\\\\"), text, count=1)
-        if count != 1:
-            raise ValueError("expected one installation manifest for %s" % name)
-    return text
+        if record.get("installation") != installation:
+            record["installation"] = installation
+            changed = True
+    if not changed:
+        return text
+    return json.dumps(document, ensure_ascii=False, indent=2) + "\n"
 
 
 def sync_manifest(products):
