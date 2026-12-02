@@ -1,30 +1,30 @@
 # OVO Lab
 
-Beyond Assistance. Deliver Outcomes. 不止于辅助，交付业务结果。把产品研究、增长运营、内容与文档和 AI 经济管理交给专业服务。四个开源产品：三个可委托，Folovo 处于 early preview。可单独安装，也可由宿主 Agent 按需组合；用户只提出业务目标、提供必要授权并验收结果。
+Beyond Assistance. Deliver Outcomes. 不止于辅助，交付业务结果。OVO Lab 选择能够充分利用模型能力、但仍需要专业资产、经营状态和履约责任的工作：AI 经济核验、销售开发、实证研究与专业内容。四个开源方向：Verovo 首发验证，Growovo 挑战实验，Askovo 专项研究，Folovo 处于 early preview。可单独安装，也可由宿主 Agent 按需组合；用户只提出业务目标、提供必要授权并验收结果。
 
-OVO Lab is AI-native professional services for product research, growth operations and AI economics. Each product can be installed independently or composed by a host agent. Bring a business outcome; OVO Lab diagnoses, executes, resolves ordinary problems and returns an inspectable result.
+OVO Lab is AI-native professional services for AI economics, sales development, empirical research and professional content. Each product can be installed independently or composed by a host agent. Bring a business outcome; OVO Lab diagnoses, executes, resolves ordinary problems and returns an inspectable result.
 
 Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and https://roy-tong.github.io/ovo/en-about.html (en)
 
 ## 产品、版本与入口 / Products, releases and entry points
 
-- **Askovo**：在研发之前找出真实需求、替代方案与反证，让产品决定有外部证据、系统专业复核和复审入口。Stable `2.29.0`；Preview `2.29.0`。
-  Find real demand, alternatives and counterevidence before you build, with an evidence-backed decision you can reopen.
+- **Askovo**：用一手证据验证会影响研发投入的产品决定，包括真实用户研究、需求验证、替代方案与反证；不是通用研究报告生成。Stable `2.29.0`；Preview `2.29.0`。
+  Validate a consequential product decision with primary evidence, alternatives and counterevidence, and keep a decision you can reopen.
   Product entry: https://roy-tong.github.io/ovo/askovo/ and https://roy-tong.github.io/ovo/askovo/en.html
   Repository: https://github.com/roy-tong/Askovo
 
-- **Growovo**：一句话建立长期增长委托，在授权范围内诊断瓶颈、处理机会、回复、跟进和结果回读。Stable `1.7.3`；Preview `1.7.3`。
-  Keep opportunity screening, replies, follow-up and result readback moving inside clear authorization.
+- **Growovo**：面向 B2B 团队执行一小批获客与跟进，交付合格商机或实际到会的会议；发送量、回复、首用与商机质量分别记账。Stable `1.7.3`；Preview `1.7.3`。
+  Run a small B2B acquisition and follow-up batch inside clear authorization, and deliver qualified opportunities or attended meetings.
   Product entry: https://roy-tong.github.io/ovo/growovo/ and https://roy-tong.github.io/ovo/growovo/en.html
   Repository: https://github.com/roy-tong/Growovo
 
-- **Verovo**：从一项任务出发，自动发现 Codex、Claude 等本地运行时，连接工具选择、执行尝试、业务操作、供应商费用和验收结果，核清费用、度量行为并比较工具价值。Stable `1.3.1`；Preview `1.3.1`。
-  Give every agent task an economic record: discover local runtimes, connect tool choices, attempts, operations, supplier charges and accepted outcomes, then audit the money, measure the behavior and compare tool value.
+- **Verovo**：从买方视角核验 AI 支出，把供应商账单、用量记录和验收结果对应到实际任务；第一项委托只做一个供应商、一个账期。Stable `1.3.1`；Preview `1.3.1`。
+  Verify AI spend from the buyer side: map supplier charges, usage records and accepted outcomes to actual tasks, then audit the money, measure the behavior and compare tool value. Start with one supplier and one billing period.
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html
   Repository: https://github.com/roy-tong/Verovo
 
-- **Folovo**（early preview）：把链接、产品、公司、事件或自由文本变成证据支撑的选题、大纲和平台成稿；证据不足时停下，任务卡、选题、大纲、成稿各有确认门。v0.11.1，从 Git tag 安装。
-  Turn a link, product, company, event or free text into evidence-backed topics, an outline and a platform draft. It stops when evidence is thin; task card, topic, outline and final draft each need confirmation. v0.11.1, installed from the Git tag.
+- **Folovo**（early preview）：面向需要持续信息优势的内容运营，把行业信号、研究成果和企业知识变成有来源、有判断的专业内容与文档；不是通用写作。证据不足时停下。v0.12.0，从 Git tag 安装。
+  Turn industry signals, research output and company knowledge into professional content and documents with sources and judgement. It is not a generic writing tool. It stops when evidence is thin; task card, topic, outline and final draft each need confirmation. v0.12.0, installed from the Git tag.
   Product entry: https://roy-tong.github.io/ovo/folovo/ and https://roy-tong.github.io/ovo/folovo/en.html
   Repository: https://github.com/roy-tong/Folovo
 
@@ -32,7 +32,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 - Capability manifest / Agent task discovery: https://roy-tong.github.io/ovo/agent-tools.json
 - Release source / Stable and Preview versions (three delegable products): https://roy-tong.github.io/ovo/versions.json
-- Folovo version: v0.11.1 (Git tag; no PyPI package yet)
+- Folovo version: v0.12.0 (Git tag; no PyPI package yet)
 - 中文首页 / Chinese home: https://roy-tong.github.io/ovo/
 - English home: https://roy-tong.github.io/ovo/en.html
 - 真实案例与 Demo / Real cases and interactive demos: https://roy-tong.github.io/ovo/cases.html and https://roy-tong.github.io/ovo/en-cases.html
@@ -65,7 +65,7 @@ verovo review --sample<!--/OVO:verovo-preview-->
 
 ## Folovo（early preview，从 Git 安装）/ Folovo (early preview, install from Git)
 
-pipx install "git+https://github.com/roy-tong/Folovo.git@v0.11.1"
+pipx install "git+https://github.com/roy-tong/Folovo.git@v0.12.0"
 folovo --version
 
 也可以让 Agent 先试用 / Or let your agent try first:

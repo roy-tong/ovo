@@ -1,13 +1,13 @@
 # OVO Lab
 
-**Beyond Assistance. Deliver Outcomes.** 不止于辅助，交付业务结果。把产品研究、增长运营、内容与文档生产和 AI 经济管理交给专业服务，只验收业务结果。四个独立开源产品：
+**Beyond Assistance. Deliver Outcomes.** 不止于辅助，交付业务结果。把 AI 经济核验、销售开发、实证研究和专业内容交给专业服务，只验收业务结果。四个独立开源方向：
 
 | 产品 | 你会得到什么 |
 | --- | --- |
-| [Askovo](https://github.com/roy-tong/Askovo) | 真实研究证据、反证和可复审的产品决定 |
-| [Growovo](https://github.com/roy-tong/Growovo) | 授权内的持续运营、业务回执和后续行动 |
-| [Verovo](https://github.com/roy-tong/Verovo) | 任务级经济记录、独立账单核验与工具价值比较 |
-| [Folovo](https://github.com/roy-tong/Folovo) | 证据支撑的选题、大纲与平台成稿；early preview |
+| [Askovo](https://github.com/roy-tong/Askovo) | 一手研究证据、反证和可复审的产品决定 |
+| [Growovo](https://github.com/roy-tong/Growovo) | 授权内的 B2B 获客、合格商机、跟进记录和完整成本 |
+| [Verovo](https://github.com/roy-tong/Verovo) | 单账期 AI 支出核验、任务经济性与持续支出管理 |
+| [Folovo](https://github.com/roy-tong/Folovo) | 行业信号、证据简报与专业内容；early preview |
 
 **官网**：[中文](https://roy-tong.github.io/ovo/) · [English](https://roy-tong.github.io/ovo/en.html) · [案例与 Demo](https://roy-tong.github.io/ovo/cases.html) · [不用安装先看结果](https://roy-tong.github.io/ovo/start.html)
 
@@ -33,14 +33,14 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## OVO Lab in English
 
-**Beyond Assistance. Deliver Outcomes.** Delegate product research, growth operations, content production and AI economics, then review the business result. Four independent open-source products:
+**Beyond Assistance. Deliver Outcomes.** Delegate AI spend verification, B2B sales development, empirical research and professional content, then review the business result. Four independent open-source directions:
 
 | Product | What you get |
 | --- | --- |
-| [Askovo](https://github.com/roy-tong/Askovo) | Real research evidence, counterevidence and reviewable product decisions |
-| [Growovo](https://github.com/roy-tong/Growovo) | Authorized continuous operations, business receipts and next actions |
-| [Verovo](https://github.com/roy-tong/Verovo) | Task-level economic records, independent bill audits and tool-value comparisons |
-| [Folovo](https://github.com/roy-tong/Folovo) | Evidence-backed topics, outlines and platform drafts; early preview |
+| [Askovo](https://github.com/roy-tong/Askovo) | Primary research evidence, counterevidence and reviewable product decisions |
+| [Growovo](https://github.com/roy-tong/Growovo) | Authorized B2B acquisition, qualified opportunities, follow-up records and full cost |
+| [Verovo](https://github.com/roy-tong/Verovo) | One-period AI-spend audits, task economics and managed spend review |
+| [Folovo](https://github.com/roy-tong/Folovo) | Industry signals, evidence briefs and professional content; early preview |
 
 **Website**: [English](https://roy-tong.github.io/ovo/en.html) · [中文](https://roy-tong.github.io/ovo/) · [Cases & demos](https://roy-tong.github.io/ovo/en-cases.html) · [See results before installing](https://roy-tong.github.io/ovo/en-start.html)
 

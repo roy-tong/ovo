@@ -22,6 +22,7 @@ allowed = pages | {
     # 发版口径与 Agent 清单：站点自己发布，必须在清单里
     "versions.json", "agent-tools.json", "assets/sync_versions.py", "assets/check_public.py",
     "assets/app.js", "assets/ovo.css", "assets/home.js", "assets/social-preview.png",
+    "assets/x-banner-20261202-en.png",
     "assets/askovo.webp", "assets/growovo.webp", "assets/verovo.webp",
     "assets/fonts/Geist-Variable.woff2", "assets/fonts/GeistMono-Variable.woff2",
     "assets/fonts/Archivo-Variable.woff2",
