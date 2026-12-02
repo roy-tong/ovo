@@ -23,8 +23,8 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html
   Repository: https://github.com/roy-tong/Verovo
 
-- **Folovo**（early preview）：把链接、产品、公司、事件或自由文本变成证据支撑的选题、大纲和平台成稿；证据不足时停下，任务卡、选题、大纲、成稿各有确认门。v0.11.1，从 Git tag 安装。
-  Turn a link, product, company, event or free text into evidence-backed topics, an outline and a platform draft. It stops when evidence is thin; task card, topic, outline and final draft each need confirmation. v0.11.1, installed from the Git tag.
+- **Folovo**（early preview）：支持直接润色、开放宿主协作、证据支撑的完整文章和创意静态 HTML Deck；证据不足时停下，适用的人类确认门保留。v0.11.1，从 Git tag 安装；L2/L3 未通过，不是委托服务。
+  Folovo supports direct polish, open host collaboration, evidence-backed articles and creative static HTML decks. Applicable human confirmations remain. v0.11.1 installs from the Git tag; L2/L3 has not passed and it is not a delegated service.
   Product entry: https://roy-tong.github.io/ovo/folovo/ and https://roy-tong.github.io/ovo/folovo/en.html
   Repository: https://github.com/roy-tong/Folovo
 
@@ -91,7 +91,34 @@ mkt growth advance SERVICE_ID --by "$USER"
 # Verovo: discover local agent logs and compare eligible task records
 verovo sources --check --out-prefix /tmp/verovo-source
 verovo tool-value --economics-case task-case.json --json
+
+# Folovo direct-polish: existing article; no research/topics/outline
+folovo start "Existing article text" --project polish --intent polish
+folovo confirm-task polish
+folovo prompt polish draft
+# Host writes response.json, then:
+folovo apply polish draft --file response.json
+folovo next polish --json
+
+# Folovo open-host-collaboration: establish a polish project and confirm its task
+folovo start "Host-polish article" --project host-polish --intent polish
+folovo confirm-task host-polish
+folovo context host-polish --file context.json
+folovo prompt host-polish draft
+folovo apply host-polish draft --file response.json
+folovo next host-polish --json
+
+# Folovo creative-deck-delivery
+# Precondition: <project> has approved draft <draft-id>; My Voice Creative Direction is available.
+folovo deck <project> <draft-id> --tier creative
+folovo deck <project> <draft-id> --tier creative --creative-file creative.json
+# Output is static HTML with pending_visual_qa, never PPTX.
+# Optional actual evaluation entry; independent human review is still required:
+folovo evaluation prepare --out ./evaluation-run \
+  --candidate /authorized/original.html --review /authorized/blinded.html
 ```
+
+Folovo scenario IDs are `direct-polish`, `open-host-collaboration` and `creative-deck-delivery`. Their test refs, evidence/status refs and missing acceptance are registered in `agent-tools.json`. The canonical direct-polish MCP flow is `folovo_start` → `folovo_confirm_task` → `folovo_apply` → `folovo_next`. Early preview only: L2/L3 has not passed, no delegated-service claim, no direct-use adoption or real blind review is claimed. MCP exposes 34 tools, including `folovo_start`, `folovo_confirm_task`, `folovo_context`, `folovo_apply`, `folovo_deck` and the five `folovo_evaluation_*` operations.
 
 ## 证据边界 / Evidence boundaries
 

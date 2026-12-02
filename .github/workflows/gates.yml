@@ -10,11 +10,23 @@ jobs:
     # ubuntu-latest 已滚到 26.04，那里没有 Python 3.9；固定 22.04 保持和产品基线一致
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout website
+        uses: actions/checkout@v4
+        with:
+          path: website
+      # 集成顺序：Folovo 的场景、测试与证据引用先进入 main，website 再校验该集成 ref。
+      - name: Provision Folovo declaration integration
+        uses: actions/checkout@v4
+        with:
+          repository: roy-tong/Folovo
+          ref: main
+          path: Folovo
       - uses: actions/setup-python@v5
         with:
           python-version: "3.9"
       - name: 安装块与 versions.json 一致
+        working-directory: website
         run: python3 assets/sync_versions.py --check
-      - name: 公开范围与站内链接
-        run: python3 assets/check_public.py .
+      - name: 公开范围、站内链接与 Folovo 结构引用
+        working-directory: website
+        run: python3 assets/check_public.py . ../Folovo
