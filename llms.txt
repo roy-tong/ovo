@@ -23,8 +23,9 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html
   Repository: https://github.com/roy-tong/Verovo
 
-- **Folovo**（early preview）：面向需要持续信息优势的内容运营，把行业信号、研究成果和企业知识变成有来源、有判断的专业内容与文档；不是通用写作。证据不足时停下。v0.12.0，从 Git tag 安装。
-  Turn industry signals, research output and company knowledge into professional content and documents with sources and judgement. It is not a generic writing tool. It stops when evidence is thin; task card, topic, outline and final draft each need confirmation. v0.12.0, installed from the Git tag.
+- **Folovo**（early preview）：面向需要持续信息优势的内容运营，把行业信号、研究成果和企业知识变成有来源、有判断的专业内容与文档；不是通用写作。证据不足时停下。v0.13.0，从 Git tag 安装；L2/L3 未通过，not delegated。
+  Turn industry signals, research output and company knowledge into professional content and documents with sources and judgement. It is not a generic writing tool. It stops when evidence is thin; task card, topic, outline and final draft each need confirmation. v0.13.0, installed from the Git tag.
+  Scenario IDs: `direct-polish`, `open-host-collaboration`, `creative-deck-delivery`. Direct polish uses `folovo start <article> --intent polish` then MCP `folovo_start`, `folovo_confirm_task`, `folovo_apply`, `folovo_next`; creative delivery uses `folovo deck <project> <draft-id> --tier creative` and remains `pending_visual_qa`. Precondition: <project> has approved draft <draft-id>. Preparation and functional output are not independent human review or adoption.
   Product entry: https://roy-tong.github.io/ovo/folovo/ and https://roy-tong.github.io/ovo/folovo/en.html
   Repository: https://github.com/roy-tong/Folovo
 
@@ -32,7 +33,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 - Capability manifest / Agent task discovery: https://roy-tong.github.io/ovo/agent-tools.json
 - Release source / Stable and Preview versions (three delegable products): https://roy-tong.github.io/ovo/versions.json
-- Folovo version: v0.12.0 (Git tag; no PyPI package yet)
+- Folovo version: v0.13.0 (Git tag; no PyPI package yet)
 - 中文首页 / Chinese home: https://roy-tong.github.io/ovo/
 - English home: https://roy-tong.github.io/ovo/en.html
 - 真实案例与 Demo / Real cases and interactive demos: https://roy-tong.github.io/ovo/cases.html and https://roy-tong.github.io/ovo/en-cases.html
@@ -41,31 +42,31 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 ## Stable 安装 / Stable installation
 
-<!--OVO:askovo-stable-->pipx install askovo==2.29.0
+<!--OVO:askovo-stable-->pipx install askovo==2.30.0
 askovo demo<!--/OVO:askovo-stable-->
 
-<!--OVO:growovo-stable-->pipx install growovo==1.7.3
+<!--OVO:growovo-stable-->pipx install growovo==1.8.0
 mkt demo<!--/OVO:growovo-stable-->
 
-<!--OVO:verovo-stable-->pipx install verovo==1.3.1
+<!--OVO:verovo-stable-->pipx install verovo==1.4.0
 verovo review --sample<!--/OVO:verovo-stable-->
 
 ## Preview 安装 / Prerelease installation
 
 Preview 只用于验收预发行能力，不与 Stable 的能力承诺混用。Use Preview only to evaluate prerelease capabilities.
 
-<!--OVO:askovo-preview-->pipx install askovo==2.29.0
+<!--OVO:askovo-preview-->pipx install askovo==2.30.0
 askovo demo<!--/OVO:askovo-preview-->
 
-<!--OVO:growovo-preview-->pipx install growovo==1.7.3
+<!--OVO:growovo-preview-->pipx install growovo==1.8.0
 mkt demo<!--/OVO:growovo-preview-->
 
-<!--OVO:verovo-preview-->pipx install verovo==1.3.1
+<!--OVO:verovo-preview-->pipx install verovo==1.4.0
 verovo review --sample<!--/OVO:verovo-preview-->
 
 ## Folovo（early preview，从 Git 安装）/ Folovo (early preview, install from Git)
 
-pipx install "git+https://github.com/roy-tong/Folovo.git@v0.12.0"
+pipx install "git+https://github.com/roy-tong/Folovo.git@v0.13.0"
 folovo --version
 
 也可以让 Agent 先试用 / Or let your agent try first:

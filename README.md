@@ -1,5 +1,8 @@
 # OVO Lab
 
+> 分类：商业项目｜状态：当前推进｜最后整理：2026-12-02
+> 一句话：OVO Lab 族官网静态站；版本由仓库管理。
+
 **Beyond Assistance. Deliver Outcomes.** 不止于辅助，交付业务结果。把 AI 经济核验、销售开发、实证研究和专业内容交给专业服务，只验收业务结果。四个独立开源方向：
 
 | 产品 | 你会得到什么 |
@@ -15,7 +18,17 @@
 
 公共入口规则：每个公开 HTML 页脚都必须保留 X `@elliwoodtong` 与 OVO Lab Discord 两条链接；新增顶层或产品页时一并复制。
 
-Stable：Askovo `2.29.0`、Growovo `1.7.3`、Verovo `1.3.1`；Preview 与 Stable 同版。Folovo 处于 early preview，v0.11.1，从 Git tag 安装，尚未发布 PyPI 包。`versions.json` 仍是三个可委托产品的版本事实源，安装块由 `python3 assets/sync_versions.py` 同步；Folovo 的版本以仓库 tag 为准。产品级入口为 `/askovo/`、`/growovo/`、`/verovo/`、`/folovo/`，Agent 任务清单为 `agent-tools.json`。本地 Demo 使用合成数据，公开案例链接原始来源。这里展示产品机制与实际交付，不把它写成外部采用证明。
+Stable：Askovo `2.30.0`、Growovo `1.8.0`、Verovo `1.4.0`；Preview 与 Stable 同版。Folovo 处于 early preview，v0.13.0，从 Git tag 安装，尚未发布 PyPI 包。`versions.json` 仍是三个可委托产品的版本事实源，安装块由 `python3 assets/sync_versions.py` 同步；Folovo 的版本以仓库 tag 为准。产品级入口为 `/askovo/`、`/growovo/`、`/verovo/`、`/folovo/`，Agent 任务清单为 `agent-tools.json`。本地 Demo 使用合成数据，公开案例链接原始来源。这里展示产品机制与实际交付，不把它写成外部采用证明。
+
+## Folovo 场景入口 / Folovo scenario entries
+
+`agent-tools.json` 是三个场景的机器可读正本，产品页、README、llms 与 Folovo Skill/MCP 使用同一组 ID。
+
+- `direct-polish`：CLI `folovo start <article> --intent polish` → `folovo_confirm_task` → `folovo_apply`；最终批准、独立盲评和直接采用仍未验收。
+- `open-host-collaboration`：CLI `context` / `prompt` / `apply` 与 MCP `folovo_context` / `folovo_apply`；独立跨宿主与具名结果验收仍待完成。
+- `creative-deck-delivery`：CLI `folovo deck --tier creative` / `--creative-file` 与 MCP `folovo_deck`；静态 HTML、`pending_visual_qa`、无 PPTX，视觉 QA/真实盲评/采用仍未验收。
+
+Folovo 仍是 early preview，L2/L3 未通过，not a delegated service，也不进入 `versions.json`。
 
 ## 本地预览
 
@@ -46,7 +59,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 **Follow the build:** [X @elliwoodtong](https://x.com/elliwoodtong) · [Join the OVO Lab Discord](https://discord.gg/UqrM8MCXb)
 
-Stable: Askovo `2.29.0`, Growovo `1.7.3` and Verovo `1.3.1`. Preview uses the same versions. Folovo is in early preview at v0.11.1 and installs from its Git tag; no PyPI package yet. `versions.json` remains the release source for the three delegable products; run `python3 assets/sync_versions.py` to synchronize marked install blocks. Folovo versioning follows its repository tags. Product entries live under `/askovo/`, `/growovo/`, `/verovo/` and `/folovo/`; `agent-tools.json` describes real first tasks. Local demos use synthetic data and public cases link to their sources. This demonstrates product mechanisms and deliverables, not external adoption.
+Stable: Askovo `2.30.0`, Growovo `1.8.0` and Verovo `1.4.0`. Preview uses the same versions. Folovo is in early preview at v0.13.0 and installs from its Git tag; no PyPI package yet. `versions.json` remains the release source for the three delegable products; run `python3 assets/sync_versions.py` to synchronize marked install blocks. Folovo versioning follows its repository tags. Product entries live under `/askovo/`, `/growovo/`, `/verovo/` and `/folovo/`; `agent-tools.json` describes real first tasks. Local demos use synthetic data and public cases link to their sources. This demonstrates product mechanisms and deliverables, not external adoption.
 
 Run the same preview command above, then check both languages, product switching, filters, demo output, copy actions, mobile navigation and links before publishing.
 

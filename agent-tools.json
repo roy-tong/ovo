@@ -3,50 +3,180 @@
   "updated_at": "2026-12-02",
   "release_source": "https://roy-tong.github.io/ovo/versions.json",
   "positioning": "AI-native professional services. Beyond Assistance. Deliver Outcomes.",
-  "about": {"zh": "https://roy-tong.github.io/ovo/about.html", "en": "https://roy-tong.github.io/ovo/en-about.html"},
+  "about": {
+    "zh": "https://roy-tong.github.io/ovo/about.html",
+    "en": "https://roy-tong.github.io/ovo/en-about.html"
+  },
   "products": {
     "askovo": {
-      "user_intents": ["validate a product decision", "AI user research", "demand validation", "review new evidence"],
-      "capabilities": ["decision tracking", "authorized collection", "counterevidence review", "deterministic professional review", "local primary-research runtimes", "research watches"],
-      "installation": {"stable": "pipx install askovo==2.29.0", "preview": "pipx install askovo==2.29.0"},
-      "prerequisites": ["a consequential decision", "a named owner", "authorized sources for external collection"],
+      "user_intents": [
+        "validate a product decision",
+        "AI user research",
+        "demand validation",
+        "review new evidence"
+      ],
+      "capabilities": [
+        "decision tracking",
+        "authorized collection",
+        "counterevidence review",
+        "deterministic professional review",
+        "local primary-research runtimes",
+        "research watches"
+      ],
+      "installation": {
+        "stable": "pipx install askovo==2.30.0",
+        "preview": "pipx install askovo==2.30.0"
+      },
+      "prerequisites": [
+        "a consequential decision",
+        "a named owner",
+        "authorized sources for external collection"
+      ],
       "first_task": "askovo decide start --input task.json && askovo decide brief TASK_ID --format md && askovo decide review TASK_ID --by \"$USER\"",
-      "expected_output": ["decision status", "partial or complete Decision Brief", "system professional review", "evidence and gap references"],
+      "expected_output": [
+        "decision status",
+        "partial or complete Decision Brief",
+        "system professional review",
+        "evidence and gap references"
+      ],
       "evidence": "Review source refs, scoped gaps and system review. System review is not independent human review, demand validation or evidence promotion.",
-      "limitations": ["public recruitment requires a separate authorized path", "external deployment and real participation require independent receipts", "new source material is not canonical evidence", "system review does not accept semantic candidates"],
+      "limitations": [
+        "public recruitment requires a separate authorized path",
+        "external deployment and real participation require independent receipts",
+        "new source material is not canonical evidence",
+        "system review does not accept semantic candidates"
+      ],
       "entry": "https://roy-tong.github.io/ovo/askovo/"
     },
     "growovo": {
-      "user_intents": ["operate an open-source project", "delegate repetitive growth work", "follow up real users", "review first use and retention"],
-      "capabilities": ["business mandate", "repository intake", "professional growth diagnosis", "persistent operating state", "authorized actions", "receipts and reconciliation", "lifecycle follow-up"],
-      "installation": {"stable": "pipx install growovo==1.7.1", "preview": "pipx install growovo==1.7.1"},
-      "prerequisites": ["a real repository", "an operating goal", "named account and channel authorization for writes"],
+      "user_intents": [
+        "operate an open-source project",
+        "delegate repetitive growth work",
+        "follow up real users",
+        "review first use and retention"
+      ],
+      "capabilities": [
+        "business mandate",
+        "repository intake",
+        "professional growth diagnosis",
+        "persistent operating state",
+        "authorized actions",
+        "receipts and reconciliation",
+        "lifecycle follow-up"
+      ],
+      "installation": {
+        "stable": "pipx install growovo==1.8.0",
+        "preview": "pipx install growovo==1.8.0"
+      },
+      "prerequisites": [
+        "a real repository",
+        "an operating goal",
+        "named account and channel authorization for writes"
+      ],
       "first_task": "mkt growth delegate --objective \"Reach real users while reducing daily operating work\" --repo /path/to/repository --slug owner/repo --channel github --by \"$USER\" && mkt growth business SERVICE_ID && mkt growth advance SERVICE_ID --by \"$USER\"",
-      "expected_output": ["business mandate", "service id", "professional growth diagnosis", "next business action and owner decision"],
+      "expected_output": [
+        "business mandate",
+        "service id",
+        "professional growth diagnosis",
+        "next business action and owner decision"
+      ],
       "evidence": "Business status is separate from action receipts, interactions, activation and retention. Host proposals never execute without a named executor.",
-      "limitations": ["owner authorization is not platform permission", "seven-day operations and external adoption require real evidence", "preview and manual handoff are not execution", "zero observation is unknown, not zero demand"],
+      "limitations": [
+        "owner authorization is not platform permission",
+        "seven-day operations and external adoption require real evidence",
+        "preview and manual handoff are not execution",
+        "zero observation is unknown, not zero demand"
+      ],
       "entry": "https://roy-tong.github.io/ovo/growovo/"
     },
     "verovo": {
-      "user_intents": ["measure agent task economics", "AI agent cost audit", "agent spend monitoring", "audit a supplier bill", "compare tool economics"],
-      "capabilities": ["task-linked execution evidence", "multi-runtime discovery", "spend monitoring", "canonical task economics", "tool-value comparison", "scoped control receipts", "local task and billing registry resolution"],
-      "installation": {"stable": "pipx install verovo==1.3.1", "preview": "pipx install verovo==1.3.1"},
-      "prerequisites": ["accessible local agent logs or supplier records", "a Canonical Task Economics case with complete costs and buyer acceptance for tool-value comparison"],
+      "user_intents": [
+        "measure agent task economics",
+        "AI agent cost audit",
+        "agent spend monitoring",
+        "audit a supplier bill",
+        "compare tool economics"
+      ],
+      "capabilities": [
+        "task-linked execution evidence",
+        "multi-runtime discovery",
+        "spend monitoring",
+        "canonical task economics",
+        "tool-value comparison",
+        "scoped control receipts",
+        "local task and billing registry resolution"
+      ],
+      "installation": {
+        "stable": "pipx install verovo==1.4.0",
+        "preview": "pipx install verovo==1.4.0"
+      },
+      "prerequisites": [
+        "accessible local agent logs or supplier records",
+        "a Canonical Task Economics case with complete costs and buyer acceptance for tool-value comparison"
+      ],
       "first_task": "verovo sources --check --out-prefix /tmp/verovo-source; verovo tool-value --economics-case task-case.json --json",
-      "expected_output": ["per-runtime spend healthcheck", "derived task costs and acceptance", "eligibility and uncertainty report"],
+      "expected_output": [
+        "per-runtime spend healthcheck",
+        "derived task costs and acceptance",
+        "eligibility and uncertainty report"
+      ],
       "evidence": "Missing logs and incomplete coverage stay unknown. Runtime reports are not merged; production control and realized savings require independent receipts.",
-      "limitations": ["CSV/JSONL tool-value input remains declared compatibility data", "production control requires a real gateway", "potential savings are not realized savings", "local auto-fix proposals do not change source finance records"],
+      "limitations": [
+        "CSV/JSONL tool-value input remains declared compatibility data",
+        "production control requires a real gateway",
+        "potential savings are not realized savings",
+        "local auto-fix proposals do not change source finance records"
+      ],
       "entry": "https://roy-tong.github.io/ovo/verovo/"
     },
     "folovo": {
-      "user_intents": ["turn a topic into an article", "polish an existing article", "collaborate through a host agent", "create a static HTML deck", "content research", "platform-specific draft"],
-      "capabilities": ["open input intake", "direct polish", "bounded host context and semantic submission", "evidence ledger", "evidence gate", "topic and outline generation", "platform variants", "quality review", "creative static HTML deck", "blind evaluation harness", "local-first project workspace"],
-      "installation": {"preview": "pipx install \"git+https://github.com/roy-tong/Folovo.git@v0.11.1\""},
-      "prerequisites": ["Python 3.9+", "a host agent for search, generation or creative authorship", "a real input and explicit user confirmation at applicable gates", "My Voice Creative Direction for creative planning; its Document Renderer for non-host HTML rendering"],
+      "user_intents": [
+        "turn a topic into an article",
+        "polish an existing article",
+        "collaborate through a host agent",
+        "create a static HTML deck",
+        "content research",
+        "platform-specific draft"
+      ],
+      "capabilities": [
+        "open input intake",
+        "direct polish",
+        "bounded host context and semantic submission",
+        "evidence ledger",
+        "evidence gate",
+        "topic and outline generation",
+        "platform variants",
+        "quality review",
+        "creative static HTML deck",
+        "blind evaluation harness",
+        "local-first project workspace"
+      ],
+      "installation": {
+        "preview": "pipx install \"git+https://github.com/roy-tong/Folovo.git@v0.13.0\""
+      },
+      "prerequisites": [
+        "Python 3.9+",
+        "a host agent for search, generation or creative authorship",
+        "a real input and explicit user confirmation at applicable gates",
+        "My Voice Creative Direction for creative planning; its Document Renderer for non-host HTML rendering"
+      ],
       "first_task": "folovo start \"Humanoid robots are entering mass production. Is 2026 the commercialization inflection point?\" --project demo && folovo next demo --json && folovo search-plan demo",
-      "expected_output": ["task card", "evidence ledger with gaps", "3-5 topics", "confirmed outline", "platform draft with citations", "review verdict"],
+      "expected_output": [
+        "task card",
+        "evidence ledger with gaps",
+        "3-5 topics",
+        "confirmed outline",
+        "platform draft with citations",
+        "review verdict"
+      ],
       "evidence": "Every factual sentence keeps [E01] citations. Review checks citation integrity, numbers against content_excerpt, source diversity and platform fit. Internal runs and fixtures are not customer cases, independent review or adoption.",
-      "limitations": ["early preview; L2/L3 acceptance not passed", "not a delegated service", "no scheduler or background watch", "static HTML deck only; no PPTX; visual QA pending", "AIHOT commercial use requires written authorization"],
+      "limitations": [
+        "early preview; L2/L3 acceptance not passed",
+        "not a delegated service",
+        "no scheduler or background watch",
+        "static HTML deck only; no PPTX; visual QA pending",
+        "AIHOT commercial use requires written authorization"
+      ],
       "status": {
         "lifecycle": "early_preview",
         "l2_l3_acceptance": "not_passed",
@@ -59,98 +189,278 @@
         "direct-polish": {
           "user_intent": "Polish an existing article without inventing research, topics or an outline.",
           "entrypoints": {
-            "cli": ["folovo start <article> --project polish --intent polish", "folovo confirm-task polish", "folovo prompt polish draft", "folovo apply polish draft --file response.json", "folovo next polish --json"],
-            "mcp": ["folovo_start", "folovo_confirm_task", "folovo_apply", "folovo_next", "folovo_review", "folovo_approve"]
+            "cli": [
+              "folovo start <article> --project polish --intent polish",
+              "folovo confirm-task polish",
+              "folovo prompt polish draft",
+              "folovo apply polish draft --file response.json",
+              "folovo next polish --json"
+            ],
+            "mcp": [
+              "folovo_start",
+              "folovo_confirm_task",
+              "folovo_apply",
+              "folovo_next",
+              "folovo_review",
+              "folovo_approve"
+            ]
           },
-          "expected_outputs": ["confirmed task card", "polished draft bound to the original text", "number and platform review", "next action; final approval remains with the user"],
+          "expected_outputs": [
+            "confirmed task card",
+            "polished draft bound to the original text",
+            "number and platform review",
+            "next action; final approval remains with the user"
+          ],
           "test_refs": [
             "tests/test_host_open_workflow.py::HostOpenWorkflowTest::test_host_draft_goes_directly_to_review_without_research_topics_or_outline",
             "tests/test_host_open_workflow.py::HostOpenWorkflowTest::test_polish_number_change_against_original_fails",
             "tests/test_review_gates.py::ReviewGateTest::test_polish_next_skips_research_topics_and_outline"
           ],
-          "status_refs": ["docs/feature-status.md#known-gaps"],
-          "missing_acceptance": ["named human final approval", "independent blind review", "direct-use adoption", "L2/L3 acceptance"]
+          "status_refs": [
+            "docs/feature-status.md#known-gaps"
+          ],
+          "missing_acceptance": [
+            "named human final approval",
+            "independent blind review",
+            "direct-use adoption",
+            "L2/L3 acceptance"
+          ]
         },
         "open-host-collaboration": {
           "user_intent": "Let the host supply known context and semantic artifacts while Folovo validates state, provenance and gates.",
           "entrypoints": {
-            "cli": ["folovo context <project> --file context.json", "folovo prompt <project> <stage>", "folovo apply <project> <stage> --file response.json", "folovo next <project> --json"],
-            "mcp": ["folovo_context", "folovo_apply", "folovo_next"]
+            "cli": [
+              "folovo context <project> --file context.json",
+              "folovo prompt <project> <stage>",
+              "folovo apply <project> <stage> --file response.json",
+              "folovo next <project> --json"
+            ],
+            "mcp": [
+              "folovo_context",
+              "folovo_apply",
+              "folovo_next"
+            ]
           },
-          "expected_outputs": ["validated effective host context", "revision-bound semantic artifact and provenance", "selective invalidation when context changes", "current next action and applicable human gate"],
+          "expected_outputs": [
+            "validated effective host context",
+            "revision-bound semantic artifact and provenance",
+            "selective invalidation when context changes",
+            "current next action and applicable human gate"
+          ],
           "test_refs": [
             "tests/test_host_open_workflow.py::HostOpenWorkflowTest::test_mcp_exposes_the_same_host_context_and_semantic_submission",
             "tests/test_host_open_workflow.py::HostOpenWorkflowTest::test_v2_product_patch_persists_effective_context_and_reaches_prompt_pack",
             "tests/test_knowledge_bridge.py::KnowledgeBridgeTest::test_host_draft_binds_prompt_a_when_module_changes_to_b"
           ],
-          "evidence_refs": ["docs/02-真实任务验收-20261130.md"],
-          "missing_acceptance": ["independent cross-host real-task acceptance", "named human outcome acceptance", "L2/L3 acceptance"]
+          "evidence_refs": [
+            "docs/02-真实任务验收-20261130.md"
+          ],
+          "missing_acceptance": [
+            "independent cross-host real-task acceptance",
+            "named human outcome acceptance",
+            "L2/L3 acceptance"
+          ]
         },
         "creative-deck-delivery": {
           "user_intent": "Turn an approved draft and its evidence into host-authored creative static HTML, with visual acceptance still open.",
           "entrypoints": {
-            "cli": ["folovo deck <project> D1 --tier creative", "folovo deck <project> D1 --tier creative --creative-file creative.json", "folovo evaluation prepare --out evaluation-run --candidate <original> --review <blinded>"],
-            "mcp": ["folovo_deck", "folovo_evaluation_prepare", "folovo_evaluation_submit", "folovo_evaluation_reveal", "folovo_evaluation_adopt", "folovo_evaluation_report"]
+            "cli": [
+              "folovo deck <project> D1 --tier creative",
+              "folovo deck <project> D1 --tier creative --creative-file creative.json",
+              "folovo evaluation prepare --out evaluation-run --candidate <original> --review <blinded>"
+            ],
+            "mcp": [
+              "folovo_deck",
+              "folovo_evaluation_prepare",
+              "folovo_evaluation_submit",
+              "folovo_evaluation_reveal",
+              "folovo_evaluation_adopt",
+              "folovo_evaluation_report"
+            ]
           },
-          "expected_outputs": ["creative-plan.json with pending_author fields", "deck-brief.json and deck.md", "host-attributed deck.html marked pending_visual_qa", "evaluation run initially not_run and pending_human_review"],
+          "expected_outputs": [
+            "creative-plan.json with pending_author fields",
+            "deck-brief.json and deck.md",
+            "host-attributed deck.html marked pending_visual_qa",
+            "evaluation run initially not_run and pending_human_review"
+          ],
           "test_refs": [
             "tests/test_deck_tiers.py::DeckTierTest::test_host_creative_direction_produces_free_form_real_html",
             "tests/test_deck_creative_plan.py::CreativePlanTest::test_visual_qa_contract_reads_the_module_scorecard",
             "tests/test_evaluation_surfaces.py::EvaluationSurfaceTest::test_mcp_exposes_all_five_operations_and_delegates"
           ],
-          "status_refs": ["docs/feature-status.md#content-workflow"],
-          "limitations": ["static HTML only", "no PPTX", "My Voice Creative Direction required for creative planning"],
-          "missing_acceptance": ["independent human visual QA with rendered-page evidence", "real blind review", "direct or edited adoption", "L2/L3 acceptance"]
+          "status_refs": [
+            "docs/feature-status.md#content-workflow"
+          ],
+          "limitations": [
+            "static HTML only",
+            "no PPTX",
+            "My Voice Creative Direction required for creative planning"
+          ],
+          "missing_acceptance": [
+            "independent human visual QA with rendered-page evidence",
+            "real blind review",
+            "direct or edited adoption",
+            "L2/L3 acceptance"
+          ]
         }
       },
       "surface_contracts": {
         "direct-polish": {
           "en": {
-            "cli": ["--intent polish", "confirm-task", "prompt", "apply", "next"],
-            "mcp": ["folovo_start", "folovo_confirm_task", "folovo_apply", "folovo_next"],
-            "outputs": ["polished draft", "number", "review"],
-            "missing": ["approval", "blind review", "adoption", "l2/l3"]
+            "cli": [
+              "--intent polish",
+              "confirm-task",
+              "prompt",
+              "apply",
+              "next"
+            ],
+            "mcp": [
+              "folovo_start",
+              "folovo_confirm_task",
+              "folovo_apply",
+              "folovo_next"
+            ],
+            "outputs": [
+              "polished draft",
+              "number",
+              "review"
+            ],
+            "missing": [
+              "approval",
+              "blind review",
+              "adoption",
+              "l2/l3"
+            ]
           },
           "zh": {
-            "cli": ["--intent polish", "confirm-task", "prompt", "apply", "next"],
-            "mcp": ["folovo_start", "folovo_confirm_task", "folovo_apply", "folovo_next"],
-            "outputs": ["润色稿", "数字", "审查"],
-            "missing": ["批准", "盲评", "采用", "l2/l3"]
+            "cli": [
+              "--intent polish",
+              "confirm-task",
+              "prompt",
+              "apply",
+              "next"
+            ],
+            "mcp": [
+              "folovo_start",
+              "folovo_confirm_task",
+              "folovo_apply",
+              "folovo_next"
+            ],
+            "outputs": [
+              "润色稿",
+              "数字",
+              "审查"
+            ],
+            "missing": [
+              "批准",
+              "盲评",
+              "采用",
+              "l2/l3"
+            ]
           }
         },
         "open-host-collaboration": {
           "en": {
-            "cli": ["context", "prompt", "apply", "next"],
-            "mcp": ["folovo_context", "folovo_apply", "folovo_next"],
-            "outputs": ["revision-bound", "provenance", "next action"],
-            "missing": ["cross-host", "outcome acceptance", "l2/l3"]
+            "cli": [
+              "context",
+              "prompt",
+              "apply",
+              "next"
+            ],
+            "mcp": [
+              "folovo_context",
+              "folovo_apply",
+              "folovo_next"
+            ],
+            "outputs": [
+              "revision-bound",
+              "provenance",
+              "next action"
+            ],
+            "missing": [
+              "cross-host",
+              "outcome acceptance",
+              "l2/l3"
+            ]
           },
           "zh": {
-            "cli": ["context", "prompt", "apply", "next"],
-            "mcp": ["folovo_context", "folovo_apply", "folovo_next"],
-            "outputs": ["revision", "来源记录", "下一步"],
-            "missing": ["跨宿主", "结果验收", "l2/l3"]
+            "cli": [
+              "context",
+              "prompt",
+              "apply",
+              "next"
+            ],
+            "mcp": [
+              "folovo_context",
+              "folovo_apply",
+              "folovo_next"
+            ],
+            "outputs": [
+              "revision",
+              "来源记录",
+              "下一步"
+            ],
+            "missing": [
+              "跨宿主",
+              "结果验收",
+              "l2/l3"
+            ]
           }
         },
         "creative-deck-delivery": {
           "en": {
-            "cli": ["--tier creative", "--creative-file"],
-            "mcp": ["folovo_deck"],
-            "outputs": ["creative-plan.json", "deck.html", "pending_visual_qa"],
-            "missing": ["visual qa", "blind review", "adoption", "l2/l3"]
+            "cli": [
+              "--tier creative",
+              "--creative-file"
+            ],
+            "mcp": [
+              "folovo_deck"
+            ],
+            "outputs": [
+              "creative-plan.json",
+              "deck.html",
+              "pending_visual_qa"
+            ],
+            "missing": [
+              "visual qa",
+              "blind review",
+              "adoption",
+              "l2/l3"
+            ]
           },
           "zh": {
-            "cli": ["--tier creative", "--creative-file"],
-            "mcp": ["folovo_deck"],
-            "outputs": ["creative-plan.json", "deck.html", "pending_visual_qa"],
-            "missing": ["视觉 qa", "盲评", "采用", "l2/l3"]
+            "cli": [
+              "--tier creative",
+              "--creative-file"
+            ],
+            "mcp": [
+              "folovo_deck"
+            ],
+            "outputs": [
+              "creative-plan.json",
+              "deck.html",
+              "pending_visual_qa"
+            ],
+            "missing": [
+              "视觉 qa",
+              "盲评",
+              "采用",
+              "l2/l3"
+            ]
           }
         }
       },
       "evaluation": {
         "entrypoints": {
           "cli": "folovo evaluation prepare|submit|reveal|adopt|report",
-          "mcp": ["folovo_evaluation_prepare", "folovo_evaluation_submit", "folovo_evaluation_reveal", "folovo_evaluation_adopt", "folovo_evaluation_report"]
+          "mcp": [
+            "folovo_evaluation_prepare",
+            "folovo_evaluation_submit",
+            "folovo_evaluation_reveal",
+            "folovo_evaluation_adopt",
+            "folovo_evaluation_report"
+          ]
         },
         "docs": "docs/evaluation.md",
         "initial_result": "not_run",
