@@ -24,8 +24,8 @@
         "research watches"
       ],
       "installation": {
-        "stable": "pipx install askovo==2.30.0",
-        "preview": "pipx install askovo==2.30.0"
+        "stable": "pipx install askovo==2.30.1",
+        "preview": "pipx install askovo==2.30.1"
       },
       "prerequisites": [
         "a consequential decision",
@@ -65,8 +65,8 @@
         "lifecycle follow-up"
       ],
       "installation": {
-        "stable": "pipx install growovo==1.8.0",
-        "preview": "pipx install growovo==1.8.0"
+        "stable": "pipx install growovo==1.9.0",
+        "preview": "pipx install growovo==1.9.0"
       },
       "prerequisites": [
         "a real repository",
@@ -107,8 +107,8 @@
         "local task and billing registry resolution"
       ],
       "installation": {
-        "stable": "pipx install verovo==1.4.0",
-        "preview": "pipx install verovo==1.4.0"
+        "stable": "pipx install verovo==1.4.1",
+        "preview": "pipx install verovo==1.4.1"
       },
       "prerequisites": [
         "accessible local agent logs or supplier records",
@@ -152,7 +152,7 @@
         "local-first project workspace"
       ],
       "installation": {
-        "preview": "pipx install \"git+https://github.com/roy-tong/Folovo.git@v0.13.1\""
+        "preview": "pipx install \"git+https://github.com/roy-tong/Folovo.git@v0.14.0\""
       },
       "prerequisites": [
         "Python 3.9+",
