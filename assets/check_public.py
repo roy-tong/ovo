@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 
 root = Path(sys.argv[1]).resolve()
 folovo_root = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else root.parent / "Folovo"
-products = ("askovo", "growovo", "verovo", "folovo")
+products = ("askovo", "growovo", "verovo", "folovo", "ovo-lab")
 pages = (
     {"index.html", "en.html"}
     | {p + n + ".html" for p in ("", "en-") for n in ("cases", "journal", "start", "about")}

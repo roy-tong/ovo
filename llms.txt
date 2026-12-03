@@ -29,6 +29,11 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Product entry: https://roy-tong.github.io/ovo/folovo/ and https://roy-tong.github.io/ovo/folovo/en.html
   Repository: https://github.com/roy-tong/Folovo
 
+- **ovo-lab**（共享层）：四个产品共用的交付验收层。把一次 Agent 任务整理成可携带的 Proof Bundle，用 PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED 五态复核完成声明；不证明业务结果，也不替代专业签署。Open source, MIT; `pip install ovo-lab==0.10.1`.
+  Shared delivery acceptance layer for agent work: contract, trace, evidence, checks, proof and replay.
+  Repository: https://github.com/roy-tong/ovo-lab
+  Product entry: https://roy-tong.github.io/ovo/ovo-lab/ and https://roy-tong.github.io/ovo/ovo-lab/en.html
+
 ## Agent 与网站入口 / Agent and website entry points
 
 - Capability manifest / Agent task discovery: https://roy-tong.github.io/ovo/agent-tools.json
