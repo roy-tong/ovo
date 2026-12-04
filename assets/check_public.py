@@ -32,6 +32,10 @@ allowed = pages | {
     "assets/fonts/Geist-Variable.woff2", "assets/fonts/GeistMono-Variable.woff2",
     "assets/fonts/Archivo-Variable.woff2",
     "verify/pkg/ovo_verify_wasm.js", "verify/pkg/ovo_verify_wasm_bg.wasm",
+    "verify/fixtures/otel-usage-reconciliation.json",
+    "verify/fixtures/claude-cache-billing.jsonl",
+    "verify/fixtures/agent-acceptance-boundary.jsonl",
+    "verify/fixtures/idempotent-readback.json",
 }
 scenario_ids = ("direct-polish", "open-host-collaboration", "creative-deck-delivery")
 website_surfaces = ("folovo/index.html", "folovo/en.html", "llms.txt", "README.md")
