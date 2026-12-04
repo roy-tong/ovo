@@ -13,13 +13,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def replace_block(text, tag, replacement):
     pattern = re.compile(
-        r"<!--(?:OVO|VERSION):" + re.escape(tag) + r"-->.*?<!--/(?:OVO|VERSION):" + re.escape(tag) + r"-->",
+        r"(<!--(?:OVO|VERSION):" + re.escape(tag) + r"-->)(.*?)(<!--/(?:OVO|VERSION):" + re.escape(tag) + r"-->)",
         re.DOTALL,
     )
-    style = "OVO" if ("<!--OVO:%s-->" % tag) in text else "VERSION"
-    opening = "<!--%s:%s-->" % (style, tag)
-    closing = "<!--/%s:%s-->" % (style, tag)
-    updated, count = pattern.subn(opening + replacement + closing, text)
+
+    def _sub(match):
+        opening, inner, closing = match.group(1), match.group(2), match.group(3)
+        if inner.lstrip().startswith("```bash\n") and inner.rstrip().endswith("```"):
+            return opening + "\n```bash\n" + replacement + "\n```\n" + closing
+        return opening + replacement + closing
+
+    updated, count = pattern.subn(_sub, text)
     if count != 1:
         raise ValueError("expected one marked block for %s, found %d" % (tag, count))
     return updated
@@ -39,7 +43,11 @@ def render(text, products, html=False):
             replacement = install_block(product, channel, html=html)
             if ("<!--OVO:%s-->" % tag) in text or ("<!--VERSION:%s-->" % tag) in text:
                 text = replace_block(text, tag, replacement)
-            elif replacement in text:
+            elif (
+                replacement in text
+                and ("<!--OVO:%s-" % name) not in text
+                and ("<!--VERSION:%s-" % name) not in text
+            ):
                 style = "VERSION" if html else "OVO"
                 text = text.replace(
                     replacement,

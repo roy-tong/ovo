@@ -26,8 +26,14 @@
       <div class="kicker">VEROVO · AI ECONOMICS &amp; FINANCIAL VERIFICATION</div>
       <h1>让每一项 AI 支出，<br>都有可复核的业务依据。</h1>
       <p>Verovo 从买方任务出发，连接供应商账单、用量记录、执行尝试和独立验收结果。第一项委托只做一个供应商、一个账期：核清这笔钱该不该付，再判断下一项同类任务交给谁。</p>
-      <div class="links"><a class="line-link" href="#start">运行离线样例 ↓</a><a class="line-link" href="https://roy-tong.github.io/Verovo/examples/replayable-period.html">查看可重放账期 ↗</a><a class="line-link" href="https://github.com/roy-tong/Verovo">GitHub 源码 ↗</a></div>
+      <div class="links"><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/campaigns/audit-report-2026-09.md">110+ 仓库 / 14+ 合并 PR 审计报告 ↗</a><a class="line-link" href="#start">本地运行 ↓</a><a class="line-link" href="/ovo/verify/">浏览器 WASM 校验 ↗</a><a class="line-link" href="https://github.com/roy-tong/Verovo">GitHub 源码 ↗</a></div>
     </div>
+
+    <article class="quick tone-2" aria-labelledby="public-audit">
+      <div><h2 id="public-audit">公开审计实绩：110+ 个 AI 计费工具核查，14+ 个上游 PR 已合并。</h2><p>我们对 110+ 个开源 Claude Code、Codex、网关与可观测工具做了源码级核查，提交 65+ 项有代码证据的计费缺陷（覆盖 5 类系统性算错钱问题），已有 14+ 个修复合并进上游，包括 <code>langfuse #17117</code>（34k★）、<code>claude-hud #758</code>（27.9k★）、<code>openlit #1543</code>、<code>codeburn #1264</code> 与 <code>tokendash #37</code>。</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/campaigns/audit-report-2026-09.md">阅读完整 Token 计量缺陷报告 ↗</a></div>
+      <div class="terminal"><div class="kicker">10 秒扫描本机真实日志（零上传）</div><pre><code>pipx install verovo==1.4.1
+verovo sources --check --out-prefix /tmp/verovo-source</code></pre><p class="sample-output">直接扫描本机 Claude Code / Codex 日志；缺失单价保持未知，不臆造数字。</p></div>
+    </article>
 
     <article class="quick tone-2" aria-labelledby="first-offering">
       <div><h2 id="first-offering">第一项委托：一个供应商，一个账期。</h2><p>客户提供已授权的账单、当期计价条款、用量和任务记录；Verovo 把费用逐项匹配到执行记录，列出差异、待补证据和处置建议；客户验收后决定付款、补证或向供应商提出异议。</p><p class="sample-output">首单交付物：逐项复算表 + 差异证据 + 待补材料清单。报价、月支出门槛与节省承诺均待客户验证。</p></div>

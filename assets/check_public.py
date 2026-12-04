@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 
 root = Path(sys.argv[1]).resolve()
 folovo_root = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else root.parent / "Folovo"
-products = ("askovo", "growovo", "verovo", "folovo", "ovo-lab")
+products = ("askovo", "growovo", "verovo", "folovo", "ovo-lab", "verify")
 pages = (
     {"index.html", "en.html"}
     | {p + n + ".html" for p in ("", "en-") for n in ("cases", "journal", "start", "about")}
@@ -31,6 +31,7 @@ allowed = pages | {
     "assets/askovo.webp", "assets/growovo.webp", "assets/verovo.webp",
     "assets/fonts/Geist-Variable.woff2", "assets/fonts/GeistMono-Variable.woff2",
     "assets/fonts/Archivo-Variable.woff2",
+    "verify/pkg/ovo_verify_wasm.js", "verify/pkg/ovo_verify_wasm_bg.wasm",
 }
 scenario_ids = ("direct-polish", "open-host-collaboration", "creative-deck-delivery")
 website_surfaces = ("folovo/index.html", "folovo/en.html", "llms.txt", "README.md")

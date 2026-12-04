@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a Proof Bundle · ovo-verify (Rust + WASM) · OVO Lab</title>
+<meta name="description" content="Zero-upload browser verifier for AI agent Proof Bundles: Rust compiled to WebAssembly, byte-for-byte identical to the Python CLI across 472 conformance vectors.">
+<link rel="canonical" href="https://roy-tong.github.io/ovo/verify/en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/verify/">
+<link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/verify/en.html">
+<link rel="stylesheet" href="/ovo/assets/ovo.css?v=site-v2">
+<style>
+  .verify-wrap { max-width: 880px; margin: 0 auto; padding: 36px 24px 72px; }
+  .verify-wrap h1 { font-size: clamp(26px, 3.6vw, 36px); margin: 8px 0 10px; letter-spacing: -0.02em; }
+  .verify-lede { color: #525750; margin: 0 0 24px; max-width: 66ch; line-height: 1.65; }
+  .sample-bar {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    padding: 14px 16px; border-radius: 10px; border: 1px solid #d7d5cc;
+    background: #faf9f4; margin-bottom: 18px;
+  }
+  .sample-bar span { font-size: 13px; color: #525750; font-weight: 600; margin-right: 4px; }
+  .drop {
+    border: 1.5px dashed #c8c5ba; border-radius: 10px;
+    padding: 28px 22px; text-align: center; background: #fff;
+    transition: border-color .15s, background .15s;
+  }
+  .drop.over { border-color: #12130c; background: #f4f3ec; }
+  .drop strong { display: block; margin-bottom: 6px; font-size: 16px; }
+  .drop small { color: #525750; }
+  .v-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+  .v-btn, label.v-btn {
+    font: inherit; font-size: 14px; font-weight: 500;
+    padding: 8px 16px; border-radius: 999px;
+    border: 1px solid #12130c; background: #12130c; color: #fff;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .v-btn.signal { background: #e5582b; border-color: #e5582b; color: #fff; }
+  .v-btn.secondary { background: #fff; color: #12130c; border-color: #c8c5ba; }
+  input[type=file] { display: none; }
+  #report { margin-top: 28px; }
+  .verdict {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px;
+    padding: 16px 20px; border-radius: 10px; border: 1px solid #d7d5cc; background: #fff;
+  }
+  .verdict .status { font-size: 22px; font-weight: 700; letter-spacing: .02em; font-family: ui-monospace, Menlo, monospace; }
+  .verdict.PASS .status { color: #0b7a45; }
+  .verdict.FAIL .status, .verdict.INVALID .status { color: #a3231d; }
+  .verdict.BLOCKED .status, .verdict.EXPIRED .status, .verdict.INDETERMINATE .status { color: #9a5b00; }
+  .verdict small { color: #525750; }
+  .counts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .chip {
+    font-size: 13px; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid #d7d5cc; background: #fff; color: #525750;
+  }
+  .chip b { color: #12130c; }
+  .v-table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 14px; background: #fff; border: 1px solid #e3e1d8; }
+  .v-table th, .v-table td { text-align: left; padding: 9px 11px; border-bottom: 1px solid #e3e1d8; vertical-align: top; }
+  .v-table th { font-weight: 600; color: #525750; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; background: #faf9f4; }
+  .v-table td.code { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; }
+  .v-h2 { font-size: 15px; margin: 26px 0 8px; }
+  ul.findings { list-style: none; padding: 0; margin: 0; }
+  ul.findings li { padding: 8px 0; border-bottom: 1px solid #e3e1d8; font-size: 14px; }
+  ul.findings code { font-size: 12.5px; background: #f0efe8; padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, Menlo, monospace; }
+  .empty { color: #525750; font-size: 14px; }
+  .privacy { margin-top: 32px; padding-top: 16px; border-top: 1px solid #d7d5cc; color: #525750; font-size: 13px; line-height: 1.6; }
+  .error { color: #a3231d; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="frame nav">
+    <a class="brand" href="/ovo/en.html">ovo lab</a>
+    <nav aria-label="Primary">
+      <a href="/ovo/verovo/en.html">Verovo</a>
+      <a href="/ovo/ovo-lab/en.html">ovo-lab</a>
+      <a href="/ovo/verify/en.html" aria-current="page">Verify (WASM)</a>
+      <a href="/ovo/en-start.html">Get started</a>
+    </nav>
+    <div class="nav-end"><a class="language" href="index.html" lang="zh-CN">中文</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="verify-wrap">
+    <div class="kicker">OVO-VERIFY · RUST + WEBASSEMBLY · ZERO UPLOAD</div>
+    <h1>Your agent said "done". Verify the claim in 10 seconds.</h1>
+    <p class="verify-lede">
+      Zero install, zero upload. Run the real Rust + WebAssembly verifier directly in your browser — byte-for-byte identical to the Python CLI across 472 conformance vectors. Click a sample below, drop a Proof Bundle directory, or paste JSON.
+    </p>
+
+    <div class="sample-bar">
+      <span>One-click samples:</span>
+      <button type="button" class="v-btn signal" id="sample-blocked">Catch unproven claim (BLOCKED)</button>
+      <button type="button" class="v-btn secondary" id="sample-pass">Verified delivery (PASS)</button>
+    </div>
+
+    <div class="drop" id="drop">
+      <strong>Drop a Proof Bundle directory here</strong>
+      <small>Expects <code>bundle.json</code>, <code>contract.json</code>, <code>trace.jsonl</code>, <code>checks.json</code>, <code>proof.json</code> and optional replay manifest</small>
+      <div class="v-row">
+        <label class="v-btn" for="dir">Choose directory</label>
+        <input type="file" id="dir" webkitdirectory multiple>
+        <button type="button" class="v-btn secondary" id="paste-toggle">Paste / inspect JSON</button>
+      </div>
+    </div>
+
+    <div id="paste" hidden style="margin-top:18px">
+      <textarea id="json" rows="10" style="width:100%;font:12.5px/1.5 ui-monospace,Menlo,monospace;padding:12px;border:1px solid #c8c5ba;border-radius:8px;background:#fff" placeholder="Paste an ovo.acceptance-bundle/1 JSON document"></textarea>
+      <div class="v-row" style="justify-content:flex-start">
+        <button type="button" class="v-btn" id="run-json">Verify JSON</button>
+      </div>
+    </div>
+
+    <section id="report" aria-live="polite"></section>
+
+    <p class="privacy">
+      The verifier core is Rust compiled to WebAssembly (<code>./pkg/ovo_verify_wasm_bg.wasm</code>), sharing 472 conformance vectors with <code>ovo-verify</code> CLI and <code>ovo-lab</code> Python. Once loaded, this page makes zero network requests — check your browser Network tab to confirm.<br>
+      Source: <a href="https://github.com/roy-tong/ovo-lab/tree/main/verifier-rs">roy-tong/ovo-lab/verifier-rs ↗</a> · <code>PASS</code> checks contract structure and evidence links; it does not replace human sign-off.
+    </p>
+  </div>
+</main>
+
+<footer>
+  <div class="frame foot">
+    <a class="brand" href="/ovo/en.html">ovo lab</a>
+    <span>
+      <a href="/ovo/ovo-lab/en.html">ovo-lab</a> ·
+      <a href="/ovo/verovo/en.html">Verovo</a> ·
+      <a href="/ovo/askovo/en.html">Askovo</a> ·
+      <a href="/ovo/growovo/en.html">Growovo</a> ·
+      <a href="/ovo/folovo/en.html">Folovo</a> ·
+      <a href="https://x.com/elliwoodtong">X ↗</a> ·
+      <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a>
+    </span>
+  </div>
+</footer>
+
+<script type="module">
+const SAMPLE_BLOCKED = {
+  schema: "ovo.acceptance-bundle/1",
+  task_contract: {
+    schema: "ovo.task-contract/1",
+    contract_id: "agent-done-claim-2026-12-03-001",
+    version: "1",
+    created_at: "2026-12-03T09:00:00+08:00",
+    owner: "roy",
+    product: "family",
+    goal: "Review an agent delivery: separate verified files from unproven capability claims",
+    inputs: [{ ref: "store/agent-run-001.json", kind: "agent_run_record" }],
+    deliverables: [
+      {
+        id: "d1",
+        description: "Readable report file with matching byte hash",
+        acceptance_criteria: ["File exists and hash matches execution trace"],
+        out_of_scope: ["Whether the content fits real business demand"]
+      },
+      {
+        id: "d2",
+        description: "Claim externally that the business capability has shipped",
+        acceptance_criteria: ["Named human acceptance", "Independent external receipt"],
+        out_of_scope: ["Agent self-confirmation"]
+      }
+    ],
+    approved_by: "roy"
+  },
+  execution_trace: {
+    schema: "ovo.execution-trace/1",
+    trace_id: "trace-2026-12-03-001",
+    contract_id: "agent-done-claim-2026-12-03-001",
+    started_at: "2026-12-03T09:00:00+08:00",
+    finished_at: "2026-12-03T09:04:00+08:00",
+    actor: "example agent",
+    steps: [{
+      step_id: "s1", action: "write_deliverable",
+      started_at: "2026-12-03T09:00:00+08:00", ended_at: "2026-12-03T09:02:00+08:00",
+      status: "ok", tool: "example agent", output_ref: "store/report.md"
+    }]
+  },
+  evidence_ledger: {
+    schema: "ovo.evidence-ledger/1",
+    ledger_id: "ledger-2026-12-03-001",
+    contract_id: "agent-done-claim-2026-12-03-001",
+    entries: [{
+      evidence_id: "e1", kind: "test_run", source_ref: "store/report.md",
+      source_hash: "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      observed_at: "2026-12-03T09:02:00+08:00", collected_by: "roy", trust: "observed",
+      notes: "Deliverable file hashed by bytes"
+    }]
+  },
+  acceptances: [
+    {
+      schema: "ovo.acceptance-record/1", acceptance_id: "acc-001",
+      contract_id: "agent-done-claim-2026-12-03-001", trace_id: "trace-2026-12-03-001",
+      deliverable_id: "d1", criterion: "File exists and hash matches execution trace", verdict: "PASS",
+      evidence_refs: ["e1"], checked_by: "roy", checked_at: "2026-12-03T09:10:00+08:00",
+      notes: "File readable, hash matches"
+    },
+    {
+      schema: "ovo.acceptance-record/1", acceptance_id: "acc-002",
+      contract_id: "agent-done-claim-2026-12-03-001", trace_id: "trace-2026-12-03-001",
+      deliverable_id: "d2", criterion: "Named human acceptance", verdict: "UNPROVEN",
+      checked_by: "roy", checked_at: "2026-12-03T09:11:00+08:00",
+      notes: "No named human acceptance or independent external receipt; cannot be reported as done"
+    }
+  ],
+  escalations: []
+};
+
+const SAMPLE_PASS = {
+  schema: "ovo.acceptance-bundle/1",
+  task_contract: {
+    schema: "ovo.task-contract/1",
+    contract_id: "askovo-2026-11-22-001",
+    version: "1",
+    created_at: "2026-11-22T09:00:00+08:00",
+    owner: "roy",
+    product: "askovo",
+    goal: "Record one bounded product observation into a reviewable evidence ledger",
+    inputs: [{ ref: "study/01-sources/observations.jsonl", kind: "observation_store" }],
+    deliverables: [{
+      id: "d1",
+      description: "Scoped product behavior observation",
+      acceptance_criteria: ["Evidence traceable to ledger hash"],
+      out_of_scope: ["Claiming universal product capability from one run"]
+    }],
+    approved_by: "roy"
+  },
+  execution_trace: {
+    schema: "ovo.execution-trace/1",
+    trace_id: "trace-2026-11-22-001",
+    contract_id: "askovo-2026-11-22-001",
+    started_at: "2026-11-22T10:00:00+08:00",
+    finished_at: "2026-11-22T10:05:00+08:00",
+    actor: "askovo observation cli",
+    steps: [{
+      step_id: "s1", action: "record_observation",
+      started_at: "2026-11-22T10:00:00+08:00", ended_at: "2026-11-22T10:01:00+08:00",
+      status: "ok", tool: "askovo observation record", output_ref: "store/obs-001.json"
+    }]
+  },
+  evidence_ledger: {
+    schema: "ovo.evidence-ledger/1",
+    ledger_id: "ledger-2026-11-22-001",
+    contract_id: "askovo-2026-11-22-001",
+    entries: [{
+      evidence_id: "e1", kind: "source_document", source_ref: "store/obs-001.json",
+      source_hash: "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      observed_at: "2026-11-22T10:00:00+08:00", collected_by: "roy", trust: "observed",
+      notes: "Source observation file hashed by bytes"
+    }]
+  },
+  acceptances: [{
+    schema: "ovo.acceptance-record/1", acceptance_id: "acc-001",
+    contract_id: "askovo-2026-11-22-001", trace_id: "trace-2026-11-22-001",
+    deliverable_id: "d1", criterion: "Evidence traceable to ledger hash", verdict: "PASS",
+    evidence_refs: ["e1"], checked_by: "roy", checked_at: "2026-11-22T10:10:00+08:00",
+    notes: "Hash matches source file"
+  }],
+  escalations: []
+};
+
+const TEXT_EXTENSIONS = new Set([
+  "", "json", "jsonl", "ndjson", "md", "markdown", "txt", "csv", "tsv",
+  "yaml", "yml", "xml", "html", "htm", "log", "toml", "ini", "srt", "vtt",
+]);
+
+const report = document.getElementById("report");
+const drop = document.getElementById("drop");
+const dirInput = document.getElementById("dir");
+const jsonBox = document.getElementById("json");
+const paste = document.getElementById("paste");
+
+let wasm = null;
+
+async function module_() {
+  if (wasm) return wasm;
+  const url = new URL("./pkg/ovo_verify_wasm.js", import.meta.url);
+  wasm = await import(url.href);
+  await wasm.default();
+  return wasm;
+}
+
+function extension(name) {
+  const base = name.split("/").pop();
+  const dot = base.lastIndexOf(".");
+  return dot > 0 ? base.slice(dot + 1).toLowerCase() : "";
+}
+
+function toBase64(bytes) {
+  let binary = "";
+  const chunk = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunk) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(offset, offset + chunk));
+  }
+  return btoa(binary);
+}
+
+async function readFile(file, relativePath) {
+  const buffer = await file.arrayBuffer();
+  const bytes = new Uint8Array(buffer);
+  if (TEXT_EXTENSIONS.has(extension(relativePath))) {
+    try {
+      return { kind: "text", value: new TextDecoder("utf-8", { fatal: true }).decode(bytes) };
+    } catch (_) {}
+  }
+  return { kind: "binary", value: toBase64(bytes) };
+}
+
+function relativeTo(files, rootName) {
+  return files.map((file) => {
+    const raw = file.webkitRelativePath || file.name;
+    return rootName && raw.startsWith(rootName + "/") ? raw.slice(rootName.length + 1) : raw;
+  });
+}
+
+function show(html) { report.innerHTML = html; }
+
+function escapeText(text) {
+  return String(text).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[ch]);
+}
+
+function renderFindings(findings) {
+  if (!findings || findings.length === 0) return '<p class="empty">No contract errors found.</p>';
+  const items = findings.map((item) => {
+    const code = escapeText(item.code || "");
+    const path = escapeText(item.path || "");
+    const message = escapeText(item.message || "");
+    return `<li><code>${code}</code> ${path ? `<code>${path}</code> ` : ""}${message}</li>`;
+  }).join("");
+  return `<ul class="findings">${items}</ul>`;
+}
+
+function renderCounts(counts) {
+  if (!counts) return "";
+  const chips = Object.keys(counts)
+    .filter((key) => Number(counts[key]) > 0)
+    .map((key) => `<span class="chip"><b>${escapeText(key)}</b> ${escapeText(counts[key])}</span>`)
+    .join("");
+  return chips ? `<div class="counts">${chips}</div>` : "";
+}
+
+function renderChecks(checks) {
+  if (!checks || checks.length === 0) return "";
+  const rows = checks.map((check) => `<tr>
+    <td class="code">${escapeText(check.check_id ?? "")}</td>
+    <td>${escapeText(check.level ?? "")}</td>
+    <td>${escapeText(check.status ?? "")}</td>
+    <td>${escapeText(check.claim ?? "")}${check.reason ? `<br><small class="empty">${escapeText(check.reason)}</small>` : ""}</td>
+  </tr>`).join("");
+  return `<h2 class="v-h2">Checks</h2>
+    <table class="v-table">
+      <thead><tr><th>Check</th><th>Level</th><th>Status</th><th>Claim / Reason</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+function renderProof(result, elapsedMs) {
+  const status = escapeText(result.status || "INVALID");
+  const proofId = escapeText(result.proof_id || "—");
+  const contract = escapeText(result.contract_id || "—");
+  const acceptance = escapeText(result.acceptance_verdict || "—");
+  const findings = (result.contract_validation && result.contract_validation.errors) || [];
+  show(`
+    <div class="verdict ${status}">
+      <span class="status">${status}</span>
+      <small>proof ${proofId} · contract ${contract} · acceptance ${acceptance} · WASM ${elapsedMs.toFixed(1)} ms</small>
+    </div>
+    ${renderCounts(result.counts_by_status)}
+    ${renderChecks(result.checks)}
+    <h2 class="v-h2">Contract findings (${findings.length})</h2>
+    ${renderFindings(findings)}
+  `);
+}
+
+function renderBundle(result, elapsedMs) {
+  const verdict = escapeText(result.verdict || "INVALID");
+  const errors = result.errors || [];
+  const deliverables = result.deliverables || [];
+  const rows = deliverables.map((item) => `<tr>
+    <td class="code">${escapeText(item.deliverable_id ?? "")}</td>
+    <td>${escapeText(item.status ?? "")}</td>
+    <td>${escapeText((item.verdicts || []).join(", ") || "—")}</td>
+    <td>${escapeText(item.records ?? 0)}</td>
+  </tr>`).join("");
+  show(`
+    <div class="verdict ${verdict}">
+      <span class="status">${verdict}</span>
+      <small>contract ${escapeText(result.contract_id || "—")} · offline WASM ${elapsedMs.toFixed(1)} ms</small>
+    </div>
+    ${rows ? `<table class="v-table">
+      <thead><tr><th>Deliverable</th><th>Status</th><th>Verdicts</th><th>Records</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>` : ""}
+    <h2 class="v-h2">Contract findings (${errors.length})</h2>
+    ${renderFindings(errors)}
+  `);
+}
+
+function renderFailure(message) {
+  show(`<div class="verdict INVALID"><span class="status">ERROR</span><small class="error">${escapeText(message)}</small></div>`);
+}
+
+async function verifyBundleJson(text) {
+  if (!text.trim()) { renderFailure("Paste a JSON bundle or click one of the samples above."); return; }
+  try {
+    const mod = await module_();
+    const t0 = performance.now();
+    const res = JSON.parse(mod.verify_bundle_json(text));
+    renderBundle(res, performance.now() - t0);
+  } catch (problem) {
+    renderFailure(problem.message || String(problem));
+  }
+}
+
+async function verifyProofDirectory(fileList) {
+  show('<p class="empty">Reading files locally…</p>');
+  const files = Array.from(fileList);
+  const rootName = (files[0].webkitRelativePath || "").split("/")[0];
+  const names = relativeTo(files, rootName);
+  const text = {};
+  const binary = {};
+  for (let i = 0; i < files.length; i += 1) {
+    const { kind, value } = await readFile(files[i], names[i]);
+    if (kind === "text") text[names[i]] = value;
+    else binary[names[i]] = value;
+  }
+  const mod = await module_();
+  const t0 = performance.now();
+  const res = JSON.parse(mod.verify_proof_json(JSON.stringify({ files: text, binary })));
+  renderProof(res, performance.now() - t0);
+}
+
+document.getElementById("sample-blocked").addEventListener("click", () => {
+  const payload = JSON.stringify(SAMPLE_BLOCKED, null, 2);
+  jsonBox.value = payload;
+  paste.hidden = false;
+  verifyBundleJson(payload);
+});
+
+document.getElementById("sample-pass").addEventListener("click", () => {
+  const payload = JSON.stringify(SAMPLE_PASS, null, 2);
+  jsonBox.value = payload;
+  paste.hidden = false;
+  verifyBundleJson(payload);
+});
+
+dirInput.addEventListener("change", () => {
+  if (dirInput.files.length) verifyProofDirectory(dirInput.files).catch((e) => renderFailure(e.message));
+});
+
+document.getElementById("paste-toggle").addEventListener("click", () => {
+  paste.hidden = !paste.hidden;
+  if (!paste.hidden) jsonBox.focus();
+});
+
+document.getElementById("run-json").addEventListener("click", () => verifyBundleJson(jsonBox.value));
+
+async function walkEntry(entry, prefix, out) {
+  if (entry.isFile) {
+    const file = await new Promise((resolve, reject) => entry.file(resolve, reject));
+    out.push({ file, path: prefix + entry.name });
+    return;
+  }
+  if (entry.isDirectory) {
+    const reader = entry.createReader();
+    for (;;) {
+      const batch = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));
+      if (batch.length === 0) break;
+      for (const child of batch) await walkEntry(child, prefix + entry.name + "/", out);
+    }
+  }
+}
+
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", async (e) => {
+  e.preventDefault();
+  drop.classList.remove("over");
+  const items = Array.from(e.dataTransfer.items || []);
+  const entries = items.map((item) => item.webkitGetAsEntry && item.webkitGetAsEntry()).filter(Boolean);
+  if (entries.length === 0) { renderFailure("Your browser did not provide directory entries; use Choose directory."); return; }
+  show('<p class="empty">Reading files locally…</p>');
+  const collected = [];
+  for (const entry of entries) await walkEntry(entry, "", collected);
+  const rootName = entries.length === 1 && entries[0].isDirectory ? entries[0].name : "";
+  const text = {};
+  const binary = {};
+  for (const item of collected) {
+    const name = rootName && item.path.startsWith(rootName + "/") ? item.path.slice(rootName.length + 1) : item.path;
+    const { kind, value } = await readFile(item.file, name);
+    if (kind === "text") text[name] = value;
+    else binary[name] = value;
+  }
+  try {
+    const mod = await module_();
+    const t0 = performance.now();
+    const res = JSON.parse(mod.verify_proof_json(JSON.stringify({ files: text, binary })));
+    renderProof(res, performance.now() - t0);
+  } catch (problem) {
+    renderFailure(problem.message || String(problem));
+  }
+});
+
+module_().catch((problem) => {
+  renderFailure("Could not load WebAssembly module (./pkg/ovo_verify_wasm.js). " + (problem.message || String(problem)));
+});
+</script>
+</body>
+</html>
