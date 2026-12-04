@@ -1,0 +1,68 @@
+{
+  "schema": "ovo.conformance-fixture/1",
+  "pack": "verovo-otel-usage-reconciliation",
+  "description": "Three minimal OTLP-style GenAI spans testing missing-vs-zero usage, modality subset double-counting, and nested invoke_agent -> chat attribution.",
+  "source": "https://roy-tong.github.io/ovo/verify/en.html",
+  "cases": [
+    {
+      "case_id": "otel-missing-vs-zero",
+      "invariant": "When provider usage is absent on a failed or aborted span, gen_ai.usage.* must stay absent/null and never be coerced to 0.",
+      "span": {
+        "name": "chat claude-sonnet-4-5",
+        "status": "ERROR",
+        "attributes": {
+          "gen_ai.system": "anthropic",
+          "gen_ai.request.model": "claude-sonnet-4-5",
+          "gen_ai.usage.input_tokens": null,
+          "gen_ai.usage.output_tokens": null
+        }
+      },
+      "expected": {
+        "verdict": "UNPROVEN_USAGE",
+        "treat_as_zero_cost": false
+      }
+    },
+    {
+      "case_id": "otel-modality-subset-no-double-count",
+      "invariant": "Per OTel GenAI semconv, gen_ai.usage.{text,image,audio}.input_tokens are subsets of gen_ai.usage.input_tokens and must not be summed on top of the parent total.",
+      "span": {
+        "name": "chat gemini-2.5-pro",
+        "status": "OK",
+        "attributes": {
+          "gen_ai.system": "gcp.vertex_ai",
+          "gen_ai.response.model": "gemini-2.5-pro",
+          "gen_ai.usage.input_tokens": 1200,
+          "gen_ai.usage.text.input_tokens": 800,
+          "gen_ai.usage.image.input_tokens": 400,
+          "gen_ai.usage.output_tokens": 250
+        }
+      },
+      "expected": {
+        "reconciled_input_tokens": 1200,
+        "reconciled_output_tokens": 250
+      }
+    },
+    {
+      "case_id": "otel-nested-subagent-disjoint-rollup",
+      "invariant": "Parent invoke_agent and child subagent chat spans must reconcile without dropping child spend or double-counting parent self totals.",
+      "spans": [
+        {
+          "span_id": "root-1",
+          "parent_span_id": null,
+          "name": "invoke_agent root",
+          "attributes": {"gen_ai.usage.input_tokens": 500, "gen_ai.usage.output_tokens": 100}
+        },
+        {
+          "span_id": "sub-1",
+          "parent_span_id": "root-1",
+          "name": "invoke_agent researcher",
+          "attributes": {"gen_ai.usage.input_tokens": 900, "gen_ai.usage.output_tokens": 300}
+        }
+      ],
+      "expected": {
+        "subtree_input_tokens": 1400,
+        "subtree_output_tokens": 400
+      }
+    }
+  ]
+}

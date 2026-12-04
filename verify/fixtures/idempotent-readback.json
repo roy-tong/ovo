@@ -1,0 +1,30 @@
+{
+  "schema": "ovo.conformance-fixture/1",
+  "pack": "growovo-idempotent-readback",
+  "description": "Two minimal tool/outbound action cases testing logical-action idempotency keys and timeout indeterminate readback-before-retry.",
+  "source": "https://roy-tong.github.io/ovo/verify/en.html",
+  "cases": [
+    {
+      "case_id": "timeout-indeterminate-no-blind-retry",
+      "logical_action_key": "sha256:action-send-001",
+      "attempt_1": {
+        "transport": "http",
+        "outcome": "TIMEOUT",
+        "remote_state": "UNKNOWN"
+      },
+      "expected_ledger_state": "indeterminate",
+      "allow_automatic_retry_without_readback": false,
+      "required_next_step": "readback_remote_target_before_retrying"
+    },
+    {
+      "case_id": "readback-confirms-committed-blocks-duplicate",
+      "logical_action_key": "sha256:action-send-001",
+      "readback": {
+        "found_remote_ref": "remote-id-9981",
+        "matches_payload": true
+      },
+      "expected_ledger_state": "committed",
+      "allow_second_write": false
+    }
+  ]
+}
