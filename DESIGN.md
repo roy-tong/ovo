@@ -2,7 +2,7 @@
 
 Scope: the whole site (2026-12). `assets/ovo.css` carries both homepages and every inner page, so the
 world below is the one to extend, not re-invent. Copy facts live in the pages and in
-`../ai输出/族级治理/OVO品牌术语表-v1-20261129.json`; this file covers form, not claims.
+`../01-族级文档/族级治理/OVO品牌术语表-v1-20261129.json`; this file covers form, not claims.
 
 ## Thesis
 
