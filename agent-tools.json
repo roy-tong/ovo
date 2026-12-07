@@ -484,8 +484,8 @@
         "public-redacted acceptance view"
       ],
       "installation": {
-        "stable": "pip install ovo-lab==0.12.0",
-        "preview": "pip install ovo-lab==0.12.0"
+        "stable": "pip install ovo-lab==0.12.1",
+        "preview": "pip install ovo-lab==0.12.1"
       },
       "prerequisites": [
         "one task with a completion claim",
