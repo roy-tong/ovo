@@ -152,7 +152,7 @@
         "local-first project workspace"
       ],
       "installation": {
-        "preview": "pipx install \"git+https://github.com/roy-tong/Folovo.git@v0.16.0\""
+        "preview": "pipx install \"git+https://github.com/roy-tong/Folovo.git@v0.16.1\""
       },
       "prerequisites": [
         "Python 3.9+",
