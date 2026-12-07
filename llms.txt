@@ -23,8 +23,8 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html
   Repository: https://github.com/roy-tong/Verovo
 
-- **Folovo**（early preview）：面向需要持续信息优势的内容运营，把行业信号、研究成果和企业知识变成有来源、有判断的专业内容与文档；不是通用写作。证据不足时停下。v0.16.1，从 Git tag 安装；L2/L3 未通过，not delegated。
-  Turn industry signals, research output and company knowledge into professional content and documents with sources and judgement. It is not a generic writing tool. It stops when evidence is thin; task card, topic, outline and final draft each need confirmation. v0.16.1, installed from the Git tag.
+- **Folovo**（early preview）：面向需要持续信息优势的内容运营，把行业信号、研究成果和企业知识变成有来源、有判断的专业内容与文档；不是通用写作。证据不足时停下。v0.16.1，PyPI `pip install folovo==0.16.1`；L2/L3 未通过，not delegated。
+  Turn industry signals, research output and company knowledge into professional content and documents with sources and judgement. It is not a generic writing tool. It stops when evidence is thin; task card, topic, outline and final draft each need confirmation. v0.16.1, installed from PyPI (`pip install folovo==0.16.1`); source tag `git+https://github.com/roy-tong/Folovo.git@v0.16.1` remains available.
   Scenario IDs: `direct-polish`, `open-host-collaboration`, `creative-deck-delivery`. Direct polish uses `folovo start <article> --intent polish` then MCP `folovo_start`, `folovo_confirm_task`, `folovo_apply`, `folovo_next`; creative delivery uses `folovo deck <project> <draft-id> --tier creative` and remains `pending_visual_qa`. Precondition: <project> has approved draft <draft-id>. Preparation and functional output are not independent human review or adoption.
   Product entry: https://roy-tong.github.io/ovo/folovo/ and https://roy-tong.github.io/ovo/folovo/en.html
   Repository: https://github.com/roy-tong/Folovo
@@ -43,7 +43,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 - Capability manifest / Agent task discovery: https://roy-tong.github.io/ovo/agent-tools.json
 - Release source / Stable and Preview versions (three delegable products): https://roy-tong.github.io/ovo/versions.json
-- Folovo version: v0.16.1 (Git tag; no PyPI package yet)
+- Folovo version: v0.16.1 (PyPI `folovo==0.16.1`; source tag `v0.16.1`)
 - Vidovo version: v1.5.1 (engineering candidate; PyPI package prepared)
 - 中文首页 / Chinese home: https://roy-tong.github.io/ovo/
 - English home: https://roy-tong.github.io/ovo/en.html
