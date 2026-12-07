@@ -1,6 +1,6 @@
 {
   "schema": "ovo.capability-manifest/1",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-07",
   "release_source": "https://roy-tong.github.io/ovo/versions.json",
   "positioning": "AI-native professional services. Beyond Assistance. Deliver Outcomes.",
   "about": {
@@ -484,8 +484,8 @@
         "public-redacted acceptance view"
       ],
       "installation": {
-        "stable": "pip install ovo-lab==0.12.1",
-        "preview": "pip install ovo-lab==0.12.1"
+        "stable": "pip install ovo-lab==0.13.0",
+        "preview": "pip install ovo-lab==0.13.0"
       },
       "prerequisites": [
         "one task with a completion claim",
@@ -504,6 +504,83 @@
         "UNCHECKED is not PASS; INDETERMINATE is not failure",
         "exporting a bundle is not external adoption"
       ]
+    },
+    "vidovo": {
+      "user_intents": [
+        "find the right shot in panoramic footage",
+        "turn a shot intent into a rendered MP4",
+        "hand off an editable UEP or NLE project",
+        "inspect a job and its receipt"
+      ],
+      "capabilities": [
+        "spherical raw ingestion for DJI and Insta360",
+        "time map and coordinate frame graph",
+        "spatial graph and candidate pool",
+        "static / follow / reveal shot planning",
+        "deterministic reprojection and MP4 render",
+        "UEP, Premiere XML and Resolve OTIO handoff",
+        "limited NLE readback and single-shot reframe",
+        "job runtime, MCP and project-local Skill"
+      ],
+      "installation": {
+        "preview": "pipx install \"git+https://github.com/roy-tong/Vidovo.git@v1.5.1\""
+      },
+      "prerequisites": [
+        "Python 3.10+",
+        "authorized panoramic footage",
+        "FFmpeg; third-party DJI/Insta360 backends stay local",
+        "a real VLM provider for semantic tests; unavailable means UNAVAILABLE"
+      ],
+      "first_task": "vidovo --version && 360agent doctor && 360agent inspect ./samples/camera_raw",
+      "expected_output": [
+        "source and media probe",
+        "discovery candidates",
+        "shot plan and viewport evidence",
+        "MP4 delivery receipt",
+        "optional UEP / NLE project"
+      ],
+      "evidence": "Receipts preserve source hashes, time maps, spatial coordinates, render recipes and visual parity. Host verification, real VLM quality, Gold Sets and long-footage performance remain external gates.",
+      "limitations": [
+        "engineering candidate; V2.0 user and commercial validation not started",
+        "real VLM provider and two-person Gold Set not yet accepted",
+        "10-minute and 1-hour footage benchmarks not run",
+        "Premiere/Resolve host verification remains UNCHECKED",
+        "FFmpeg and INSV Studio distribution licensing not settled",
+        "no original footage, camera backend or model provider is bundled"
+      ],
+      "status": {
+        "lifecycle": "engineering_candidate",
+        "v2_0_user_validation": "not_started",
+        "real_vlm": "unavailable",
+        "gold_set": "not_run",
+        "nle_host_verification": "unchecked",
+        "distribution_license": "not_settled"
+      },
+      "scenarios": {
+        "discovery": {
+          "user_intent": "Find the shot that matches a stated subject or action.",
+          "entrypoints": {
+            "cli": [
+              "360agent inspect ./samples/camera_raw",
+              "360agent edit ./samples/camera_raw"
+            ],
+            "mcp": [
+              "vidovo_mcp"
+            ]
+          },
+          "expected_outputs": [
+            "candidate pool",
+            "viewport evidence",
+            "selected shot",
+            "MP4 or UEP delivery"
+          ],
+          "test_refs": [
+            "360-agent/tests",
+            "uep/tests"
+          ]
+        }
+      },
+      "boundary": "A rendered MP4 or generated UEP/NLE project is not editorial acceptance, host verification or commercial distribution permission."
     }
   }
 }

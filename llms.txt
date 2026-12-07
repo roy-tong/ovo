@@ -1,6 +1,6 @@
 # OVO Lab
 
-Beyond Assistance. Deliver Outcomes. 不止于辅助，交付业务结果。OVO Lab 选择能够充分利用模型能力、但仍需要专业资产、经营状态和履约责任的工作：AI 经济核验、销售开发、实证研究与专业内容。四个开源方向：Verovo 首发验证，Growovo 挑战实验，Askovo 专项研究，Folovo 处于 early preview。可单独安装，也可由宿主 Agent 按需组合；用户只提出业务目标、提供必要授权并验收结果。
+Beyond Assistance. Deliver Outcomes. 不止于辅助，交付业务结果。OVO Lab 选择能够充分利用模型能力、但仍需要专业资产、经营状态和履约责任的工作：AI 经济核验、销售开发、实证研究与专业内容。五个开源方向：Verovo 首发验证，Growovo 挑战实验，Askovo 专项研究，Folovo 处于 early preview，Vidovo 处于工程候选。可单独安装，也可由宿主 Agent 按需组合；用户只提出业务目标、提供必要授权并验收结果。
 
 OVO Lab is AI-native professional services for AI economics, sales development, empirical research and professional content. Each product can be installed independently or composed by a host agent. Bring a business outcome; OVO Lab diagnoses, executes, resolves ordinary problems and returns an inspectable result.
 
@@ -8,17 +8,17 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 ## 产品、版本与入口 / Products, releases and entry points
 
-- **Askovo**：用一手证据验证会影响研发投入的产品决定，包括真实用户研究、需求验证、替代方案与反证；不是通用研究报告生成。Stable `2.29.0`；Preview `2.29.0`。
+- **Askovo**：用一手证据验证会影响研发投入的产品决定，包括真实用户研究、需求验证、替代方案与反证；不是通用研究报告生成。Stable `2.31.0`；Preview `2.31.0`。
   Validate a consequential product decision with primary evidence, alternatives and counterevidence, and keep a decision you can reopen.
   Product entry: https://roy-tong.github.io/ovo/askovo/ and https://roy-tong.github.io/ovo/askovo/en.html
   Repository: https://github.com/roy-tong/Askovo
 
-- **Growovo**：面向 B2B 团队执行一小批获客与跟进，交付合格商机或实际到会的会议；发送量、回复、首用与商机质量分别记账。Stable `1.7.3`；Preview `1.7.3`。
+- **Growovo**：面向 B2B 团队执行一小批获客与跟进，交付合格商机或实际到会的会议；发送量、回复、首用与商机质量分别记账。Stable `1.11.0`；Preview `1.11.0`。
   Run a small B2B acquisition and follow-up batch inside clear authorization, and deliver qualified opportunities or attended meetings.
   Product entry: https://roy-tong.github.io/ovo/growovo/ and https://roy-tong.github.io/ovo/growovo/en.html
   Repository: https://github.com/roy-tong/Growovo
 
-- **Verovo**：从买方视角核验 AI 支出，把供应商账单、用量记录和验收结果对应到实际任务；第一项委托只做一个供应商、一个账期。Stable `1.3.1`；Preview `1.3.1`。
+- **Verovo**：从买方视角核验 AI 支出，把供应商账单、用量记录和验收结果对应到实际任务；第一项委托只做一个供应商、一个账期。Stable `1.5.0`；Preview `1.5.0`。
   Verify AI spend from the buyer side: map supplier charges, usage records and accepted outcomes to actual tasks, then audit the money, measure the behavior and compare tool value. Start with one supplier and one billing period.
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html
   Repository: https://github.com/roy-tong/Verovo
@@ -29,7 +29,12 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Product entry: https://roy-tong.github.io/ovo/folovo/ and https://roy-tong.github.io/ovo/folovo/en.html
   Repository: https://github.com/roy-tong/Folovo
 
-- **ovo-lab**（共享层）：四个产品共用的交付验收层。把一次 Agent 任务整理成可携带的 Proof Bundle，用 PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED 五态复核完成声明；不证明业务结果，也不替代专业签署。Open source, MIT; `pip install ovo-lab==0.12.1`.
+- **Vidovo**（工程候选）：把全景素材变成可采用的镜头与成片。Understand → Plan → Render；UEP 负责时间、坐标、相机轨迹与工程交付，MP4 默认交付，NLE 工程按需。真实 VLM、双人 Gold Set、长素材、Premiere/Resolve 宿主和分发许可仍是外部 Gate；不是可委托服务。
+  Turn panoramic footage into a usable shot and cut. UEP owns deterministic time, spatial, camera and NLE execution; MP4 is the default, NLE projects are optional. Real VLM quality, two-person Gold Sets, long footage, host verification and distribution licensing remain external gates. Engineering candidate v1.5.1; PyPI `vidovo` / `uep` pending trusted-publisher setup.
+  Product entry: https://roy-tong.github.io/ovo/vidovo/ and https://roy-tong.github.io/ovo/vidovo/en.html
+  Repository: https://github.com/roy-tong/Vidovo
+
+- **ovo-lab**（共享层）：五个产品共用的交付验收层。把一次 Agent 任务整理成可携带的 Proof Bundle，用 PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED 五态复核完成声明；不证明业务结果，也不替代专业签署。Open source, MIT; `pip install ovo-lab==0.13.0`.
   Shared delivery acceptance layer for agent work: contract, trace, evidence, checks, proof and replay.
   Repository: https://github.com/roy-tong/ovo-lab
   Product entry: https://roy-tong.github.io/ovo/ovo-lab/ and https://roy-tong.github.io/ovo/ovo-lab/en.html
@@ -39,6 +44,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 - Capability manifest / Agent task discovery: https://roy-tong.github.io/ovo/agent-tools.json
 - Release source / Stable and Preview versions (three delegable products): https://roy-tong.github.io/ovo/versions.json
 - Folovo version: v0.16.1 (Git tag; no PyPI package yet)
+- Vidovo version: v1.5.1 (engineering candidate; PyPI package prepared)
 - 中文首页 / Chinese home: https://roy-tong.github.io/ovo/
 - English home: https://roy-tong.github.io/ovo/en.html
 - 真实案例与 Demo / Real cases and interactive demos: https://roy-tong.github.io/ovo/cases.html and https://roy-tong.github.io/ovo/en-cases.html

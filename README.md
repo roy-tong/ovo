@@ -11,6 +11,7 @@
 | [Growovo](https://github.com/roy-tong/Growovo) | 授权内的 B2B 获客、合格商机、跟进记录和完整成本 |
 | [Verovo](https://github.com/roy-tong/Verovo) | 单账期 AI 支出核验、任务经济性与持续支出管理 |
 | [Folovo](https://github.com/roy-tong/Folovo) | 行业信号、证据简报与专业内容；early preview |
+| [Vidovo](https://github.com/roy-tong/Vidovo) | 全景素材发现、空间摄影与剪辑；工程候选 |
 
 **官网**：[中文](https://roy-tong.github.io/ovo/) · [English](https://roy-tong.github.io/ovo/en.html) · [案例与 Demo](https://roy-tong.github.io/ovo/cases.html) · [不用安装先看结果](https://roy-tong.github.io/ovo/start.html)
 
@@ -18,7 +19,7 @@
 
 公共入口规则：每个公开 HTML 页脚都必须保留 X `@elliwoodtong` 与 OVO Lab Discord 两条链接；新增顶层或产品页时一并复制。
 
-Stable：Askovo `2.31.0`、Growovo `1.11.0`、Verovo `1.5.0`；Preview 与 Stable 同版。Folovo 处于 early preview，v0.16.1，从 Git tag 安装，尚未发布 PyPI 包。`versions.json` 仍是三个可委托产品的版本事实源，安装块由 `python3 assets/sync_versions.py` 同步；Folovo 的版本以仓库 tag 为准。产品级入口为 `/askovo/`、`/growovo/`、`/verovo/`、`/folovo/`，Agent 任务清单为 `agent-tools.json`。本地 Demo 使用合成数据，公开案例链接原始来源。这里展示产品机制与实际交付，不把它写成外部采用证明。
+Stable：Askovo `2.31.0`、Growovo `1.11.0`、Verovo `1.5.0`；Preview 与 Stable 同版。Folovo 处于 early preview，v0.16.1，从 Git tag 安装，尚未发布 PyPI 包。Vidovo 处于工程候选，v1.5.1，PyPI 发布链路已准备。`versions.json` 仍是三个可委托产品的版本事实源，安装块由 `python3 assets/sync_versions.py` 同步；Folovo / Vidovo 的版本以各自仓库 tag 为准。产品级入口为 `/askovo/`、`/growovo/`、`/verovo/`、`/folovo/`、`/vidovo/`，Agent 任务清单为 `agent-tools.json`。本地 Demo 使用合成数据，公开案例链接原始来源。这里展示产品机制与实际交付，不把它写成外部采用证明。
 
 ## Folovo 场景入口 / Folovo scenario entries
 
@@ -54,12 +55,13 @@ python3 -m http.server 4173 --bind 127.0.0.1
 | [Growovo](https://github.com/roy-tong/Growovo) | Authorized B2B acquisition, qualified opportunities, follow-up records and full cost |
 | [Verovo](https://github.com/roy-tong/Verovo) | One-period AI-spend audits, task economics and managed spend review |
 | [Folovo](https://github.com/roy-tong/Folovo) | Industry signals, evidence briefs and professional content; early preview |
+| [Vidovo](https://github.com/roy-tong/Vidovo) | Panoramic discovery, spatial cinematography and editing; engineering candidate |
 
 **Website**: [English](https://roy-tong.github.io/ovo/en.html) · [中文](https://roy-tong.github.io/ovo/) · [Cases & demos](https://roy-tong.github.io/ovo/en-cases.html) · [See results before installing](https://roy-tong.github.io/ovo/en-start.html)
 
 **Follow the build:** [X @elliwoodtong](https://x.com/elliwoodtong) · [Join the OVO Lab Discord](https://discord.gg/UqrM8MCXb)
 
-Stable: Askovo `2.31.0`, Growovo `1.11.0` and Verovo `1.5.0`. Preview uses the same versions. Folovo is in early preview at v0.16.1 and installs from its Git tag; no PyPI package yet. `versions.json` remains the release source for the three delegable products; run `python3 assets/sync_versions.py` to synchronize marked install blocks. Folovo versioning follows its repository tags. Product entries live under `/askovo/`, `/growovo/`, `/verovo/` and `/folovo/`; `agent-tools.json` describes real first tasks. Local demos use synthetic data and public cases link to their sources. This demonstrates product mechanisms and deliverables, not external adoption.
+Stable: Askovo `2.31.0`, Growovo `1.11.0` and Verovo `1.5.0`. Preview uses the same versions. Folovo is in early preview at v0.16.1 and installs from its Git tag; no PyPI package yet. Vidovo is an engineering candidate at v1.5.1 with a prepared PyPI chain. `versions.json` remains the release source for the three delegable products; run `python3 assets/sync_versions.py` to synchronize marked install blocks. Folovo and Vidovo versioning follows their repository tags. Product entries live under `/askovo/`, `/growovo/`, `/verovo/`, `/folovo/` and `/vidovo/`; `agent-tools.json` describes real first tasks. Local demos use synthetic data and public cases link to their sources. This demonstrates product mechanisms and deliverables, not external adoption.
 
 Run the same preview command above, then check both languages, product switching, filters, demo output, copy actions, mobile navigation and links before publishing.
 
