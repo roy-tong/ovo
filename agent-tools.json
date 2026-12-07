@@ -523,7 +523,7 @@
         "job runtime, MCP and project-local Skill"
       ],
       "installation": {
-        "preview": "pipx install \"git+https://github.com/roy-tong/Vidovo.git@v1.5.1\""
+        "preview": "pipx install vidovo==1.5.1"
       },
       "prerequisites": [
         "Python 3.10+",
