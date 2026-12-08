@@ -8,33 +8,33 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 ## 产品、版本与入口 / Products, releases and entry points
 
-- **Askovo**：用一手证据验证会影响研发投入的产品决定，包括真实用户研究、需求验证、替代方案与反证；不是通用研究报告生成。Stable `2.31.0`；Preview `2.31.0`。
+- **Askovo**：用一手证据验证会影响研发投入的产品决定，包括真实用户研究、需求验证、替代方案与反证；不是通用研究报告生成。Stable `2.32.0`；Preview `2.32.0`。
   Validate a consequential product decision with primary evidence, alternatives and counterevidence, and keep a decision you can reopen.
   Product entry: https://roy-tong.github.io/ovo/askovo/ and https://roy-tong.github.io/ovo/askovo/en.html
   Repository: https://github.com/roy-tong/Askovo
 
-- **Growovo**：面向 B2B 团队执行一小批获客与跟进，交付合格商机或实际到会的会议；发送量、回复、首用与商机质量分别记账。Stable `1.11.0`；Preview `1.11.0`。
+- **Growovo**：面向 B2B 团队执行一小批获客与跟进，交付合格商机或实际到会的会议；发送量、回复、首用与商机质量分别记账。Stable `1.12.0`；Preview `1.12.0`。
   Run a small B2B acquisition and follow-up batch inside clear authorization, and deliver qualified opportunities or attended meetings.
   Product entry: https://roy-tong.github.io/ovo/growovo/ and https://roy-tong.github.io/ovo/growovo/en.html
   Repository: https://github.com/roy-tong/Growovo
 
-- **Verovo**：从买方视角核验 AI 支出，把供应商账单、用量记录和验收结果对应到实际任务；第一项委托只做一个供应商、一个账期。Stable `1.5.0`；Preview `1.5.0`。
+- **Verovo**：从买方视角核验 AI 支出，把供应商账单、用量记录和验收结果对应到实际任务；第一项委托只做一个供应商、一个账期。Stable `1.6.0`；Preview `1.6.0`。
   Verify AI spend from the buyer side: map supplier charges, usage records and accepted outcomes to actual tasks, then audit the money, measure the behavior and compare tool value. Start with one supplier and one billing period.
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html
   Repository: https://github.com/roy-tong/Verovo
 
-- **Folovo**（early preview）：面向需要持续信息优势的内容运营，把行业信号、研究成果和企业知识变成有来源、有判断的专业内容与文档；不是通用写作。证据不足时停下。v0.16.1，PyPI `pip install folovo==0.16.1`；L2/L3 未通过，not delegated。
-  Turn industry signals, research output and company knowledge into professional content and documents with sources and judgement. It is not a generic writing tool. It stops when evidence is thin; task card, topic, outline and final draft each need confirmation. v0.16.1, installed from PyPI (`pip install folovo==0.16.1`); source tag `git+https://github.com/roy-tong/Folovo.git@v0.16.1` remains available.
+- **Folovo**（early preview）：面向需要持续信息优势的内容运营，把行业信号、研究成果和企业知识变成有来源、有判断的专业内容与文档；不是通用写作。证据不足时停下。v0.17.0，PyPI `pip install folovo==0.17.0`；L2/L3 未通过，not delegated。
+  Turn industry signals, research output and company knowledge into professional content and documents with sources and judgement. It is not a generic writing tool. It stops when evidence is thin; task card, topic, outline and final draft each need confirmation. v0.17.0, installed from PyPI (`pip install folovo==0.17.0`); source tag `git+https://github.com/roy-tong/Folovo.git@v0.17.0` remains available.
   Scenario IDs: `direct-polish`, `open-host-collaboration`, `creative-deck-delivery`. Direct polish uses `folovo start <article> --intent polish` then MCP `folovo_start`, `folovo_confirm_task`, `folovo_apply`, `folovo_next`; creative delivery uses `folovo deck <project> <draft-id> --tier creative` and remains `pending_visual_qa`. Precondition: <project> has approved draft <draft-id>. Preparation and functional output are not independent human review or adoption.
   Product entry: https://roy-tong.github.io/ovo/folovo/ and https://roy-tong.github.io/ovo/folovo/en.html
   Repository: https://github.com/roy-tong/Folovo
 
 - **Vidovo**（工程候选）：把全景素材变成可采用的镜头与成片。Understand → Plan → Render；UEP 负责时间、坐标、相机轨迹与工程交付，MP4 默认交付，NLE 工程按需。真实 VLM、双人 Gold Set、长素材、Premiere/Resolve 宿主和分发许可仍是外部 Gate；不是可委托服务。
-  Turn panoramic footage into a usable shot and cut. UEP owns deterministic time, spatial, camera and NLE execution; MP4 is the default, NLE projects are optional. Real VLM quality, two-person Gold Sets, long footage, host verification and distribution licensing remain external gates. Engineering candidate v1.5.1; PyPI `pip install vidovo==1.5.1` (installs `uep`).
+  Turn panoramic footage into a usable shot and cut. UEP owns deterministic time, spatial, camera and NLE execution; MP4 is the default, NLE projects are optional. Real VLM quality, two-person Gold Sets, long footage, host verification and distribution licensing remain external gates. Engineering candidate v1.6.0; PyPI `pip install vidovo==1.6.0` (installs `uep`).
   Product entry: https://roy-tong.github.io/ovo/vidovo/ and https://roy-tong.github.io/ovo/vidovo/en.html
   Repository: https://github.com/roy-tong/Vidovo
 
-- **ovo-lab**（共享层）：五个产品共用的交付验收层。把一次 Agent 任务整理成可携带的 Proof Bundle，用 PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED 五态复核完成声明；不证明业务结果，也不替代专业签署。Open source, MIT; `pip install ovo-lab==0.13.0`.
+- **ovo-lab**（共享层）：五个产品共用的交付验收层。把一次 Agent 任务整理成可携带的 Proof Bundle，用 PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED 五态复核完成声明；不证明业务结果，也不替代专业签署。Open source, MIT; `pip install ovo-lab==0.14.0`.
   Shared delivery acceptance layer for agent work: contract, trace, evidence, checks, proof and replay.
   Repository: https://github.com/roy-tong/ovo-lab
   Product entry: https://roy-tong.github.io/ovo/ovo-lab/ and https://roy-tong.github.io/ovo/ovo-lab/en.html
@@ -43,8 +43,8 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 - Capability manifest / Agent task discovery: https://roy-tong.github.io/ovo/agent-tools.json
 - Release source / Stable and Preview versions (three delegable products): https://roy-tong.github.io/ovo/versions.json
-- Folovo version: v0.16.1 (PyPI `folovo==0.16.1`; source tag `v0.16.1`)
-- Vidovo version: v1.5.1 (engineering candidate; PyPI `vidovo==1.5.1`)
+- Folovo version: v0.17.0 (PyPI `folovo==0.17.0`; source tag `v0.17.0`)
+- Vidovo version: v1.6.0 (engineering candidate; PyPI `vidovo==1.6.0`)
 - 中文首页 / Chinese home: https://roy-tong.github.io/ovo/
 - English home: https://roy-tong.github.io/ovo/en.html
 - 真实案例与 Demo / Real cases and interactive demos: https://roy-tong.github.io/ovo/cases.html and https://roy-tong.github.io/ovo/en-cases.html
@@ -53,31 +53,31 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 ## Stable 安装 / Stable installation
 
-<!--OVO:askovo-stable-->pipx install askovo==2.31.0
+<!--OVO:askovo-stable-->pipx install askovo==2.32.0
 askovo demo<!--/OVO:askovo-stable-->
 
-<!--OVO:growovo-stable-->pipx install growovo==1.11.0
+<!--OVO:growovo-stable-->pipx install growovo==1.12.0
 mkt demo<!--/OVO:growovo-stable-->
 
-<!--OVO:verovo-stable-->pipx install verovo==1.5.0
+<!--OVO:verovo-stable-->pipx install verovo==1.6.0
 verovo review --sample<!--/OVO:verovo-stable-->
 
 ## Preview 安装 / Prerelease installation
 
 Preview 只用于验收预发行能力，不与 Stable 的能力承诺混用。Use Preview only to evaluate prerelease capabilities.
 
-<!--OVO:askovo-preview-->pipx install askovo==2.31.0
+<!--OVO:askovo-preview-->pipx install askovo==2.32.0
 askovo demo<!--/OVO:askovo-preview-->
 
-<!--OVO:growovo-preview-->pipx install growovo==1.11.0
+<!--OVO:growovo-preview-->pipx install growovo==1.12.0
 mkt demo<!--/OVO:growovo-preview-->
 
-<!--OVO:verovo-preview-->pipx install verovo==1.5.0
+<!--OVO:verovo-preview-->pipx install verovo==1.6.0
 verovo review --sample<!--/OVO:verovo-preview-->
 
 ## Folovo（early preview，从 Git 安装）/ Folovo (early preview, install from Git)
 
-pipx install "git+https://github.com/roy-tong/Folovo.git@v0.16.1"
+pipx install "git+https://github.com/roy-tong/Folovo.git@v0.17.0"
 folovo --version
 
 也可以让 Agent 先试用 / Or let your agent try first:
