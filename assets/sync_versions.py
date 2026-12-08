@@ -39,6 +39,8 @@ def render(text, products, html=False):
     """Return the text with every install block and copy command brought up to date."""
     for name, product in products.items():
         for channel in ("stable", "preview"):
+            if channel not in product:
+                continue
             tag = "%s-%s" % (name, channel)
             replacement = install_block(product, channel, html=html)
             if ("<!--OVO:%s-->" % tag) in text or ("<!--VERSION:%s-->" % tag) in text:

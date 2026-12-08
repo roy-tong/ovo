@@ -31,7 +31,7 @@
 
     <article class="quick tone-2" aria-labelledby="public-audit">
       <div><h2 id="public-audit">Public proof: 110+ AI cost tools audited, 14+ upstream PRs merged.</h2><p>Our source-level audit of 110+ open-source Claude Code, Codex, gateway and observability tools found 65+ verified billing bugs across 5 systematic classes — including 3x multi-block counting, re-emitted Codex counters, 1h cache pricing mismatches, and price-table drift. Fixes landed upstream in <code>langfuse #17117</code> (34k★), <code>claude-hud #758</code> (27.9k★), <code>openlit #1543</code>, <code>codeburn #1264</code> and <code>tokendash #37</code>.</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/campaigns/audit-report-2026-09.md">Read the full Token-Accounting Bug Report ↗</a></div>
-      <div class="terminal"><div class="kicker">AUDIT YOUR OWN LOCAL LOGS IN 10 SECONDS</div><pre><code>pipx install verovo==1.6.0
+      <div class="terminal"><div class="kicker">AUDIT YOUR OWN LOCAL LOGS IN 10 SECONDS</div><pre><code>pipx install verovo==1.7.0
 verovo sources --check --out-prefix /tmp/verovo-source</code></pre><p class="sample-output">Scans local Claude Code / Codex logs with zero upload; keeps unknown costs separate instead of inventing zero.</p></div>
     </article>
 
@@ -81,9 +81,8 @@ verovo sources --check --out-prefix /tmp/verovo-source</code></pre><p class="sam
     <article class="quick tone-2" id="start" aria-labelledby="first-task">
       <div><h2 id="first-task">Run the sample.<br>Then bring one real task.</h2><p>The offline sample needs no data upload. Start with a spend healthcheck when local agent records are available; compare tools once the same tasks have complete costs and buyer acceptance.</p><a class="line-link" href="https://roy-tong.github.io/Verovo/first-look.html#contact">Describe your task ↗</a></div>
       <div class="terminal"><div class="kicker">FIRST REAL TASK</div><pre><code>verovo check --days 7
-verovo tool-value --economics-case task-case.json --json</code></pre><div class="kicker">STABLE</div><!--VERSION:verovo-stable--><pre><code>pipx install verovo==1.6.0
-verovo review --sample</code></pre><!--/VERSION:verovo-stable--><div class="kicker">PREVIEW</div><!--VERSION:verovo-preview--><pre><code>pipx install verovo==1.6.0
-verovo review --sample</code></pre><!--/VERSION:verovo-preview--><p class="sample-output">Offline samples use synthetic data. Real control and incremental value require appropriate authorization, intervention and independent acceptance evidence.</p></div>
+verovo tool-value --economics-case task-case.json --json</code></pre><div class="kicker">STABLE</div><!--VERSION:verovo-stable--><pre><code>pipx install verovo==1.7.0
+verovo review --sample</code></pre><!--/VERSION:verovo-stable--><p class="sample-output">Offline samples use synthetic data. Real control and incremental value require appropriate authorization, intervention and independent acceptance evidence.</p></div>
     </article>
   </div></main>
 

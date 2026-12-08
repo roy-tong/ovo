@@ -1,6 +1,6 @@
 {
   "schema": "ovo.capability-manifest/1",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-09",
   "release_source": "https://roy-tong.github.io/ovo/versions.json",
   "positioning": "AI-native professional services. Beyond Assistance. Deliver Outcomes.",
   "about": {
@@ -24,8 +24,7 @@
         "research watches"
       ],
       "installation": {
-        "stable": "pipx install askovo==2.32.0",
-        "preview": "pipx install askovo==2.32.0"
+        "stable": "pipx install askovo==2.33.0"
       },
       "prerequisites": [
         "a consequential decision",
@@ -65,8 +64,7 @@
         "lifecycle follow-up"
       ],
       "installation": {
-        "stable": "pipx install growovo==1.12.0",
-        "preview": "pipx install growovo==1.12.0"
+        "stable": "pipx install growovo==1.13.0"
       },
       "prerequisites": [
         "a real repository",
@@ -107,8 +105,7 @@
         "local task and billing registry resolution"
       ],
       "installation": {
-        "stable": "pipx install verovo==1.6.0",
-        "preview": "pipx install verovo==1.6.0"
+        "stable": "pipx install verovo==1.7.0"
       },
       "prerequisites": [
         "accessible local agent logs or supplier records",
@@ -152,7 +149,7 @@
         "local-first project workspace"
       ],
       "installation": {
-        "preview": "pipx install folovo==0.17.0"
+        "preview": "pipx install folovo==0.18.0"
       },
       "prerequisites": [
         "Python 3.9+",
@@ -484,8 +481,7 @@
         "public-redacted acceptance view"
       ],
       "installation": {
-        "stable": "pip install ovo-lab==0.14.0",
-        "preview": "pip install ovo-lab==0.14.0"
+        "stable": "pip install ovo-lab==0.15.0"
       },
       "prerequisites": [
         "one task with a completion claim",
@@ -523,7 +519,7 @@
         "job runtime, MCP and project-local Skill"
       ],
       "installation": {
-        "preview": "pipx install vidovo==1.6.0"
+        "preview": "pipx install vidovo==1.7.0"
       },
       "prerequisites": [
         "Python 3.10+",
