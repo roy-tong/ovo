@@ -47,7 +47,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## OVO Lab in English
 
-**Beyond Assistance. Deliver Outcomes.** Delegate AI spend verification, B2B sales development, empirical research and professional content, then review the business result. Four independent open-source directions:
+**Beyond Assistance. Deliver Outcomes.** Delegate AI spend verification, B2B sales development, empirical research and professional content, then review the business result. Four professional services, plus one separately incubated spatial cinematography product:
 
 | Product | What you get |
 | --- | --- |

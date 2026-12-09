@@ -35,6 +35,8 @@ allowed = pages | {
     "verify/fixtures/otel-usage-reconciliation.json",
     "verify/fixtures/claude-cache-billing.jsonl",
     "verify/fixtures/agent-acceptance-boundary.jsonl",
+    "verify/fixtures/agent-acceptance-verdicts.jsonl",
+    "verify/fixtures/empty-200-billing-dispute.jsonl",
     "verify/fixtures/idempotent-readback.json",
 }
 scenario_ids = ("direct-polish", "open-host-collaboration", "creative-deck-delivery")
