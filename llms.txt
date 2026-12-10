@@ -30,7 +30,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Repository: https://github.com/roy-tong/Folovo
 
 - **Vidovo**（工程候选）：把全景素材变成可采用的镜头与成片。Understand → Plan → Render；UEP 负责时间、坐标、相机轨迹与工程交付，MP4 默认交付，NLE 工程按需。真实 VLM、双人 Gold Set、长素材、Premiere/Resolve 宿主和分发许可仍是外部 Gate；不是可委托服务。
-  Turn panoramic footage into a usable shot and cut. UEP owns deterministic time, spatial, camera and NLE execution; MP4 is the default, NLE projects are optional. Real VLM quality, two-person Gold Sets, long footage, host verification and distribution licensing remain external gates. Engineering candidate v1.9.2; PyPI `pip install vidovo==1.9.2` (installs `uep`).
+  Turn panoramic footage into a usable shot and cut. UEP owns deterministic time, spatial, camera and NLE execution; MP4 is the default, NLE projects are optional. Real VLM quality, two-person Gold Sets, long footage, host verification and distribution licensing remain external gates. Engineering candidate v1.9.3; PyPI `pip install vidovo==1.9.3` (installs `uep`).
   Product entry: https://roy-tong.github.io/ovo/vidovo/ and https://roy-tong.github.io/ovo/vidovo/en.html
   Repository: https://github.com/roy-tong/Vidovo
 
@@ -44,7 +44,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 - Capability manifest / Agent task discovery: https://roy-tong.github.io/ovo/agent-tools.json
 - Release source / Stable versions (three delegable products): https://roy-tong.github.io/ovo/versions.json
 - Folovo version: v0.20.3 (PyPI `folovo==0.20.3`; source tag `v0.20.3`)
-- Vidovo version: v1.9.2 (engineering candidate; PyPI `vidovo==1.9.2`)
+- Vidovo version: v1.9.3 (engineering candidate; PyPI `vidovo==1.9.3`)
 - 中文首页 / Chinese home: https://roy-tong.github.io/ovo/
 - English home: https://roy-tong.github.io/ovo/en.html
 - 真实案例与 Demo / Real cases and interactive demos: https://roy-tong.github.io/ovo/cases.html and https://roy-tong.github.io/ovo/en-cases.html
