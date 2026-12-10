@@ -1,0 +1,42 @@
+/* ==========================================================================
+   OVO Lab & Roy Tong — Shared Brand Design Tokens (Instrumental Futurism)
+   Synced from canonical source: roy-tong.github.io/assets/css/brand-tokens.css
+   ========================================================================== */
+
+:root {
+  /* Core Instrumental Futurism Palette */
+  --brand-obsidian: #0c0e0d;
+  --brand-obsidian-2: #141816;
+  --brand-obsidian-3: #1c221f;
+  --brand-mineral: #e8e9e2;
+  --brand-mineral-2: #dddfd6;
+  --brand-mineral-3: #cfd2c7;
+  --brand-sheet: #f5f6f1;
+  --brand-phosphor: #c5ed70;
+  --brand-phosphor-dim: rgba(197, 237, 112, 0.14);
+  --brand-phosphor-ink: #345412;
+  --brand-titanium: #89918b;
+  --brand-titanium-ink: #515853;
+  --brand-signal: #ef714b;
+  --brand-signal-ink: #b53d1b;
+
+  /* Hairlines & Structural Rules */
+  --brand-rule-light: #c4c7bc;
+  --brand-rule-dark: #2a312d;
+
+  /* Product Signature Inks */
+  --brand-askovo: #b84c30;
+  --brand-growovo: #4d733b;
+  --brand-verovo: #3b5394;
+  --brand-folovo: #85455e;
+  --brand-vidovo: #2b6e78;
+
+  /* Motion & Geometry */
+  --brand-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --brand-radius-sm: 3px;
+  --brand-radius-md: 6px;
+}
+
+@view-transition {
+  navigation: auto;
+}

@@ -19,7 +19,7 @@
 
 公共入口规则：每个公开 HTML 页脚都必须保留 X `@elliwoodtong` 与 OVO Lab Discord 两条链接；新增顶层或产品页时一并复制。
 
-Stable：Askovo `2.35.0`、Growovo `1.15.0`、Verovo `1.9.0`。没有独立 Preview 版本时不再展示第二个安装渠道。Folovo 处于 early preview，v0.20.0，已发布 PyPI `folovo==0.20.0`，源码 tag 仍可用。Vidovo 处于工程候选，v1.9.0，PyPI 已发布 `vidovo==1.9.0`。`versions.json` 仍是三个可委托产品的版本事实源（单一 stable 渠道），安装块由 `python3 assets/sync_versions.py` 同步；Folovo / Vidovo 的版本以各自仓库 tag 为准。产品级入口为 `/askovo/`、`/growovo/`、`/verovo/`、`/folovo/`、`/vidovo/`，Agent 任务清单为 `agent-tools.json`。本地 Demo 使用合成数据，公开案例链接原始来源。这里展示产品机制与实际交付，不把它写成外部采用证明。
+Stable：Askovo `2.35.1`、Growovo `1.15.1`、Verovo `1.9.0`。没有独立 Preview 版本时不再展示第二个安装渠道。Folovo 处于 early preview，v0.20.1，已发布 PyPI `folovo==0.20.1`，源码 tag 仍可用。Vidovo 处于工程候选，v1.9.0，PyPI 已发布 `vidovo==1.9.0`。`versions.json` 仍是三个可委托产品的版本事实源（单一 stable 渠道），安装块由 `python3 assets/sync_versions.py` 同步；Folovo / Vidovo 的版本以各自仓库 tag 为准。产品级入口为 `/askovo/`、`/growovo/`、`/verovo/`、`/folovo/`、`/vidovo/`，Agent 任务清单为 `agent-tools.json`。本地 Demo 使用合成数据，公开案例链接原始来源。这里展示产品机制与实际交付，不把它写成外部采用证明。
 
 ## Folovo 场景入口 / Folovo scenario entries
 
@@ -61,7 +61,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 **Follow the build:** [X @elliwoodtong](https://x.com/elliwoodtong) · [Join the OVO Lab Discord](https://discord.gg/UqrM8MCXb)
 
-Stable: Askovo `2.35.0`, Growovo `1.15.0` and Verovo `1.9.0`. No separate Preview channel is shown when the versions match. Folovo is in early preview at v0.20.0 and installs from PyPI (`folovo==0.20.0`); the source tag remains available. Vidovo is an engineering candidate at v1.9.0 published on PyPI as `vidovo==1.9.0`. `versions.json` remains the release source for the three delegable products; run `python3 assets/sync_versions.py` to synchronize marked install blocks. Folovo and Vidovo versioning follows their repository tags. Product entries live under `/askovo/`, `/growovo/`, `/verovo/`, `/folovo/` and `/vidovo/`; `agent-tools.json` describes real first tasks. Local demos use synthetic data and public cases link to their sources. This demonstrates product mechanisms and deliverables, not external adoption.
+Stable: Askovo `2.35.1`, Growovo `1.15.1` and Verovo `1.9.0`. No separate Preview channel is shown when the versions match. Folovo is in early preview at v0.20.1 and installs from PyPI (`folovo==0.20.1`); the source tag remains available. Vidovo is an engineering candidate at v1.9.0 published on PyPI as `vidovo==1.9.0`. `versions.json` remains the release source for the three delegable products; run `python3 assets/sync_versions.py` to synchronize marked install blocks. Folovo and Vidovo versioning follows their repository tags. Product entries live under `/askovo/`, `/growovo/`, `/verovo/`, `/folovo/` and `/vidovo/`; `agent-tools.json` describes real first tasks. Local demos use synthetic data and public cases link to their sources. This demonstrates product mechanisms and deliverables, not external adoption.
 
 Run the same preview command above, then check both languages, product switching, filters, demo output, copy actions, mobile navigation and links before publishing.
 

@@ -3,13 +3,13 @@
   "updated_at": "2026-12-09",
   "products": {
     "askovo": {
-      "stable": "2.35.0",
+      "stable": "2.35.1",
       "package": "askovo",
       "command": "askovo",
       "demo": "askovo demo"
     },
     "growovo": {
-      "stable": "1.15.0",
+      "stable": "1.15.1",
       "package": "growovo",
       "command": "mkt",
       "demo": "mkt demo"

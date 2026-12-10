@@ -24,7 +24,7 @@
         "research watches"
       ],
       "installation": {
-        "stable": "pipx install askovo==2.35.0"
+        "stable": "pipx install askovo==2.35.1"
       },
       "prerequisites": [
         "a consequential decision",
@@ -64,7 +64,7 @@
         "lifecycle follow-up"
       ],
       "installation": {
-        "stable": "pipx install growovo==1.15.0"
+        "stable": "pipx install growovo==1.15.1"
       },
       "prerequisites": [
         "a real repository",
@@ -149,7 +149,7 @@
         "local-first project workspace"
       ],
       "installation": {
-        "preview": "pipx install folovo==0.20.0"
+        "preview": "pipx install folovo==0.20.1"
       },
       "prerequisites": [
         "Python 3.9+",
