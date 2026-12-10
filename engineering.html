@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开源工程 · OVO Lab Engineering</title>
+  <meta name="description" content="OVO Lab 开源工程与共享层：Agent Skills、MCP Servers、本地优先 CLI、Task Contracts、Proof Bundle 与浏览器离线 WASM 校验器。">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/engineering.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/engineering.html">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/en-engineering.html">
+  <meta property="og:title" content="开源工程 · OVO Lab Engineering">
+  <meta property="og:description" content="所有代码、任务契约、五态 Proof Bundle 与浏览器离线校验器都在明面上，MIT 开源。">
+  <meta property="og:url" content="https://roy-tong.github.io/ovo/engineering.html">
+  <meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png?v=desk-v2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0c0e0d">
+  <link rel="icon" type="image/svg+xml" href="assets/orbital-favicon.svg?v=2">
+  <link rel="stylesheet" href="assets/ovo.css?v=if-v2">
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header><div class="frame nav"><a class="brand" href="index.html" aria-label="OVO Lab">ovo lab</a><nav><a href="index.html">概览</a><a href="https://roy-tong.github.io/academic/">研究</a><a href="ventures.html">产品与服务</a><a href="engineering.html" aria-current="page">开源工程</a><a href="journal.html">手记</a><a href="about.html">关于</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/">Roy Tong ↗</a><a class="language" href="en-engineering.html" hreflang="en" lang="en">EN</a><a class="pill" href="start.html">开始使用 ↗</a></div></div></header>
+
+  <main id="main">
+    <section class="dark-band" id="engineering">
+      <div class="frame" id="shared-layer">
+        <p class="chapter-tag">OPEN SYSTEMS &amp; ENGINEERING · MIT 开源</p>
+        <div class="section-head">
+          <h2>所有代码、契约和校验器，都在明面上。</h2>
+          <p>我们不想让你先「信我」，而是让你随时「能查我」。五款产品共用一套开源契约、本地优先命令行、MCP 接口和浏览器离线校验器，不绑死在任何闭源平台里。</p>
+        </div>
+
+        <div class="eng-grid">
+          <article class="eng-card">
+            <span class="eng-code">01 · SKILLS</span>
+            <h3>Agent Skills</h3>
+            <p>每个工具都配了原生 Agent Skill 和协议说明，直接丢进 Codex、Claude Code、DSH 等宿主就能调。</p>
+          </article>
+          <article class="eng-card">
+            <span class="eng-code">02 · MCP</span>
+            <h3>MCP Servers</h3>
+            <p>结构化工具接口加上明确的读写权限边界，把账本、研究证据和校验能力暴露给外部 Agent。</p>
+          </article>
+          <article class="eng-card">
+            <span class="eng-code">03 · CLI</span>
+            <h3>Local-First CLI</h3>
+            <p>本地 <code>pipx install</code> 直接跑通，所有样例和复算都能在离线隔离环境里复现。</p>
+          </article>
+          <article class="eng-card">
+            <span class="eng-code">04 · CONTRACTS</span>
+            <h3>Task Contracts</h3>
+            <p>统一的任务合同、执行轨迹、证据账本、验收判决和人工升级 Schema，避免跨工具各算各的账。</p>
+          </article>
+          <article class="eng-card">
+            <span class="eng-code">05 · PROOF BUNDLE</span>
+            <h3>Evidence &amp; Proof</h3>
+            <p>把一次任务打成可携带的 Proof Bundle，按 <code>PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED</code> 五态校验。</p>
+          </article>
+          <article class="eng-card">
+            <span class="eng-code">06 · VERIFIER</span>
+            <h3>Python / Rust / WASM</h3>
+            <p>独立校验器在本地 CLI 和浏览器 WASM 里保持一致结果，零安装零上传，拖进去就能查。</p>
+          </article>
+        </div>
+
+        <div class="eng-actions">
+          <a class="btn btn-phosphor btn-sm" href="verify/">打开浏览器在线校验 (WASM) →</a>
+          <a class="btn btn-outline-dark btn-sm" href="ovo-lab/">查看 ovo-lab 共享层详情</a>
+          <a class="link" style="color:var(--paper)" href="start.html">安装与快速上手 →</a>
+          <a class="link" style="color:var(--paper)" href="https://github.com/roy-tong">GitHub 全部仓库 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="frame inner" style="padding-top:0;padding-bottom:0">
+        <div class="section-head">
+          <h2>几分钟在本地跑起来</h2>
+          <p>挑一个你最关心的方向，先用离线样例看输出长什么样，再决定要不要接自己的数据。</p>
+        </div>
+
+        <article class="quick tone-0">
+          <div>
+            <h2>核心工程入口</h2>
+            <p>想查单个工具的源码、跑 Proof Bundle 校验，或者让你的 Agent 读取机器可读目录，从下面直接进。</p>
+            <p>
+              <a class="line-link" href="ovo-lab/">ovo-lab 验收层文档 →</a> ·
+              <a class="line-link" href="verify/">浏览器 WASM 校验器 →</a> ·
+              <a class="line-link" href="start.html">完整安装与版本页 →</a> ·
+              <a class="line-link" href="llms.txt">llms.txt ↗</a> ·
+              <a class="line-link" href="agent-tools.json">agent-tools.json ↗</a>
+            </p>
+          </div>
+          <div class="terminal">
+            <div class="kicker">QUICK TRY</div>
+            <pre><code># 1. Verovo — 跑一遍样例 AI 账期核验
+pipx install verovo &amp;&amp; verovo review --sample
+
+# 2. Askovo — 跑一遍产品决策演示
+pipx install askovo &amp;&amp; askovo demo
+
+# 3. Growovo — 零账号跑一遍计划与账本
+pipx install growovo &amp;&amp; mkt demo</code></pre>
+            <p class="sample-output">全部为本地合成样例，无需账号、不发外部请求。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="frame foot"><a class="brand" href="index.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/academic/">Research ↗</a> <a href="ventures.html">Ventures</a> <a href="engineering.html">Engineering</a> <a href="askovo/">Askovo</a> <a href="growovo/">Growovo</a> <a href="verovo/">Verovo</a> <a href="folovo/">Folovo</a> <a href="vidovo/">Vidovo</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
+</body>
+</html>
