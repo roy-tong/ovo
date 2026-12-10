@@ -20,7 +20,7 @@ folovo_root = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else root.parent 
 products = ("askovo", "growovo", "verovo", "folovo", "vidovo", "ovo-lab", "verify")
 pages = (
     {"index.html", "en.html"}
-    | {p + n + ".html" for p in ("", "en-") for n in ("cases", "journal", "start", "about")}
+    | {p + n + ".html" for p in ("", "en-") for n in ("cases", "journal", "start", "about", "ventures", "engineering")}
     | {product + "/" + page for product in products for page in ("index.html", "en.html")}
 )
 allowed = pages | {
