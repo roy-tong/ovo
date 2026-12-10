@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Journal &amp; Field Audits · OVO Lab</title>
-  <meta name="description" content="OVO Lab field audits, negative-result postmortems, and code-level engineering notes: 110+ AI cost tracker audit, 73-post 0-star launch autopsy, and six systems deep dives.">
+  <title>Journal · OVO Lab</title>
+  <meta name="description" content="Stories, source-code audits, launch postmortems, and code-level engineering notes from OVO Lab.">
   <link rel="canonical" href="https://roy-tong.github.io/ovo/en-journal.html">
   <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/journal.html">
   <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/en-journal.html">
-  <meta property="og:title" content="Journal &amp; Field Audits · OVO Lab">
-  <meta property="og:description" content="Source-code audits, launch autopsies, and code-level systems engineering notes from OVO Lab.">
+  <meta property="og:title" content="Journal · OVO Lab">
+  <meta property="og:description" content="Source-code audits, launch autopsies, and code-level engineering notes from OVO Lab.">
   <meta property="og:url" content="https://roy-tong.github.io/ovo/en-journal.html">
   <meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png?v=desk-v1">
   <meta name="twitter:card" content="summary_large_image">
@@ -24,72 +24,72 @@
 
   <main id="main"><div class="frame inner">
     <div class="page-title">
-      <div class="kicker">OVO LAB JOURNAL · AUDITS, AUTOPSIES &amp; SYSTEMS</div>
-      <h1>Journal &amp; field audits</h1>
-      <p>Start with the field audits and negative results, then read the six code-level systems notes explaining how research transactions, execution restraint, and billing replay are enforced in code.</p>
+      <div class="kicker">OVO LAB JOURNAL · STORIES, AUDITS &amp; CODE</div>
+      <h1>Journal</h1>
+      <p>Start with the 110-tracker audit and our 73-post launch autopsy, then dig into the six engineering writeups explaining how we wired these lessons into code.</p>
     </div>
 
     <div class="filters" role="group" aria-label="Filter journal entries">
       <button type="button" data-filter="all" aria-pressed="true">All (10)</button>
-      <button type="button" data-filter="audit" aria-pressed="false">Field Audits &amp; Autopsies</button>
+      <button type="button" data-filter="audit" aria-pressed="false">Stories &amp; Audits</button>
       <button type="button" data-filter="askovo" aria-pressed="false">Askovo</button>
       <button type="button" data-filter="growovo" aria-pressed="false">Growovo</button>
       <button type="button" data-filter="verovo" aria-pressed="false">Verovo</button>
     </div>
 
     <article class="essay tone-2" data-item="audit">
-      <span class="product-name"><span class="dot"></span>Field Audit · 2026-12-04</span>
+      <span class="product-name"><span class="dot"></span>Code Audit · 2026-12-04</span>
       <h2><a href="https://roy-tong.github.io/en/notes/five-token-accounting-bugs-110-trackers/">Five Token-Accounting Bugs Across 110 Open-Source AI Cost Trackers ↗</a></h2>
-      <p>35 confirmed trackers hit five recurring parser failures — duplicate JSONL blocks alone inflate totals 2×–5×. Includes merged upstream PRs, real failure shapes, and a five-second self-check.</p>
+      <p>35 real trackers hit five recurring parser bugs — duplicate JSONL blocks alone inflate usage 2×–5×. Includes merged upstream PRs and a five-second self-check for your own logs.</p>
     </article>
     <article class="essay tone-1" data-item="audit">
-      <span class="product-name"><span class="dot"></span>Negative Result · Launch Autopsy</span>
+      <span class="product-name"><span class="dot"></span>Launch Autopsy</span>
       <h2><a href="https://github.com/roy-tong/Growovo/blob/main/docs/launch-autopsy-20261105.md">73 Posts, 11 Hours, 0 New Stars: Public Launch Autopsy ↗</a></h2>
       <p>Why HTTP 200 lied during silent platform drops, why small-account broadcasts stayed invisible, and why Growovo enforces an explicit "undetermined" state plus post-send readback.</p>
     </article>
     <article class="essay tone-0" data-item="audit">
-      <span class="product-name"><span class="dot"></span>Flagship Essay · Systems</span>
+      <span class="product-name"><span class="dot"></span>Building in Public</span>
       <h2><a href="https://roy-tong.github.io/en/notes/one-person-one-agent-three-products/">One Person, One AI Agent, Three Products: I Wrote the Company into Code ↗</a></h2>
-      <p>How Askovo, Verovo, and Growovo share one evidence loop — and why operational discipline only survives when written into code rather than slide decks.</p>
+      <p>How one person runs three open-source products without burning out — by writing operational discipline into code instead of relying on willpower.</p>
     </article>
 
     <article class="essay tone-0" data-item="askovo">
-      <span class="product-name"><span class="dot"></span>Askovo · Systems 1/6</span>
+      <span class="product-name"><span class="dot"></span>Askovo · 1/6</span>
       <h2><a href="https://roy-tong.github.io/en/notes/01-askovo-a-research-database-needs-transactions/">A research database needs transaction semantics ↗</a></h2>
-      <p>Research is not a pile of files. Request snapshots, evidence joins, transactions and isolation determine whether counterevidence can safely change an earlier decision.</p>
+      <p>Research is not a pile of files. Request snapshots, evidence joins, and transactions decide whether counterevidence can cleanly update an earlier call.</p>
     </article>
     <article class="essay tone-0" data-item="askovo">
-      <span class="product-name"><span class="dot"></span>Askovo · Systems 2/6</span>
+      <span class="product-name"><span class="dot"></span>Askovo · 2/6</span>
       <h2><a href="https://roy-tong.github.io/en/notes/04-askovo-product-research-needs-a-type-system/">Product research needs a type system, not a confidence score ↗</a></h2>
-      <p>A real record can still answer the wrong question. Evidence types and formal conclusion gates replace confidence scores that look precise but cannot be reviewed.</p>
+      <p>Why a fake 87% confidence score hides bad evidence, and how typed evidence gates stop weak claims early.</p>
     </article>
     <article class="essay tone-1" data-item="growovo">
-      <span class="product-name"><span class="dot"></span>Growovo · Systems 3/6</span>
+      <span class="product-name"><span class="dot"></span>Growovo · 3/6</span>
       <h2><a href="https://roy-tong.github.io/en/notes/02-growovo-exactly-once-is-the-wrong-goal/">Exactly-once execution is the wrong goal ↗</a></h2>
-      <p>Real operations stop, time out and return unknown outcomes. Approval fingerprints, leases, idempotency and independent readback matter more than “exactly once.”</p>
+      <p>Real channels time out and swallow posts silently. Approval fingerprints, leases, and independent readback beat chasing “exactly once.”</p>
     </article>
     <article class="essay tone-1" data-item="growovo">
-      <span class="product-name"><span class="dot"></span>Growovo · Systems 4/6</span>
+      <span class="product-name"><span class="dot"></span>Growovo · 4/6</span>
       <h2><a href="https://roy-tong.github.io/en/notes/05-growovo-a-scheduler-that-knows-when-not-to-send/">A scheduler that knows when not to send ↗</a></h2>
-      <p>Continuous execution is not sending on schedule. Eligibility, freshness, budgets, content age and stop conditions determine when the right action is no action.</p>
+      <p>Knowing when to stay quiet matters more than hitting a daily quota.</p>
     </article>
     <article class="essay tone-2" data-item="verovo">
-      <span class="product-name"><span class="dot"></span>Verovo · Systems 5/6</span>
+      <span class="product-name"><span class="dot"></span>Verovo · 5/6</span>
       <h2><a href="https://roy-tong.github.io/en/notes/03-verovo-deterministic-replay-with-unknowns/">Deterministic replay for AI charges, with the unknowns intact ↗</a></h2>
-      <p>Deterministic recalculation does not turn unknowns into zero. Event identity, revisions, Decimal arithmetic, content addressing and line-level disposition make charges replayable.</p>
+      <p>Decimal math, content-addressed revisions, and keeping unknown lines visible instead of turning them into zero.</p>
     </article>
     <article class="essay tone-2" data-item="verovo">
-      <span class="product-name"><span class="dot"></span>Verovo · Systems 6/6</span>
+      <span class="product-name"><span class="dot"></span>Verovo · 6/6</span>
       <h2><a href="https://roy-tong.github.io/en/notes/06-verovo-a-vendor-export-is-not-buyer-evidence/">A vendor export is not buyer evidence ↗</a></h2>
-      <p>A supplier export describes one control domain. Independent buyer verification also needs the result observer, source and actual business acceptance.</p>
+      <p>Why a vendor's own CSV only tells one side of the story.</p>
     </article>
     <article class="essay tone-2" data-item="verovo">
       <span class="product-name"><span class="dot"></span>Verovo · Spend Economics</span>
       <h2><a href="https://roy-tong.github.io/Verovo/blog/ai-spend-optimization.html">How to optimize AI agent spend without confusing cost with value ↗</a></h2>
-      <p>Lower spend is not automatically better economics. Cost per accepted result, tool-replacement experiments and quality gates determine whether an optimization actually helped.</p>
+      <p>Spending less isn't automatically better economics. Cost per accepted result decides whether an optimization actually helped.</p>
     </article>
 
-    <a class="line-link" href="https://roy-tong.github.io/en/essays/">Browse Roy Tong's full English essay archive ↗</a>
+    <a class="line-link" href="https://roy-tong.github.io/en/essays/">Browse all of Roy Tong's English posts ↗</a>
   </div></main>
 
   <footer><div class="frame foot"><a class="brand" href="en.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/en/academic/">Research ↗</a> <a href="askovo/en.html">Askovo</a> <a href="growovo/en.html">Growovo</a> <a href="verovo/en.html">Verovo</a> <a href="folovo/en.html">Folovo</a> <a href="vidovo/en.html">Vidovo</a> <a href="ovo-lab/en.html">ovo-lab</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>手记与实证 · OVO Lab</title>
-  <meta name="description" content="OVO Lab 公开手记、实证审计、负结果复盘与代码级工程记录：110+ 工具账单审计、109,429 条评论改道、73 条推文 0 Star 复盘与六篇系统架构深拆。">
+  <title>手记 · OVO Lab</title>
+  <meta name="description" content="OVO Lab 公开手记：创业复盘、AI 对账教程、110+ 工具实测、产业四部曲和六篇代码级工程拆解。">
   <link rel="canonical" href="https://roy-tong.github.io/ovo/journal.html">
   <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/journal.html">
   <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/en-journal.html">
-  <meta property="og:title" content="手记与实证 · OVO Lab">
-  <meta property="og:description" content="110+ AI 计费工具源码审计、产业研究四部曲、失败复盘与六篇代码级系统工程手记。">
+  <meta property="og:title" content="手记 · OVO Lab">
+  <meta property="og:description" content="创业故事、110+ 计费工具拆解、对账教程、产业四部曲和六篇代码级工程笔记。">
   <meta property="og:url" content="https://roy-tong.github.io/ovo/journal.html">
   <meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png?v=desk-v1">
   <meta name="twitter:card" content="summary_large_image">
@@ -24,97 +24,120 @@
 
   <main id="main"><div class="frame inner">
     <div class="page-title">
-      <div class="kicker">OVO LAB JOURNAL · 14 篇中文实录与工程手记</div>
-      <h1>手记、审计与负结果复盘</h1>
-      <p>按三组脉络阅读：先看带公开链接的实证审计与失败复盘，再看产业研究四部曲，最后看把纪律写进代码的六篇系统实现。全部正文均为中文。</p>
+      <div class="kicker">OVO LAB JOURNAL · 18 篇中文手记</div>
+      <h1>故事、实测和工程笔记</h1>
+      <p>想先看人话故事，从「故事与想法」开始；想看拆账单和踩坑数据，看「实测与教程」；想看底层怎么写，下面有 6 篇代码级拆解。</p>
     </div>
 
     <div class="filters" role="group" aria-label="按主题筛选文章">
-      <button type="button" data-filter="all" aria-pressed="true">全部（14）</button>
-      <button type="button" data-filter="audit" aria-pressed="false">实证与复盘</button>
+      <button type="button" data-filter="all" aria-pressed="true">全部（18）</button>
+      <button type="button" data-filter="story" aria-pressed="false">故事与想法</button>
+      <button type="button" data-filter="audit" aria-pressed="false">实测与教程</button>
       <button type="button" data-filter="series" aria-pressed="false">产业四部曲</button>
       <button type="button" data-filter="askovo" aria-pressed="false">Askovo 工程</button>
       <button type="button" data-filter="growovo" aria-pressed="false">Growovo 工程</button>
       <button type="button" data-filter="verovo" aria-pressed="false">Verovo 工程</button>
     </div>
 
-    <!-- Track 1: 实证审计与负结果复盘 -->
+    <!-- 故事与想法 -->
+    <article class="essay tone-0" data-item="story">
+      <span class="product-name"><span class="dot"></span>创业复盘 · 2026-12-08</span>
+      <h2><a href="https://roy-tong.github.io/notes/why-i-stopped-my-ai-app-to-build-ovo/">我为什么停下 AI 应用创业，做出 OVO ↗</a></h2>
+      <p>白板上那句没人接得上的反问、去大疆绕了一圈看到的软硬件门槛，以及为什么不把研究、增长和核验塞进一个全能按钮。</p>
+    </article>
+    <article class="essay tone-0" data-item="story">
+      <span class="product-name"><span class="dot"></span>产品故事 · 2026-12-07</span>
+      <h2><a href="https://roy-tong.github.io/notes/a-research-tool-that-says-no/">我开发了一个会拒绝我的研究工具 ↗</a></h2>
+      <p>把一份 40 页 AI 报告发给朋友，被一句「这里面哪条能推翻」问住之后，我怎么把「嘴上说的」和「手上做的」写进 Askovo。</p>
+    </article>
+    <article class="essay tone-1" data-item="story">
+      <span class="product-name"><span class="dot"></span>商业坦白 · 2026-12-06</span>
+      <h2><a href="https://roy-tong.github.io/notes/why-pay-for-open-source/">开源产品，凭什么收钱 ↗</a></h2>
+      <p>「代码都在 GitHub 上了，为什么还要给你钱？」聊清楚开源给什么、付费买什么，以及坚决不卖什么。</p>
+    </article>
+    <article class="essay tone-2" data-item="story">
+      <span class="product-name"><span class="dot"></span>行业翻译 · 2026-12-02</span>
+      <h2><a href="https://roy-tong.github.io/notes/github-stars-vs-product-meeting/">GitHub 几万星，到了产品会上却只剩一句：怎么用？ ↗</a></h2>
+      <p>拿 Needle、HyperFrames、QMD 三个高星开源项目做一次业务翻译：为什么跨圈层最缺的不是刷热点，而是讲人话。</p>
+    </article>
+
+    <!-- 实测与教程 -->
     <article class="essay tone-2" data-item="audit">
-      <span class="product-name"><span class="dot"></span>实证审计 · 2026-12-04</span>
+      <span class="product-name"><span class="dot"></span>上手教程 · 2026-12-05</span>
+      <h2><a href="https://roy-tong.github.io/notes/ai-bill-reconcile-tutorial/">AI 账单对账教程：备齐三件材料，把一个月的费用复算一遍 ↗</a></h2>
+      <p>写给不写代码的团队负责人：别跟客服扯两周皮了，备齐发票、用量表和扣款流水，一个下午自己把账算清楚。</p>
+    </article>
+    <article class="essay tone-2" data-item="audit">
+      <span class="product-name"><span class="dot"></span>账单实测 · 2026-12-04</span>
       <h2><a href="https://roy-tong.github.io/notes/one-message-three-charges/">一条消息记三遍钱：拆完 110 个 AI 计费工具后，我看到的账单翻车实录 ↗</a></h2>
-      <p>翻完约 110 个开源计费工具后，35 个确认命中的工具反复踩进五类解析错误——单是重复消息行就能把用量高估 2× 到 5×。附真实上游合并 PR 与五秒自查法。</p>
+      <p>翻完约 110 个开源计费工具，35 个工具踩进五类常见解析 bug——单是重复消息行就能把用量算高 2 到 5 倍。</p>
     </article>
     <article class="essay tone-1" data-item="audit">
-      <span class="product-name"><span class="dot"></span>负结果复盘 · 2026-12-01</span>
+      <span class="product-name"><span class="dot"></span>翻车记录 · 2026-12-01</span>
       <h2><a href="https://roy-tong.github.io/notes/six-rounds-325-posts/">六轮 325 条：平台限流、广播与回复的实验记录 ↗</a></h2>
-      <p>连续六轮线上发帖实验的真实账本：平台静默吞帖如何让「返回 200」说谎、小号广播与回复窗口的触达落差，以及为什么直接砍掉 500 条刷量计划。</p>
+      <p>连续六轮真实发帖实验的完整账本：平台静默吞帖如何让返回 200 说谎，以及为什么直接砍掉刷量计划。</p>
     </article>
     <article class="essay tone-2" data-item="audit">
-      <span class="product-name"><span class="dot"></span>系统设计 · 2026-12-01</span>
+      <span class="product-name"><span class="dot"></span>验收思路 · 2026-12-01</span>
       <h2><a href="https://roy-tong.github.io/notes/verovo-three-tables/">费用、交付、经济性：AI 验收为什么要拆成三张表 ↗</a></h2>
-      <p>把账单金额、任务交付与价值估算揉成一个综合打分，只会同时毁掉财务审计和运营优化。把三张表彻底拆开，未知项才不会悄悄被算成零。</p>
+      <p>财务说一分不差、业务说活没干好——两边都没错，只是他们说的根本不是同一张表。</p>
     </article>
 
-    <!-- Track 2: OVO Lab 产业研究四部曲 -->
+    <!-- 产业四部曲 -->
     <article class="essay tone-0" data-item="series">
-      <span class="product-name"><span class="dot"></span>产业研究 1/4 · 总纲</span>
-      <h2><a href="https://roy-tong.github.io/notes/from-assistants-to-professional-services/">从智能助手到专业服务：为什么我们引入 L1–L4 验收与叙事文档税 ↗</a></h2>
-      <p>九天产出 6 版 BP、同期 L3 真实外部交付验收是 0 个——复盘叙事跑在交付前面的结构风险，写清 OVO Lab 不做什么以及每条主张的证据门槛。</p>
+      <span class="product-name"><span class="dot"></span>产业系列 1/4 · 总纲</span>
+      <h2><a href="https://roy-tong.github.io/notes/from-assistants-to-professional-services/">从智能助手到专业服务：AI 时代的软件价值重构 ↗</a></h2>
+      <p>九天写了六版 BP 反而让我警觉起来——聊清楚 OVO Lab 决定做什么、不做什么，以及为什么给叙事上锁。</p>
     </article>
     <article class="essay tone-0" data-item="series">
-      <span class="product-name"><span class="dot"></span>产业研究 2/4 · Askovo</span>
+      <span class="product-name"><span class="dot"></span>产业系列 2/4 · Askovo</span>
       <h2><a href="https://roy-tong.github.io/notes/askovo-from-information-to-product-decisions/">从信息获取到产品决策：109,429 条评论如何改变一个硬件项目的研发顺序 ↗</a></h2>
-      <p>两年八个社区十万条去重评论里，软件品类提及只有 8 次、硬件超过 1,300 次；一手语料和反证纪律怎样让团队从「先做硬件」改道为「先验证软件与导出」。</p>
+      <p>两年八个社区十万条去重评论里，软件品类提及只有 8 次、硬件超过 1,300 次；一手语料让研发顺序直接改道。</p>
     </article>
     <article class="essay tone-1" data-item="series">
-      <span class="product-name"><span class="dot"></span>产业研究 3/4 · Growovo</span>
+      <span class="product-name"><span class="dot"></span>产业系列 3/4 · Growovo</span>
       <h2><a href="https://roy-tong.github.io/notes/growovo-why-growth-is-the-bottleneck/">当生产不再稀缺，增长为何成为瓶颈：73 条推文 0 新增 Star 复盘 ↗</a></h2>
-      <p>AI 同时压低了你和竞争对手的内容成本。一次 11 小时发 73 条推文换回 0 新增 Star 的失败实验，如何反向定义出 Growovo 的第三态「未定」与授权门禁。</p>
+      <p>AI 同时压低了你和竞争对手的内容成本。一次彻底失败的发布夜，如何把「未定」态逼进 Growovo 的代码里。</p>
     </article>
     <article class="essay tone-2" data-item="series">
-      <span class="product-name"><span class="dot"></span>产业研究 4/4 · Verovo</span>
-      <h2><a href="https://roy-tong.github.io/notes/verovo-beyond-impressions-and-clicks/">超越曝光与点击：66 条严格账单证据与 50,000 条公开压测的自我否定 ↗</a></h2>
-      <p>用户愤怒的不是贵，而是不可预期（22 条骂额度清零 vs 2 条骂涨价）；而扩量到 50,000 条后自设主假设 H2 方向反转，证明样本变大有时只会让结论更难成立。</p>
+      <span class="product-name"><span class="dot"></span>产业系列 4/4 · Verovo</span>
+      <h2><a href="https://roy-tong.github.io/notes/verovo-beyond-impressions-and-clicks/">超越曝光与点击：66 条账单投诉与 50,000 条讨论的自我否定 ↗</a></h2>
+      <p>用户气的是不可预期（22 条骂额度清零 vs 2 条骂涨价）；扩量到五万条讨论后，我们推翻了自己的一个假设。</p>
     </article>
 
-    <!-- Track 3: 代码级工程手记 -->
+    <!-- 代码级工程拆解 -->
     <article class="essay tone-0" data-item="askovo">
       <span class="product-name"><span class="dot"></span>Askovo 工程 · 1/6</span>
       <h2><a href="https://roy-tong.github.io/notes/01-askovo-a-research-database-needs-transactions/">Askovo：研究数据库需要事务语义 ↗</a></h2>
-      <p>研究不是把材料堆进文件夹。请求快照、证据联结、事务与隔离，决定一条反例能否安全地改变原判断。</p>
+      <p>研究不是把材料堆进文件夹。请求快照、证据联结和隔离，决定一条反例出现时能不能安全改写原判断。</p>
     </article>
     <article class="essay tone-0" data-item="askovo">
       <span class="product-name"><span class="dot"></span>Askovo 工程 · 2/6</span>
       <h2><a href="https://roy-tong.github.io/notes/04-askovo-product-research-needs-a-type-system/">Askovo：产品研究需要一套类型系统，而不是信心分数 ↗</a></h2>
-      <p>一条真实记录仍可能回答错问题。用证据类型和形式结论门，替代看似精确却无法复核的信心分数。</p>
+      <p>一个看似精确的「87% 置信度」往往在掩盖烂证据。用证据类型替代拍脑袋打分。</p>
     </article>
     <article class="essay tone-1" data-item="growovo">
       <span class="product-name"><span class="dot"></span>Growovo 工程 · 3/6</span>
       <h2><a href="https://roy-tong.github.io/notes/02-growovo-exactly-once-is-the-wrong-goal/">Growovo：「恰好一次」执行是错的目标 ↗</a></h2>
-      <p>真实运营会中断、超时，也会遇到结果未知。比「恰好一次」更重要的是审批指纹、租约、幂等和独立回读。</p>
+      <p>真实外发会中断、超时、被平台静默吞掉。审批指纹、租约和独立回读比执念「恰好一次」管用得多。</p>
     </article>
     <article class="essay tone-1" data-item="growovo">
       <span class="product-name"><span class="dot"></span>Growovo 工程 · 4/6</span>
       <h2><a href="https://roy-tong.github.io/notes/05-growovo-a-scheduler-that-knows-when-not-to-send/">Growovo：一个知道什么时候不该发的调度器 ↗</a></h2>
-      <p>持续执行不等于到点发送。资格、时效、预算、内容新鲜度和停止条件，决定调度器什么时候应该不做动作。</p>
+      <p>知道什么时候该按兵不动，比凑够每天的发送量重要得多。</p>
     </article>
     <article class="essay tone-2" data-item="verovo">
       <span class="product-name"><span class="dot"></span>Verovo 工程 · 5/6</span>
       <h2><a href="https://roy-tong.github.io/notes/03-verovo-deterministic-replay-with-unknowns/">Verovo：AI 费用的确定性重放——同时把未知项原样留下来 ↗</a></h2>
-      <p>确定性重算不是把未知填成零。事件身份、修订、Decimal、内容寻址和逐行处置，共同保证费用可以重放。</p>
+      <p>精确重算的前提，是不把查不清的缺口偷偷算成零。</p>
     </article>
     <article class="essay tone-2" data-item="verovo">
       <span class="product-name"><span class="dot"></span>Verovo 工程 · 6/6</span>
       <h2><a href="https://roy-tong.github.io/notes/06-verovo-a-vendor-export-is-not-buyer-evidence/">Verovo：供应商导出的数据，不是买方的证据 ↗</a></h2>
-      <p>供应商导出只能说明一个控制域的记录。独立买方核验还要检查结果观察者、来源和实际业务验收。</p>
-    </article>
-    <article class="essay tone-2" data-item="verovo">
-      <span class="product-name"><span class="dot"></span>Verovo 专栏 · EN</span>
-      <h2><a href="https://roy-tong.github.io/Verovo/blog/ai-spend-optimization.html">How to optimize AI agent spend without confusing cost with value ↗</a></h2>
-      <p>省钱不等于少花钱。每个合格结果的成本、工具替换实验和质量门，决定优化是否真的改善了经济性（英文原文）。</p>
+      <p>供应商的 CSV 只讲了一半的故事——买方为什么必须有独立核验。</p>
     </article>
 
-    <a class="line-link" href="https://roy-tong.github.io/essays/">查看 Roy Tong 个人站全部文章与四条主线 ↗</a>
+    <a class="line-link" href="https://roy-tong.github.io/essays/">去 Roy Tong 个人博客看全部文章 ↗</a>
   </div></main>
 
   <footer><div class="frame foot"><a class="brand" href="index.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/academic/">Research ↗</a> <a href="askovo/">Askovo</a> <a href="growovo/">Growovo</a> <a href="verovo/">Verovo</a> <a href="folovo/">Folovo</a> <a href="vidovo/">Vidovo</a> <a href="ovo-lab/">ovo-lab</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
