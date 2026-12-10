@@ -27,7 +27,7 @@ allowed = pages | {
     ".nojekyll", "LICENSE", "README.md", "DESIGN.md", "llms.txt", "robots.txt", "sitemap.xml",
     "versions.json", "agent-tools.json", "assets/sync_versions.py", "assets/check_public.py",
     "assets/app.js", "assets/brand-tokens.css", "assets/ovo.css", "assets/home.js",
-    "assets/orbital-mark.svg", "assets/social-preview.png",
+    "assets/orbital-favicon.svg", "assets/orbital-mark.svg", "assets/social-preview.png",
     "assets/x-banner-20261202-en.png",
     "assets/askovo.webp", "assets/growovo.webp", "assets/verovo.webp",
     "assets/fonts/Geist-Variable.woff2", "assets/fonts/GeistMono-Variable.woff2",
