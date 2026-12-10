@@ -31,7 +31,7 @@
 
     <article class="quick tone-2" aria-labelledby="public-audit">
       <div><h2 id="public-audit">公开审计实绩：110+ 个 AI 计费工具核查，14+ 个上游 PR 已合并。</h2><p>我们对 110+ 个开源 Claude Code、Codex、网关与可观测工具做了源码级核查，提交 65+ 项有代码证据的计费缺陷（覆盖 5 类系统性算错钱问题），已有 14+ 个修复合并进上游，包括 <code>langfuse #17117</code>（34k★）、<code>claude-hud #758</code>（27.9k★）、<code>openlit #1543</code>、<code>codeburn #1264</code> 与 <code>tokendash #37</code>。</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/campaigns/audit-report-2026-09.md">阅读完整 Token 计量缺陷报告 ↗</a></div>
-      <div class="terminal"><div class="kicker">10 秒扫描本机真实日志（零上传）</div><pre><code>pipx install verovo==1.9.0
+      <div class="terminal"><div class="kicker">10 秒扫描本机真实日志（零上传）</div><pre><code>pipx install verovo==1.9.1
 verovo sources --check --out-prefix /tmp/verovo-source</code></pre><p class="sample-output">直接扫描本机 Claude Code / Codex 日志；缺失单价保持未知，不臆造数字。</p></div>
     </article>
 
@@ -81,7 +81,7 @@ verovo sources --check --out-prefix /tmp/verovo-source</code></pre><p class="sam
     <article class="quick tone-2" id="start" aria-labelledby="first-task">
       <div><h2 id="first-task">先跑一个样例，<br>再带来一项真实任务。</h2><p>离线样例不需要上传数据。准备好本机 Agent 记录后，可以从一次费用检查开始；有同一批任务的成本和验收记录后，再比较工具。</p><a class="line-link" href="https://roy-tong.github.io/Verovo/first-look.html#contact">描述你的任务 ↗</a></div>
       <div class="terminal"><div class="kicker">FIRST REAL TASK</div><pre><code>verovo check --days 7
-verovo tool-value --economics-case task-case.json --json</code></pre><div class="kicker">STABLE</div><!--VERSION:verovo-stable--><pre><code>pipx install verovo==1.9.0
+verovo tool-value --economics-case task-case.json --json</code></pre><div class="kicker">STABLE</div><!--VERSION:verovo-stable--><pre><code>pipx install verovo==1.9.1
 verovo review --sample</code></pre><!--/VERSION:verovo-stable--><p class="sample-output">离线样例使用合成数据。真实控制与增量价值需要相应的授权、干预和独立验收证据。</p></div>
     </article>
   </div></main>

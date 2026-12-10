@@ -3,19 +3,19 @@
   "updated_at": "2026-12-09",
   "products": {
     "askovo": {
-      "stable": "2.35.1",
+      "stable": "2.35.2",
       "package": "askovo",
       "command": "askovo",
       "demo": "askovo demo"
     },
     "growovo": {
-      "stable": "1.15.1",
+      "stable": "1.15.2",
       "package": "growovo",
       "command": "mkt",
       "demo": "mkt demo"
     },
     "verovo": {
-      "stable": "1.9.0",
+      "stable": "1.9.1",
       "package": "verovo",
       "command": "verovo",
       "demo": "verovo review --sample"
