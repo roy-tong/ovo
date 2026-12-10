@@ -149,7 +149,7 @@
         "local-first project workspace"
       ],
       "installation": {
-        "preview": "pipx install folovo==0.20.2"
+        "preview": "pipx install folovo==0.20.3"
       },
       "prerequisites": [
         "Python 3.9+",
@@ -519,7 +519,7 @@
         "job runtime, MCP and project-local Skill"
       ],
       "installation": {
-        "preview": "pipx install vidovo==1.9.1"
+        "preview": "pipx install vidovo==1.9.2"
       },
       "prerequisites": [
         "Python 3.10+",

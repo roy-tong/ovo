@@ -23,14 +23,14 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html
   Repository: https://github.com/roy-tong/Verovo
 
-- **Folovo**（early preview）：面向需要持续信息优势的内容运营，把行业信号、研究成果和企业知识变成有来源、有判断的专业内容与文档；不是通用写作。证据不足时停下。v0.20.2，PyPI `pip install folovo==0.20.2`；L2/L3 未通过，not delegated。
-  Turn industry signals, research output and company knowledge into professional content and documents with sources and judgement. It is not a generic writing tool. It stops when evidence is thin; task card, topic and outline follow the chosen mode; final approval needs a named human in the terminal, and MCP cannot approve. v0.20.2, installed from PyPI (`pip install folovo==0.20.2`); source tag `git+https://github.com/roy-tong/Folovo.git@v0.20.2` remains available.
+- **Folovo**（early preview）：面向需要持续信息优势的内容运营，把行业信号、研究成果和企业知识变成有来源、有判断的专业内容与文档；不是通用写作。证据不足时停下。v0.20.3，PyPI `pip install folovo==0.20.3`；L2/L3 未通过，not delegated。
+  Turn industry signals, research output and company knowledge into professional content and documents with sources and judgement. It is not a generic writing tool. It stops when evidence is thin; task card, topic and outline follow the chosen mode; final approval needs a named human in the terminal, and MCP cannot approve. v0.20.3, installed from PyPI (`pip install folovo==0.20.3`); source tag `git+https://github.com/roy-tong/Folovo.git@v0.20.3` remains available.
   Scenario IDs: `direct-polish`, `open-host-collaboration`, `creative-deck-delivery`. Direct polish uses `folovo start <article> --intent polish` then MCP `folovo_start`, `folovo_confirm_task`, `folovo_apply`, `folovo_next`; creative delivery uses `folovo deck <project> <draft-id> --tier creative` and remains `pending_visual_qa`. Precondition: <project> has approved draft <draft-id>. Preparation and functional output are not independent human review or adoption.
   Product entry: https://roy-tong.github.io/ovo/folovo/ and https://roy-tong.github.io/ovo/folovo/en.html
   Repository: https://github.com/roy-tong/Folovo
 
 - **Vidovo**（工程候选）：把全景素材变成可采用的镜头与成片。Understand → Plan → Render；UEP 负责时间、坐标、相机轨迹与工程交付，MP4 默认交付，NLE 工程按需。真实 VLM、双人 Gold Set、长素材、Premiere/Resolve 宿主和分发许可仍是外部 Gate；不是可委托服务。
-  Turn panoramic footage into a usable shot and cut. UEP owns deterministic time, spatial, camera and NLE execution; MP4 is the default, NLE projects are optional. Real VLM quality, two-person Gold Sets, long footage, host verification and distribution licensing remain external gates. Engineering candidate v1.9.1; PyPI `pip install vidovo==1.9.1` (installs `uep`).
+  Turn panoramic footage into a usable shot and cut. UEP owns deterministic time, spatial, camera and NLE execution; MP4 is the default, NLE projects are optional. Real VLM quality, two-person Gold Sets, long footage, host verification and distribution licensing remain external gates. Engineering candidate v1.9.2; PyPI `pip install vidovo==1.9.2` (installs `uep`).
   Product entry: https://roy-tong.github.io/ovo/vidovo/ and https://roy-tong.github.io/ovo/vidovo/en.html
   Repository: https://github.com/roy-tong/Vidovo
 
@@ -43,8 +43,8 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 - Capability manifest / Agent task discovery: https://roy-tong.github.io/ovo/agent-tools.json
 - Release source / Stable versions (three delegable products): https://roy-tong.github.io/ovo/versions.json
-- Folovo version: v0.20.2 (PyPI `folovo==0.20.2`; source tag `v0.20.2`)
-- Vidovo version: v1.9.1 (engineering candidate; PyPI `vidovo==1.9.1`)
+- Folovo version: v0.20.3 (PyPI `folovo==0.20.3`; source tag `v0.20.3`)
+- Vidovo version: v1.9.2 (engineering candidate; PyPI `vidovo==1.9.2`)
 - 中文首页 / Chinese home: https://roy-tong.github.io/ovo/
 - English home: https://roy-tong.github.io/ovo/en.html
 - 真实案例与 Demo / Real cases and interactive demos: https://roy-tong.github.io/ovo/cases.html and https://roy-tong.github.io/ovo/en-cases.html
@@ -65,7 +65,7 @@ verovo review --sample<!--/OVO:verovo-stable-->
 
 ## Folovo（early preview，从 Git 安装）/ Folovo (early preview, install from Git)
 
-pipx install "git+https://github.com/roy-tong/Folovo.git@v0.20.2"
+pipx install "git+https://github.com/roy-tong/Folovo.git@v0.20.3"
 folovo --version
 
 也可以让 Agent 先试用 / Or let your agent try first:
