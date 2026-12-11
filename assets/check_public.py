@@ -111,7 +111,7 @@ def validate_declarations(manifest):
                 joined = "\n".join(entries)
                 for marker in contracts[scenario_id][language][surface]:
                     assert marker in joined, "stale or missing %s entrypoint %s: %s" % (surface, marker, scenario_id)
-        direct_flow = ("folovo_start", "folovo_confirm_task", "folovo_apply", "folovo_next")
+        direct_flow = ("folovo_start", "folovo_draft", "folovo_apply", "folovo_next")
         if scenario_id == "direct-polish":
             positions = [scenario["entrypoints"]["mcp"].index(name) for name in direct_flow]
             assert positions == sorted(positions), "direct-polish MCP flow is out of order"
@@ -143,7 +143,7 @@ def validate_declarations(manifest):
     assert status.get("pptx") is False, "contradictory PPTX status"
     assert status.get("visual_qa") == "pending", "contradictory visual QA status"
     evaluation = folovo.get("evaluation", {})
-    assert "folovo evaluation prepare" in evaluation.get("entrypoints", {}).get("cli", "")
+    assert "ovo_eval blind prepare" in evaluation.get("entrypoints", {}).get("cli", "")
     assert evaluation.get("initial_result") == "not_run"
     assert evaluation.get("initial_review_status") == "pending_human_review"
     assert "independent human reviewer" in evaluation.get("missing_acceptance", "")
@@ -161,7 +161,7 @@ def validate_website_surfaces(manifest, overrides=None):
         lowered = text.lower()
         for scenario_id in scenario_ids:
             assert scenario_id in text, (name, scenario_id)
-        for marker in ("--intent polish", "folovo_confirm_task", "--tier creative", "pending_visual_qa", "l2/l3", "early preview"):
+        for marker in ("--intent polish", "folovo_draft", "--tier creative", "pending_visual_qa", "l2/l3", "early preview"):
             assert marker in lowered, "surface %s misses semantic/boundary marker %s" % (name, marker)
         assert "--intent stale" not in lowered and "--tier stale" not in lowered, "stale command in %s" % name
         assert any(marker in text for marker in ("not delegated", "not a delegated service", "不进入委托入口", "不宣称")), (
@@ -245,7 +245,7 @@ def run_negative_self_checks(manifest):
             "cli": ["folovo start <article> --intent stale"], "mcp": ["folovo_start"]})))
     checks.append(expect_declaration_failure(
         "stale creative command", mutated("creative-deck-delivery", "entrypoints", {
-            "cli": ["folovo deck <project> D1 --tier stale"], "mcp": ["folovo_deck"]})))
+            "cli": ["folovo deck <project> D1 --tier stale"], "mcp": ["folovo_export"]})))
     checks.append(expect_declaration_failure(
         "wrong outputs", mutated("direct-polish", "expected_outputs", ["PPTX"])))
     checks.append(expect_declaration_failure(

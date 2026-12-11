@@ -25,7 +25,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 - **Folovo**（early preview）：面向需要持续信息优势的内容运营，把行业信号、研究成果和企业知识变成有来源、有判断的专业内容与文档；不是通用写作。证据不足时停下。v0.21.0，PyPI `pip install folovo==0.21.0`；L2/L3 未通过，not delegated。
   Turn industry signals, research output and company knowledge into professional content and documents with sources and judgement. It is not a generic writing tool. It stops when evidence is thin; task card, topic and outline follow the chosen mode; final approval needs a named human in the terminal, and MCP cannot approve. v0.21.0, installed from PyPI (`pip install folovo==0.21.0`); source tag `git+https://github.com/roy-tong/Folovo.git@v0.21.0` remains available.
-  Scenario IDs: `direct-polish`, `open-host-collaboration`, `creative-deck-delivery`. Direct polish uses `folovo start <article> --intent polish` then MCP `folovo_start`, `folovo_confirm_task`, `folovo_apply`, `folovo_next`; creative delivery uses `folovo deck <project> <draft-id> --tier creative` and remains `pending_visual_qa`. Precondition: <project> has approved draft <draft-id>. Preparation and functional output are not independent human review or adoption.
+  Scenario IDs: `direct-polish`, `open-host-collaboration`, `creative-deck-delivery`. Direct polish uses `folovo start <article> --intent polish` then MCP `folovo_start`, `folovo_draft` (`action=confirm_task`), `folovo_apply`, `folovo_next`; creative delivery uses `folovo deck <project> <draft-id> --tier creative` or MCP `folovo_export` and remains `pending_visual_qa`. Precondition: <project> has approved draft <draft-id>. Preparation and functional output are not independent human review or adoption.
   Product entry: https://roy-tong.github.io/ovo/folovo/ and https://roy-tong.github.io/ovo/folovo/en.html
   Repository: https://github.com/roy-tong/Folovo
 
@@ -34,7 +34,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Product entry: https://roy-tong.github.io/ovo/vidovo/ and https://roy-tong.github.io/ovo/vidovo/en.html
   Repository: https://github.com/roy-tong/Vidovo
 
-- **ovo-lab**（共享层）：五个产品共用的交付验收层。把一次 Agent 任务整理成可携带的 Proof Bundle，用 PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED 五态复核完成声明；不证明业务结果，也不替代专业签署。Open source, MIT; `pip install ovo-lab==0.15.0`.
+- **ovo-lab**（共享层）：五个产品共用的交付验收层。把一次 Agent 任务整理成可携带的 Proof Bundle，用 PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED 五态复核完成声明；不证明业务结果，也不替代专业签署。Open source, MIT; `pip install ovo-lab==0.20.0`.
   Shared delivery acceptance layer for agent work: contract, trace, evidence, checks, proof and replay.
   Repository: https://github.com/roy-tong/ovo-lab
   Product entry: https://roy-tong.github.io/ovo/ovo-lab/ and https://roy-tong.github.io/ovo/ovo-lab/en.html

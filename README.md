@@ -25,9 +25,9 @@ Stable：Askovo `2.36.0`、Growovo `1.16.0`、Verovo `1.10.0`。没有独立 Pre
 
 `agent-tools.json` 是三个场景的机器可读正本，产品页、README、llms 与 Folovo Skill/MCP 使用同一组 ID。
 
-- `direct-polish`：CLI `folovo start <article> --intent polish` → `folovo_confirm_task` → `folovo_apply`；最终批准、独立盲评和直接采用仍未验收。
+- `direct-polish`：CLI `folovo start <article> --intent polish` → `folovo_draft`（`action=confirm_task`）→ `folovo_apply`；最终批准、独立盲评和直接采用仍未验收。
 - `open-host-collaboration`：CLI `context` / `prompt` / `apply` 与 MCP `folovo_context` / `folovo_apply`；独立跨宿主与具名结果验收仍待完成。
-- `creative-deck-delivery`：CLI `folovo deck --tier creative` / `--creative-file` 与 MCP `folovo_deck`；静态 HTML、`pending_visual_qa`、无 PPTX，视觉 QA/真实盲评/采用仍未验收。
+- `creative-deck-delivery`：CLI `folovo deck --tier creative` / `--creative-file` 与 MCP `folovo_export`；静态 HTML、`pending_visual_qa`、无 PPTX，视觉 QA/真实盲评/采用仍未验收。
 
 Folovo 仍是 early preview，L2/L3 未通过，not a delegated service，也不进入 `versions.json`。
 
