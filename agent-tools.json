@@ -24,7 +24,7 @@
         "research watches"
       ],
       "installation": {
-        "stable": "pipx install askovo==2.35.2"
+        "stable": "pipx install askovo==2.36.0"
       },
       "prerequisites": [
         "a consequential decision",
@@ -64,7 +64,7 @@
         "lifecycle follow-up"
       ],
       "installation": {
-        "stable": "pipx install growovo==1.15.2"
+        "stable": "pipx install growovo==1.16.0"
       },
       "prerequisites": [
         "a real repository",
@@ -105,7 +105,7 @@
         "local task and billing registry resolution"
       ],
       "installation": {
-        "stable": "pipx install verovo==1.9.1"
+        "stable": "pipx install verovo==1.10.0"
       },
       "prerequisites": [
         "accessible local agent logs or supplier records",
@@ -149,13 +149,13 @@
         "local-first project workspace"
       ],
       "installation": {
-        "preview": "pipx install folovo==0.20.3"
+        "preview": "pipx install folovo==0.21.0"
       },
       "prerequisites": [
         "Python 3.9+",
         "a host agent for search, generation or creative authorship",
         "a real input and explicit user confirmation at applicable gates",
-        "My Voice Creative Direction for creative planning; its Document Renderer for non-host HTML rendering"
+        "My Taste Creative Direction and design tokens; ovo_content renders HTML editions and creative decks"
       ],
       "first_task": "folovo start \"Humanoid robots are entering mass production. Is 2026 the commercialization inflection point?\" --project demo && folovo next demo --json && folovo search-plan demo",
       "expected_output": [
@@ -292,7 +292,7 @@
           "limitations": [
             "static HTML only",
             "no PPTX",
-            "My Voice Creative Direction required for creative planning"
+            "My Taste Creative Direction required for creative planning"
           ],
           "missing_acceptance": [
             "independent human visual QA with rendered-page evidence",
@@ -519,7 +519,7 @@
         "job runtime, MCP and project-local Skill"
       ],
       "installation": {
-        "preview": "pipx install vidovo==1.9.3"
+        "preview": "pipx install vidovo==1.10.0"
       },
       "prerequisites": [
         "Python 3.10+",
