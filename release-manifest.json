@@ -1,0 +1,616 @@
+{
+  "boundary": "每个产品的版本、渠道、包名、CLI、MCP 默认/全量工具数、Skill 哈希、共享层下限与合同版本来自源码和 versions.json；supported_hosts 的 verified=false 表示未完成宿主验收；release_evidence.verified=false 表示未独立核验 PyPI/线上发布。",
+  "generated_at": "deterministic: run script after version changes",
+  "products": {
+    "askovo": {
+      "capability_status": "stable",
+      "cli_entrypoint": "askovo",
+      "console_scripts": [
+        {
+          "name": "askovo",
+          "target": "askovo.cli:main"
+        },
+        {
+          "name": "askovo-mcp",
+          "target": "askovo.mcp:main"
+        }
+      ],
+      "contract_versions": {
+        "ovo.content-artifact/1": "schema",
+        "ovo.delegated-task/1": "schema",
+        "ovo.proof/1": "schema",
+        "ovo.result-receipt/1": "schema",
+        "ovo.service-capability/1": "schema",
+        "ovo.storyboard-handoff/1": "schema",
+        "ovo.task-contract/1": "schema",
+        "ovo.task-result/1": "schema"
+      },
+      "mcp_default_profile": "task",
+      "mcp_full_tool_count": 46,
+      "mcp_tool_count": 10,
+      "package": "askovo",
+      "release_channel": "stable",
+      "release_evidence": [
+        {
+          "kind": "pypi",
+          "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
+          "url": "https://pypi.org/pypi/askovo/2.37.0/json",
+          "verified": false,
+          "version": "2.37.0"
+        }
+      ],
+      "runtime_min_version": "1.0.0",
+      "skill": {
+        "path": "Askovo/skills/askovo/SKILL.md",
+        "sha256": "6f75a9d05fb5749e76b46e99d931c29f6a6b3d087549a46443885e85c789bb86"
+      },
+      "supported_hosts": {
+        "adapters": {
+          "claude_code": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "codex": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "direct_cli": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "native",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "kimi_code": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "manual": {
+            "identity_strength": "unknown",
+            "transports": {
+              "cli": "not_applicable",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "personal_ai": {
+            "identity_strength": "unknown",
+            "transports": {
+              "cli": "not_required",
+              "mcp_http": "target",
+              "mcp_stdio": "host_dependent",
+              "mobile_http": "target"
+            },
+            "verified": false
+          },
+          "workbuddy": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "unverified",
+              "mcp_http": "unverified",
+              "mcp_stdio": "unverified",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          }
+        },
+        "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
+        "verified": false
+      },
+      "version": "2.37.0"
+    },
+    "folovo": {
+      "capability_status": "preview",
+      "cli_entrypoint": "folovo",
+      "console_scripts": [
+        {
+          "name": "folovo",
+          "target": "folovo.cli:main"
+        },
+        {
+          "name": "folovo-mcp",
+          "target": "folovo.mcp:main"
+        }
+      ],
+      "contract_versions": {
+        "ovo.content-artifact/1": "schema",
+        "ovo.delegated-task/1": "schema",
+        "ovo.proof/1": "schema",
+        "ovo.result-receipt/1": "schema",
+        "ovo.service-capability/1": "schema",
+        "ovo.storyboard-handoff/1": "schema",
+        "ovo.task-contract/1": "schema",
+        "ovo.task-result/1": "schema"
+      },
+      "mcp_default_profile": "full",
+      "mcp_full_tool_count": 12,
+      "mcp_tool_count": 12,
+      "package": "folovo",
+      "release_channel": "preview",
+      "release_evidence": [
+        {
+          "kind": "git-tag",
+          "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
+          "url": "https://github.com/roy-tong/Folovo/releases/tag/v1.0.0",
+          "verified": false,
+          "version": "1.0.0"
+        }
+      ],
+      "runtime_min_version": "1.0.0",
+      "skill": {
+        "path": "Folovo/skills/folovo/SKILL.md",
+        "sha256": "1ce3448da58beb660fd54551413caf964f9ab944186148f90f07054f2256dc99"
+      },
+      "supported_hosts": {
+        "adapters": {
+          "claude_code": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "codex": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "direct_cli": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "native",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "kimi_code": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "manual": {
+            "identity_strength": "unknown",
+            "transports": {
+              "cli": "not_applicable",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "personal_ai": {
+            "identity_strength": "unknown",
+            "transports": {
+              "cli": "not_required",
+              "mcp_http": "target",
+              "mcp_stdio": "host_dependent",
+              "mobile_http": "target"
+            },
+            "verified": false
+          },
+          "workbuddy": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "unverified",
+              "mcp_http": "unverified",
+              "mcp_stdio": "unverified",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          }
+        },
+        "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
+        "verified": false
+      },
+      "version": "1.0.0"
+    },
+    "growovo": {
+      "capability_status": "stable",
+      "cli_entrypoint": "mkt",
+      "console_scripts": [
+        {
+          "name": "mkt",
+          "target": "mkt:main"
+        },
+        {
+          "name": "growovo-mcp",
+          "target": "mcp_server:main"
+        }
+      ],
+      "contract_versions": {
+        "ovo.content-artifact/1": "schema",
+        "ovo.delegated-task/1": "schema",
+        "ovo.proof/1": "schema",
+        "ovo.result-receipt/1": "schema",
+        "ovo.service-capability/1": "schema",
+        "ovo.storyboard-handoff/1": "schema",
+        "ovo.task-contract/1": "schema",
+        "ovo.task-result/1": "schema"
+      },
+      "mcp_default_profile": "task",
+      "mcp_full_tool_count": 51,
+      "mcp_tool_count": 10,
+      "package": "growovo",
+      "release_channel": "stable",
+      "release_evidence": [
+        {
+          "kind": "pypi",
+          "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
+          "url": "https://pypi.org/pypi/growovo/1.17.0/json",
+          "verified": false,
+          "version": "1.17.0"
+        }
+      ],
+      "runtime_min_version": "1.0.0",
+      "skill": {
+        "path": "Growovo/代码仓库/Growovo/skills/growovo-gtm/SKILL.md",
+        "sha256": "356d8346f196826d7cfd7a2fd59d24287aeb3ed1542aab5d0efede9f61f7f881"
+      },
+      "supported_hosts": {
+        "adapters": {
+          "claude_code": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "codex": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "direct_cli": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "native",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "kimi_code": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "manual": {
+            "identity_strength": "unknown",
+            "transports": {
+              "cli": "not_applicable",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "personal_ai": {
+            "identity_strength": "unknown",
+            "transports": {
+              "cli": "not_required",
+              "mcp_http": "target",
+              "mcp_stdio": "host_dependent",
+              "mobile_http": "target"
+            },
+            "verified": false
+          },
+          "workbuddy": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "unverified",
+              "mcp_http": "unverified",
+              "mcp_stdio": "unverified",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          }
+        },
+        "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
+        "verified": false
+      },
+      "version": "1.17.0"
+    },
+    "verovo": {
+      "capability_status": "stable",
+      "cli_entrypoint": "verovo",
+      "console_scripts": [
+        {
+          "name": "verovo",
+          "target": "verovo_healthcheck.cli:main"
+        },
+        {
+          "name": "verovo-ledger",
+          "target": "buyer_ledger.cli:main"
+        },
+        {
+          "name": "verovo-mcp",
+          "target": "verovo_healthcheck.mcp_server:main"
+        }
+      ],
+      "contract_versions": {
+        "ovo.content-artifact/1": "schema",
+        "ovo.delegated-task/1": "schema",
+        "ovo.proof/1": "schema",
+        "ovo.result-receipt/1": "schema",
+        "ovo.service-capability/1": "schema",
+        "ovo.storyboard-handoff/1": "schema",
+        "ovo.task-contract/1": "schema",
+        "ovo.task-result/1": "schema"
+      },
+      "mcp_default_profile": "full",
+      "mcp_full_tool_count": 9,
+      "mcp_tool_count": 9,
+      "package": "verovo",
+      "release_channel": "stable",
+      "release_evidence": [
+        {
+          "kind": "pypi",
+          "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
+          "url": "https://pypi.org/pypi/verovo/1.11.0/json",
+          "verified": false,
+          "version": "1.11.0"
+        }
+      ],
+      "runtime_min_version": "1.0.0",
+      "skill": {
+        "path": "Verovo/代码仓库/skills/verovo/SKILL.md",
+        "sha256": "1e4fe032851a879719fca3f3502f30417084beb59dcea0251bc4f6805e7cd987"
+      },
+      "supported_hosts": {
+        "adapters": {
+          "claude_code": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "codex": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "direct_cli": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "native",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "kimi_code": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "manual": {
+            "identity_strength": "unknown",
+            "transports": {
+              "cli": "not_applicable",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "personal_ai": {
+            "identity_strength": "unknown",
+            "transports": {
+              "cli": "not_required",
+              "mcp_http": "target",
+              "mcp_stdio": "host_dependent",
+              "mobile_http": "target"
+            },
+            "verified": false
+          },
+          "workbuddy": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "unverified",
+              "mcp_http": "unverified",
+              "mcp_stdio": "unverified",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          }
+        },
+        "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
+        "verified": false
+      },
+      "version": "1.11.0"
+    },
+    "vidovo": {
+      "capability_status": "preview",
+      "cli_entrypoint": "vidovo",
+      "console_scripts": [
+        {
+          "name": "360agent",
+          "target": "agent360.cli:app"
+        },
+        {
+          "name": "vidovo",
+          "target": "agent360.cli:app"
+        }
+      ],
+      "contract_versions": {
+        "ovo.content-artifact/1": "schema",
+        "ovo.delegated-task/1": "schema",
+        "ovo.proof/1": "schema",
+        "ovo.result-receipt/1": "schema",
+        "ovo.service-capability/1": "schema",
+        "ovo.storyboard-handoff/1": "schema",
+        "ovo.task-contract/1": "schema",
+        "ovo.task-result/1": "schema"
+      },
+      "mcp_default_profile": "full",
+      "mcp_full_tool_count": 30,
+      "mcp_tool_count": 30,
+      "package": "vidovo",
+      "release_channel": "preview",
+      "release_evidence": [
+        {
+          "kind": "pypi",
+          "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
+          "url": "https://pypi.org/pypi/vidovo/1.11.0/json",
+          "verified": false,
+          "version": "1.11.0"
+        }
+      ],
+      "runtime_min_version": "1.0.0",
+      "skill": {
+        "path": "Vidovo/360-agent/src/agent360/resources/360-editing/SKILL.md",
+        "sha256": "96b0e5024a297afcefee53ff36e7654398563b9c30fef98951ce4bfde5461d92"
+      },
+      "supported_hosts": {
+        "adapters": {
+          "claude_code": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "codex": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "direct_cli": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "native",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "kimi_code": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "manual": {
+            "identity_strength": "unknown",
+            "transports": {
+              "cli": "not_applicable",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "personal_ai": {
+            "identity_strength": "unknown",
+            "transports": {
+              "cli": "not_required",
+              "mcp_http": "target",
+              "mcp_stdio": "host_dependent",
+              "mobile_http": "target"
+            },
+            "verified": false
+          },
+          "workbuddy": {
+            "identity_strength": "declared",
+            "transports": {
+              "cli": "unverified",
+              "mcp_http": "unverified",
+              "mcp_stdio": "unverified",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          }
+        },
+        "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
+        "verified": false
+      },
+      "version": "1.11.0"
+    }
+  },
+  "schema_version": "1",
+  "shared_runtime": {
+    "package": "ovo-lab",
+    "source_version": "1.0.0"
+  },
+  "source_versions": "website/versions.json"
+}

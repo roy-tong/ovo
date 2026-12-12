@@ -25,7 +25,7 @@ pages = (
 )
 allowed = pages | {
     ".nojekyll", "LICENSE", "README.md", "DESIGN.md", "llms.txt", "robots.txt", "sitemap.xml",
-    "versions.json", "agent-tools.json", "assets/sync_versions.py", "assets/check_public.py",
+    "versions.json", "agent-tools.json", "release-manifest.json", "assets/sync_versions.py", "assets/check_public.py",
     "assets/app.js", "assets/brand-tokens.css", "assets/ovo.css", "assets/home.js",
     "assets/orbital-favicon.svg", "assets/orbital-mark.svg", "assets/social-preview.png",
     "assets/x-banner-20261202-en.png",
@@ -302,7 +302,10 @@ validate_website_surfaces(manifest)
 validate_folovo_surfaces(manifest)
 validate_workflow()
 releases = json.loads((root / "versions.json").read_text(encoding="utf-8"))
-assert "folovo" not in releases["products"], "Folovo must stay out of versions.json"
+for preview_only in ("folovo", "vidovo"):
+    block = releases["products"].get(preview_only) or {}
+    assert "stable" not in block, "%s must not claim a stable channel" % preview_only
+    assert block.get("preview"), "%s must declare a preview channel" % preview_only
 negative_checks = run_negative_self_checks(manifest)
 
 
