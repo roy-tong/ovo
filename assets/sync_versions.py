@@ -118,13 +118,14 @@ def targets(args):
     advertising a preview version two RCs behind versions.json.
     """
     files = [(ROOT / "start.html", None), (ROOT / "en-start.html", None)]
-    for name in ("askovo", "growovo", "verovo"):
+    for name in ("askovo", "growovo", "verovo", "folovo", "vidovo"):
         for page in ("index.html", "en.html"):
             files.append((ROOT / name / page, name))
     for relative in ("llms.txt", "README.md"):
         files.append((ROOT / relative, None))
     for name, directory in (
         ("askovo", args.askovo), ("growovo", args.growovo), ("verovo", args.verovo),
+        ("folovo", args.folovo), ("vidovo", args.vidovo),
     ):
         if directory is None:
             continue
@@ -140,6 +141,8 @@ def main():
     parser.add_argument("--askovo", type=Path)
     parser.add_argument("--growovo", type=Path)
     parser.add_argument("--verovo", type=Path)
+    parser.add_argument("--folovo", type=Path)
+    parser.add_argument("--vidovo", type=Path)
     parser.add_argument("--check", action="store_true",
                         help="只比对不写入；与 versions.json 不一致就退 1")
     args = parser.parse_args()

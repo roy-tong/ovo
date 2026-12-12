@@ -16,34 +16,76 @@
         }
       ],
       "contract_versions": {
-        "ovo.content-artifact/1": "schema",
         "ovo.delegated-task/1": "schema",
         "ovo.proof/1": "schema",
         "ovo.result-receipt/1": "schema",
         "ovo.service-capability/1": "schema",
-        "ovo.storyboard-handoff/1": "schema",
         "ovo.task-contract/1": "schema",
         "ovo.task-result/1": "schema"
       },
       "mcp_default_profile": "task",
       "mcp_full_tool_count": 46,
       "mcp_tool_count": 10,
+      "mcp_tools": [
+        {
+          "description": "Audit one research stage (design, evidence, decision, or full). A failed gate is a valid research status: repair the artifact or report the evidence gap.",
+          "name": "askovo_check"
+        },
+        {
+          "description": "Audit a study end to end: run all gates, compute deterministic corpus signals, and return per-claim verdicts (supported / exceeds_evidence / open). Use this fir",
+          "name": "askovo_audit"
+        },
+        {
+          "description": "Classify a request into product domain (software/hardware/consumer/automotive/mobile), lifecycle stage, intent, claim types, risk flags, a seven-node product/bu",
+          "name": "askovo_route"
+        },
+        {
+          "description": "The single entry point: route the request and scaffold a study with a seven-node product/business reasoning canvas, method choice, research plan, evidence plan ",
+          "name": "askovo_do"
+        },
+        {
+          "description": "Register or resume one decision question (askovo.decision-task/1, PRD §2.2) as a tracked research task. Dry run by default: it scopes the task and writes the re",
+          "name": "askovo_decide_start"
+        },
+        {
+          "description": "C-01 status projection for one decide task: product state, next_actor, next_required_action, blocked_reason_code, last_updated_at, has_pending_external_effect, ",
+          "name": "askovo_decide_status"
+        },
+        {
+          "description": "Result projection for one decide task: partial Decision Brief, evidence index, validation backlog, canonical refs and review status. artifact_status=partial lis",
+          "name": "askovo_decide_result"
+        },
+        {
+          "description": "Assemble the demand-first needs report (optional baseline comparison), full business plan, decision package, MRD/PRD/BRD, operations/tracker, a role deliverable",
+          "name": "askovo_deliver"
+        },
+        {
+          "description": "Run local survey/landing/prototype/diary and participant-screening operations, including private eligibility invitations and explicit source-bound deployment. N",
+          "name": "askovo_primary_research"
+        },
+        {
+          "description": "Create, inspect, pause, resume or explicitly tick persistent decision-review watches. Execute reuses a separately authorized research run before review. Externa",
+          "name": "askovo_research_watch"
+        }
+      ],
       "package": "askovo",
       "release_channel": "stable",
       "release_evidence": [
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/askovo/2.37.0/json",
+          "url": "https://pypi.org/pypi/askovo/2.38.0/json",
           "verified": false,
-          "version": "2.37.0"
+          "version": "2.38.0"
         }
       ],
-      "runtime_min_version": "1.0.0",
+      "runtime_min_version": "1.1.0",
       "skill": {
         "path": "Askovo/skills/askovo/SKILL.md",
-        "sha256": "6f75a9d05fb5749e76b46e99d931c29f6a6b3d087549a46443885e85c789bb86"
+        "sha256": "6f75a9d05fb5749e76b46e99d931c29f6a6b3d087549a46443885e85c789bb86",
+        "version": "2.38.0"
       },
+      "skill_version": "2.38.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -120,7 +162,7 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "2.37.0"
+      "version": "2.38.0"
     },
     "folovo": {
       "capability_status": "preview",
@@ -148,22 +190,74 @@
       "mcp_default_profile": "full",
       "mcp_full_tool_count": 12,
       "mcp_tool_count": 12,
+      "mcp_tools": [
+        {
+          "description": "Create a content project from an article, product, company, event, random text or file. Returns questions/task card; does not auto-research.",
+          "name": "folovo_start"
+        },
+        {
+          "description": "Agent-native control surface: return the single next action, whether it needs user confirmation, question cards or next command. Call after every user action in",
+          "name": "folovo_next"
+        },
+        {
+          "description": "One research surface. action=run expands the evidence ledger; search_plan returns host search queries; add_sources appends URLs; accept_gap records an explicit ",
+          "name": "folovo_research"
+        },
+        {
+          "description": "One drafting surface. action=intake/answer/task_card/confirm_task drives guided intake; action=topics/select_topic/outline/confirm_outline/draft runs the writin",
+          "name": "folovo_draft"
+        },
+        {
+          "description": "Review or request approval. action=review runs citation, number, source-diversity and platform-fit checks. action=approve never approves: MCP only returns the t",
+          "name": "folovo_review"
+        },
+        {
+          "description": "Export an approved draft. format=md/html/both/artifact/editions/deck/r2p. editions writes WeChat, blog, HTML slides and editable PPTX; deck writes static HTML p",
+          "name": "folovo_export"
+        },
+        {
+          "description": "Project status, evidence coverage, next step, shared task result and the professional delivery loop. action=status (default) or task_result; action=delivery exp",
+          "name": "folovo_status"
+        },
+        {
+          "description": "Project lifecycle. action=list lists projects; action=mode reads/sets copilot, delegated or managed; action=watch creates/inspects/runs an explicit due-project ",
+          "name": "folovo_project"
+        },
+        {
+          "description": "Apply bounded host context. Schema /2 accepts sequential operations [{op: patch|replace|remove, path, value}] on whitelisted JSON-pointer-like paths; remove omi",
+          "name": "folovo_context"
+        },
+        {
+          "description": "Submit a host-generated semantic result for seed_analyze, topics, outline, draft or platform_adapt. Echo the prompt pack host_context_revision in response; omis",
+          "name": "folovo_apply"
+        },
+        {
+          "description": "List platform profiles.",
+          "name": "folovo_platforms"
+        },
+        {
+          "description": "Read verified adoption decisions, editorial notes and optional reported publication metrics for one named owner.",
+          "name": "folovo_editorial_memory"
+        }
+      ],
       "package": "folovo",
       "release_channel": "preview",
       "release_evidence": [
         {
-          "kind": "git-tag",
+          "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://github.com/roy-tong/Folovo/releases/tag/v1.0.0",
+          "url": "https://pypi.org/pypi/folovo/1.1.0/json",
           "verified": false,
-          "version": "1.0.0"
+          "version": "1.1.0"
         }
       ],
-      "runtime_min_version": "1.0.0",
+      "runtime_min_version": "1.1.0",
       "skill": {
         "path": "Folovo/skills/folovo/SKILL.md",
-        "sha256": "1ce3448da58beb660fd54551413caf964f9ab944186148f90f07054f2256dc99"
+        "sha256": "1ce3448da58beb660fd54551413caf964f9ab944186148f90f07054f2256dc99",
+        "version": "1.1.0"
       },
+      "skill_version": "1.1.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -240,7 +334,7 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "growovo": {
       "capability_status": "stable",
@@ -261,29 +355,72 @@
         "ovo.proof/1": "schema",
         "ovo.result-receipt/1": "schema",
         "ovo.service-capability/1": "schema",
-        "ovo.storyboard-handoff/1": "schema",
         "ovo.task-contract/1": "schema",
         "ovo.task-result/1": "schema"
       },
       "mcp_default_profile": "task",
-      "mcp_full_tool_count": 51,
+      "mcp_full_tool_count": 50,
       "mcp_tool_count": 10,
+      "mcp_tools": [
+        {
+          "description": "只读 KPI 计算：按版本化指标字典对提供的事件确定性测量；分母为 0 返回 null，不伪造业务结果。",
+          "name": "mkt_metric_measure"
+        },
+        {
+          "description": "全局账本聚合：按 channel/campaign/result 计数。只读。",
+          "name": "mkt_status"
+        },
+        {
+          "description": "账本查询：按 channel/campaign/action/target/result 过滤。只读。",
+          "name": "mkt_ledger_query"
+        },
+        {
+          "description": "只读收件箱/首响巡检：channel ∈ hn|github|email|x。github 需 repo；hn 读 submitted 新回复；email 扫 Gmail；x 扫 vendor inbox。",
+          "name": "mkt_inbox"
+        },
+        {
+          "description": "单条写动作（与队列同一套门禁/暂停/审批/账本）。channel ∈ x|reddit|linkedin|github|hn|douyin；action ∈ publish|reply|message|engage。默认 live；dry_run=true 预览；go=true 需已人审 plan 或有效 routin",
+          "name": "mkt_action"
+        },
+        {
+          "description": "Campaign 视图：计划/人审状态/队列预检/账本/事件/实验/下一步。只读。campaign 形如 <plan_id>-w1。",
+          "name": "mkt_campaign"
+        },
+        {
+          "description": "AI Growth Service：目标编译、持久服务、下一动作、资产、入站、生命周期、周期汇报、渠道投入效率、单轮 cycle wake、cycle 问题解决投影、执行与结果评估。action 使用 growth CLI 同名子命令；默认 live，preview 仅在目标合同或 dry_run 中显式指定。",
+          "name": "mkt_growth"
+        },
+        {
+          "description": "执行一个队列（全渠道：email/hn/github/reddit/linkedin/x-reply）。默认 live；dry_run=true 预览；go=true 实跑；UNVERIFIED 渠道首跑校准仅限人工 CLI 通道；实跑须已人审 plan，或显式 routine=true 且策略匹配（无 plan 的 ",
+          "name": "mkt_run_queue"
+        },
+        {
+          "description": "只读结果：平台动作/任务结果/业务结果三层分开算，并对照判据。取不到的指标报「未测」，不当 0。",
+          "name": "mkt_result"
+        },
+        {
+          "description": "内容运营：渠道规则、brief、审稿与多渠道路排期；只读，不发布、不定时。",
+          "name": "mkt_content"
+        }
+      ],
       "package": "growovo",
       "release_channel": "stable",
       "release_evidence": [
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/growovo/1.17.0/json",
+          "url": "https://pypi.org/pypi/growovo/1.18.0/json",
           "verified": false,
-          "version": "1.17.0"
+          "version": "1.18.0"
         }
       ],
-      "runtime_min_version": "1.0.0",
+      "runtime_min_version": "1.1.0",
       "skill": {
         "path": "Growovo/代码仓库/Growovo/skills/growovo-gtm/SKILL.md",
-        "sha256": "356d8346f196826d7cfd7a2fd59d24287aeb3ed1542aab5d0efede9f61f7f881"
+        "sha256": "356d8346f196826d7cfd7a2fd59d24287aeb3ed1542aab5d0efede9f61f7f881",
+        "version": "1.18.0"
       },
+      "skill_version": "1.18.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -360,7 +497,7 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "1.17.0"
+      "version": "1.18.0"
     },
     "verovo": {
       "capability_status": "stable",
@@ -380,34 +517,68 @@
         }
       ],
       "contract_versions": {
-        "ovo.content-artifact/1": "schema",
         "ovo.delegated-task/1": "schema",
         "ovo.proof/1": "schema",
         "ovo.result-receipt/1": "schema",
         "ovo.service-capability/1": "schema",
-        "ovo.storyboard-handoff/1": "schema",
         "ovo.task-contract/1": "schema",
         "ovo.task-result/1": "schema"
       },
       "mcp_default_profile": "full",
-      "mcp_full_tool_count": 9,
-      "mcp_tool_count": 9,
+      "mcp_full_tool_count": 8,
+      "mcp_tool_count": 8,
+      "mcp_tools": [
+        {
+          "description": "Read a local supplier invoice through optional invoice2data. Returns an unreviewed source-hashed draft, NEVER books a cost or claims invoice authenticity.",
+          "name": "verovo_invoice_intake"
+        },
+        {
+          "description": "Assemble a task-economics case from a local billing-period bundle (manifest + traces/bills/outcomes). Returns the case and an intake report that keeps unallocat",
+          "name": "verovo_period_intake"
+        },
+        {
+          "description": "Read OTel, LiteLLM or ccusage telemetry with complete row reconciliation. Optional explicit identity mappings produce provenance-bearing Request/Span/Attempt/Op",
+          "name": "verovo_telemetry_import"
+        },
+        {
+          "description": "Cost drivers plus ROI-driven proposals for a local case, with optional explicit scenario simulation. Unknown buckets stay unknown; every proposal requires a hum",
+          "name": "verovo_optimize"
+        },
+        {
+          "description": "Run local spend monitoring, advisory budget checks, optimization review, or shared tool-value experiment export. Only explicit local state/output paths are writ",
+          "name": "verovo_economics_ops"
+        },
+        {
+          "description": "Run a scoped buyer review (charges / delivery as separate conclusions) from a local task file, or the synthetic demo sample. Read-only: local JSON in, verdicts ",
+          "name": "verovo_review"
+        },
+        {
+          "description": "The deliberately incomplete buyer-review task template. An agent fills scope and criteria from the buyer's contract and authorized observations; it must not inv",
+          "name": "verovo_review_template"
+        },
+        {
+          "description": "Tier 1 recount: apply a vendor's own published billing rules to a counts-only export CSV (local read + arithmetic). Use --sample via sample=true for the bundled",
+          "name": "verovo_recount"
+        }
+      ],
       "package": "verovo",
       "release_channel": "stable",
       "release_evidence": [
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/verovo/1.11.0/json",
+          "url": "https://pypi.org/pypi/verovo/1.12.0/json",
           "verified": false,
-          "version": "1.11.0"
+          "version": "1.12.0"
         }
       ],
-      "runtime_min_version": "1.0.0",
+      "runtime_min_version": "1.1.0",
       "skill": {
         "path": "Verovo/代码仓库/skills/verovo/SKILL.md",
-        "sha256": "1e4fe032851a879719fca3f3502f30417084beb59dcea0251bc4f6805e7cd987"
+        "sha256": "1e4fe032851a879719fca3f3502f30417084beb59dcea0251bc4f6805e7cd987",
+        "version": "1.12.0"
       },
+      "skill_version": "1.12.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -484,7 +655,7 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "1.11.0"
+      "version": "1.12.0"
     },
     "vidovo": {
       "capability_status": "preview",
@@ -500,7 +671,6 @@
         }
       ],
       "contract_versions": {
-        "ovo.content-artifact/1": "schema",
         "ovo.delegated-task/1": "schema",
         "ovo.proof/1": "schema",
         "ovo.result-receipt/1": "schema",
@@ -512,22 +682,146 @@
       "mcp_default_profile": "full",
       "mcp_full_tool_count": 30,
       "mcp_tool_count": 30,
+      "mcp_tools": [
+        {
+          "description": "",
+          "name": "inspect_media"
+        },
+        {
+          "description": "",
+          "name": "submit_edit_job"
+        },
+        {
+          "description": "",
+          "name": "submit_discovery_job"
+        },
+        {
+          "description": "",
+          "name": "get_job"
+        },
+        {
+          "description": "Read-only check of an interrupted job: resume, repair, wait or blocked.",
+          "name": "check_job_recovery"
+        },
+        {
+          "description": "Resume, mark repair-ready or block an interrupted job after a recovery check.",
+          "name": "recover_job"
+        },
+        {
+          "description": "",
+          "name": "cancel_job"
+        },
+        {
+          "description": "",
+          "name": "get_artifact"
+        },
+        {
+          "description": "",
+          "name": "review_candidates"
+        },
+        {
+          "description": "Re-render failed shots from the current checkpoint or force selected IDs in a new version.",
+          "name": "repair_shots"
+        },
+        {
+          "description": "",
+          "name": "learn_camera_preference"
+        },
+        {
+          "description": "",
+          "name": "plan_shots"
+        },
+        {
+          "description": "",
+          "name": "review_shot_plans"
+        },
+        {
+          "description": "",
+          "name": "render_selected_shots"
+        },
+        {
+          "description": "",
+          "name": "readback_project"
+        },
+        {
+          "description": "",
+          "name": "reframe_shot"
+        },
+        {
+          "description": "Fingerprint and classify a project file or directory; optionally run multi-level media relink.",
+          "name": "inspect_project"
+        },
+        {
+          "description": "Parse a project into the canonical UEP project model.",
+          "name": "analyze_project"
+        },
+        {
+          "description": "Return the adapter and feature capability matrix.",
+          "name": "get_project_capabilities"
+        },
+        {
+          "description": "Translate a project into a target application project (or preview/resolve conflicts when plan_only=True).",
+          "name": "convert_project"
+        },
+        {
+          "description": "Validate a translated project against its source with explicit evidence.",
+          "name": "validate_translation"
+        },
+        {
+          "description": "Read back host edits as a structural diff, or run three-way merge when ours_path is supplied.",
+          "name": "readback_interop_project"
+        },
+        {
+          "description": "Structural diff between two projects (or L1 REA file diff when mode='rea').",
+          "name": "diff_projects"
+        },
+        {
+          "description": "Read a translation receipt from a package directory or JSON file.",
+          "name": "get_translation_receipt"
+        },
+        {
+          "description": "Submit a durable project conversion job into the unified JobService runtime.",
+          "name": "submit_project_conversion"
+        },
+        {
+          "description": "",
+          "name": "get_project_conversion"
+        },
+        {
+          "description": "",
+          "name": "cancel_project_conversion"
+        },
+        {
+          "description": "",
+          "name": "recover_project_conversion"
+        },
+        {
+          "description": "",
+          "name": "list_project_conversions"
+        },
+        {
+          "description": "",
+          "name": "get_project_conversion_receipt"
+        }
+      ],
       "package": "vidovo",
       "release_channel": "preview",
       "release_evidence": [
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/vidovo/1.11.0/json",
+          "url": "https://pypi.org/pypi/vidovo/1.12.0/json",
           "verified": false,
-          "version": "1.11.0"
+          "version": "1.12.0"
         }
       ],
-      "runtime_min_version": "1.0.0",
+      "runtime_min_version": "1.1.0",
       "skill": {
         "path": "Vidovo/360-agent/src/agent360/resources/360-editing/SKILL.md",
-        "sha256": "96b0e5024a297afcefee53ff36e7654398563b9c30fef98951ce4bfde5461d92"
+        "sha256": "96b0e5024a297afcefee53ff36e7654398563b9c30fef98951ce4bfde5461d92",
+        "version": "1.12.0"
       },
+      "skill_version": "1.12.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -604,13 +898,13 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "1.11.0"
+      "version": "1.12.0"
     }
   },
   "schema_version": "1",
   "shared_runtime": {
     "package": "ovo-lab",
-    "source_version": "1.0.1"
+    "source_version": "1.1.0"
   },
   "source_versions": "website/versions.json"
 }
