@@ -74,18 +74,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/askovo/2.38.0/json",
+          "url": "https://pypi.org/pypi/askovo/2.39.0/json",
           "verified": false,
-          "version": "2.38.0"
+          "version": "2.39.0"
         }
       ],
       "runtime_min_version": "1.1.0",
       "skill": {
         "path": "Askovo/skills/askovo/SKILL.md",
-        "sha256": "6f75a9d05fb5749e76b46e99d931c29f6a6b3d087549a46443885e85c789bb86",
-        "version": "2.38.0"
+        "sha256": "5a03fe59a3b3347434b91f8ef27d4a7f43388d1a1d19dfbab839d475a24af504",
+        "version": "2.39.0"
       },
-      "skill_version": "2.38.0",
+      "skill_version": "2.39.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -162,7 +162,7 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "2.38.0"
+      "version": "2.39.0"
     },
     "folovo": {
       "capability_status": "preview",
@@ -575,7 +575,7 @@
       "runtime_min_version": "1.1.0",
       "skill": {
         "path": "Verovo/代码仓库/skills/verovo/SKILL.md",
-        "sha256": "1e4fe032851a879719fca3f3502f30417084beb59dcea0251bc4f6805e7cd987",
+        "sha256": "c5019c7004a6a5197d265d8b47683b690fb5e6385dd7b45b990e2cdf8f9eabad",
         "version": "1.12.0"
       },
       "skill_version": "1.12.0",
@@ -904,7 +904,7 @@
   "schema_version": "1",
   "shared_runtime": {
     "package": "ovo-lab",
-    "source_version": "1.1.0"
+    "source_version": "1.1.1"
   },
   "source_versions": "website/versions.json"
 }

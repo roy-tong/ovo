@@ -53,7 +53,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 ## Stable 安装 / Stable installation
 
-<!--OVO:askovo-stable-->pipx install askovo==2.38.0
+<!--OVO:askovo-stable-->pipx install askovo==2.39.0
 askovo demo<!--/OVO:askovo-stable-->
 
 <!--OVO:growovo-stable-->pipx install growovo==1.18.0

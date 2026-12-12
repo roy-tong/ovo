@@ -24,7 +24,7 @@
         "research watches"
       ],
       "installation": {
-        "stable": "pipx install askovo==2.38.0"
+        "stable": "pipx install askovo==2.39.0"
       },
       "prerequisites": [
         "a consequential decision",
