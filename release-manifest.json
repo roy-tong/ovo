@@ -74,18 +74,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/askovo/2.39.0/json",
+          "url": "https://pypi.org/pypi/askovo/2.39.1/json",
           "verified": false,
-          "version": "2.39.0"
+          "version": "2.39.1"
         }
       ],
-      "runtime_min_version": "1.1.0",
+      "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Askovo/skills/askovo/SKILL.md",
         "sha256": "5a03fe59a3b3347434b91f8ef27d4a7f43388d1a1d19dfbab839d475a24af504",
-        "version": "2.39.0"
+        "version": "2.39.1"
       },
-      "skill_version": "2.39.0",
+      "skill_version": "2.39.1",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -162,7 +162,7 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "2.39.0"
+      "version": "2.39.1"
     },
     "folovo": {
       "capability_status": "preview",
@@ -246,18 +246,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/folovo/1.1.0/json",
+          "url": "https://pypi.org/pypi/folovo/1.1.1/json",
           "verified": false,
-          "version": "1.1.0"
+          "version": "1.1.1"
         }
       ],
-      "runtime_min_version": "1.1.0",
+      "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Folovo/skills/folovo/SKILL.md",
         "sha256": "1ce3448da58beb660fd54551413caf964f9ab944186148f90f07054f2256dc99",
-        "version": "1.1.0"
+        "version": "1.1.1"
       },
-      "skill_version": "1.1.0",
+      "skill_version": "1.1.1",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -334,7 +334,7 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     "growovo": {
       "capability_status": "stable",
@@ -409,18 +409,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/growovo/1.18.0/json",
+          "url": "https://pypi.org/pypi/growovo/1.18.1/json",
           "verified": false,
-          "version": "1.18.0"
+          "version": "1.18.1"
         }
       ],
-      "runtime_min_version": "1.1.0",
+      "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Growovo/代码仓库/Growovo/skills/growovo-gtm/SKILL.md",
         "sha256": "356d8346f196826d7cfd7a2fd59d24287aeb3ed1542aab5d0efede9f61f7f881",
-        "version": "1.18.0"
+        "version": "1.18.1"
       },
-      "skill_version": "1.18.0",
+      "skill_version": "1.18.1",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -497,7 +497,7 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "1.18.0"
+      "version": "1.18.1"
     },
     "verovo": {
       "capability_status": "stable",
@@ -567,18 +567,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/verovo/1.12.0/json",
+          "url": "https://pypi.org/pypi/verovo/1.12.1/json",
           "verified": false,
-          "version": "1.12.0"
+          "version": "1.12.1"
         }
       ],
-      "runtime_min_version": "1.1.0",
+      "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Verovo/代码仓库/skills/verovo/SKILL.md",
         "sha256": "c5019c7004a6a5197d265d8b47683b690fb5e6385dd7b45b990e2cdf8f9eabad",
-        "version": "1.12.0"
+        "version": "1.12.1"
       },
-      "skill_version": "1.12.0",
+      "skill_version": "1.12.1",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -655,7 +655,7 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "1.12.0"
+      "version": "1.12.1"
     },
     "vidovo": {
       "capability_status": "preview",
@@ -810,18 +810,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/vidovo/1.12.0/json",
+          "url": "https://pypi.org/pypi/vidovo/1.12.1/json",
           "verified": false,
-          "version": "1.12.0"
+          "version": "1.12.1"
         }
       ],
-      "runtime_min_version": "1.1.0",
+      "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Vidovo/360-agent/src/agent360/resources/360-editing/SKILL.md",
         "sha256": "96b0e5024a297afcefee53ff36e7654398563b9c30fef98951ce4bfde5461d92",
-        "version": "1.12.0"
+        "version": "1.12.1"
       },
-      "skill_version": "1.12.0",
+      "skill_version": "1.12.1",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -898,13 +898,13 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "1.12.0"
+      "version": "1.12.1"
     }
   },
   "schema_version": "1",
   "shared_runtime": {
     "package": "ovo-lab",
-    "source_version": "1.1.2"
+    "source_version": "1.1.3"
   },
   "source_versions": "website/versions.json"
 }
