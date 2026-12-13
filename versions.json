@@ -9,13 +9,13 @@
       "demo": "askovo demo"
     },
     "growovo": {
-      "stable": "1.18.1",
+      "stable": "1.18.2",
       "package": "growovo",
       "command": "mkt",
       "demo": "mkt demo"
     },
     "verovo": {
-      "stable": "1.12.2",
+      "stable": "1.12.3",
       "package": "verovo",
       "command": "verovo",
       "demo": "verovo review --sample"
@@ -27,7 +27,7 @@
       "demo": "folovo --version"
     },
     "vidovo": {
-      "preview": "1.12.1",
+      "preview": "1.12.2",
       "package": "vidovo",
       "command": "vidovo",
       "demo": "vidovo version"

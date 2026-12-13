@@ -1,5 +1,5 @@
 {
-  "boundary": "每个产品的版本、渠道、包名、CLI、MCP 默认/全量工具数、Skill 哈希、共享层下限与合同版本来自源码和 versions.json；supported_hosts 的 verified=false 表示未完成宿主验收；release_evidence.verified=false 表示未独立核验 PyPI/线上发布。",
+  "boundary": "每个产品的版本、渠道、包名、CLI、MCP 默认/全量工具数、Skill 哈希、共享层下限与合同版本来自源码和 versions.json；supported_hosts.adapters.status 是宿主级声明，能力级 not_supported 表示该能力不在场景 applicable_hosts 范围，不代表否定宿主；verified=false 表示未完成宿主验收；release_evidence.verified=false 表示未独立核验 PyPI/线上发布。",
   "generated_at": "deterministic: run script after version changes",
   "products": {
     "askovo": {
@@ -89,7 +89,9 @@
       "supported_hosts": {
         "adapters": {
           "claude_code": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -99,7 +101,9 @@
             "verified": false
           },
           "codex": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -109,7 +113,9 @@
             "verified": false
           },
           "direct_cli": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "not_supported",
             "transports": {
               "cli": "native",
               "mcp_http": "not_applicable",
@@ -119,7 +125,9 @@
             "verified": false
           },
           "kimi_code": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -129,7 +137,9 @@
             "verified": false
           },
           "manual": {
+            "evidence": [],
             "identity_strength": "unknown",
+            "status": "not_supported",
             "transports": {
               "cli": "not_applicable",
               "mcp_http": "not_applicable",
@@ -139,7 +149,9 @@
             "verified": false
           },
           "personal_ai": {
+            "evidence": [],
             "identity_strength": "unknown",
+            "status": "declared",
             "transports": {
               "cli": "not_required",
               "mcp_http": "target",
@@ -149,7 +161,9 @@
             "verified": false
           },
           "workbuddy": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "unverified",
               "mcp_http": "unverified",
@@ -159,7 +173,7 @@
             "verified": false
           }
         },
-        "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
+        "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
       "version": "2.39.1"
@@ -261,7 +275,9 @@
       "supported_hosts": {
         "adapters": {
           "claude_code": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -271,7 +287,9 @@
             "verified": false
           },
           "codex": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -281,7 +299,9 @@
             "verified": false
           },
           "direct_cli": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "not_supported",
             "transports": {
               "cli": "native",
               "mcp_http": "not_applicable",
@@ -291,7 +311,9 @@
             "verified": false
           },
           "kimi_code": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -301,7 +323,9 @@
             "verified": false
           },
           "manual": {
+            "evidence": [],
             "identity_strength": "unknown",
+            "status": "not_supported",
             "transports": {
               "cli": "not_applicable",
               "mcp_http": "not_applicable",
@@ -311,7 +335,9 @@
             "verified": false
           },
           "personal_ai": {
+            "evidence": [],
             "identity_strength": "unknown",
+            "status": "declared",
             "transports": {
               "cli": "not_required",
               "mcp_http": "target",
@@ -321,7 +347,9 @@
             "verified": false
           },
           "workbuddy": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "unverified",
               "mcp_http": "unverified",
@@ -331,7 +359,7 @@
             "verified": false
           }
         },
-        "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
+        "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
       "version": "1.1.2"
@@ -409,22 +437,24 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/growovo/1.18.1/json",
+          "url": "https://pypi.org/pypi/growovo/1.18.2/json",
           "verified": false,
-          "version": "1.18.1"
+          "version": "1.18.2"
         }
       ],
-      "runtime_min_version": "1.1.1",
+      "runtime_min_version": "1.1.6",
       "skill": {
         "path": "Growovo/代码仓库/Growovo/skills/growovo-gtm/SKILL.md",
         "sha256": "356d8346f196826d7cfd7a2fd59d24287aeb3ed1542aab5d0efede9f61f7f881",
-        "version": "1.18.1"
+        "version": "1.18.2"
       },
-      "skill_version": "1.18.1",
+      "skill_version": "1.18.2",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -434,7 +464,9 @@
             "verified": false
           },
           "codex": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -444,7 +476,9 @@
             "verified": false
           },
           "direct_cli": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "not_supported",
             "transports": {
               "cli": "native",
               "mcp_http": "not_applicable",
@@ -454,7 +488,9 @@
             "verified": false
           },
           "kimi_code": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -464,7 +500,9 @@
             "verified": false
           },
           "manual": {
+            "evidence": [],
             "identity_strength": "unknown",
+            "status": "not_supported",
             "transports": {
               "cli": "not_applicable",
               "mcp_http": "not_applicable",
@@ -474,7 +512,9 @@
             "verified": false
           },
           "personal_ai": {
+            "evidence": [],
             "identity_strength": "unknown",
+            "status": "declared",
             "transports": {
               "cli": "not_required",
               "mcp_http": "target",
@@ -484,7 +524,9 @@
             "verified": false
           },
           "workbuddy": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "unverified",
               "mcp_http": "unverified",
@@ -494,10 +536,10 @@
             "verified": false
           }
         },
-        "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
+        "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "1.18.1"
+      "version": "1.18.2"
     },
     "verovo": {
       "capability_status": "stable",
@@ -567,22 +609,24 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/verovo/1.12.2/json",
+          "url": "https://pypi.org/pypi/verovo/1.12.3/json",
           "verified": false,
-          "version": "1.12.2"
+          "version": "1.12.3"
         }
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Verovo/代码仓库/skills/verovo/SKILL.md",
         "sha256": "c5019c7004a6a5197d265d8b47683b690fb5e6385dd7b45b990e2cdf8f9eabad",
-        "version": "1.12.2"
+        "version": "1.12.3"
       },
-      "skill_version": "1.12.2",
+      "skill_version": "1.12.3",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -592,7 +636,9 @@
             "verified": false
           },
           "codex": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -602,7 +648,9 @@
             "verified": false
           },
           "direct_cli": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "not_supported",
             "transports": {
               "cli": "native",
               "mcp_http": "not_applicable",
@@ -612,7 +660,9 @@
             "verified": false
           },
           "kimi_code": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -622,7 +672,9 @@
             "verified": false
           },
           "manual": {
+            "evidence": [],
             "identity_strength": "unknown",
+            "status": "not_supported",
             "transports": {
               "cli": "not_applicable",
               "mcp_http": "not_applicable",
@@ -632,7 +684,9 @@
             "verified": false
           },
           "personal_ai": {
+            "evidence": [],
             "identity_strength": "unknown",
+            "status": "declared",
             "transports": {
               "cli": "not_required",
               "mcp_http": "target",
@@ -642,7 +696,9 @@
             "verified": false
           },
           "workbuddy": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "unverified",
               "mcp_http": "unverified",
@@ -652,10 +708,10 @@
             "verified": false
           }
         },
-        "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
+        "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "1.12.2"
+      "version": "1.12.3"
     },
     "vidovo": {
       "capability_status": "preview",
@@ -810,22 +866,24 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/vidovo/1.12.1/json",
+          "url": "https://pypi.org/pypi/vidovo/1.12.2/json",
           "verified": false,
-          "version": "1.12.1"
+          "version": "1.12.2"
         }
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Vidovo/360-agent/src/agent360/resources/360-editing/SKILL.md",
         "sha256": "96b0e5024a297afcefee53ff36e7654398563b9c30fef98951ce4bfde5461d92",
-        "version": "1.12.1"
+        "version": "1.12.2"
       },
-      "skill_version": "1.12.1",
+      "skill_version": "1.12.2",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -835,7 +893,9 @@
             "verified": false
           },
           "codex": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -845,7 +905,9 @@
             "verified": false
           },
           "direct_cli": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "not_supported",
             "transports": {
               "cli": "native",
               "mcp_http": "not_applicable",
@@ -855,7 +917,9 @@
             "verified": false
           },
           "kimi_code": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "supported_path",
               "mcp_http": "unverified",
@@ -865,7 +929,9 @@
             "verified": false
           },
           "manual": {
+            "evidence": [],
             "identity_strength": "unknown",
+            "status": "not_supported",
             "transports": {
               "cli": "not_applicable",
               "mcp_http": "not_applicable",
@@ -875,7 +941,9 @@
             "verified": false
           },
           "personal_ai": {
+            "evidence": [],
             "identity_strength": "unknown",
+            "status": "declared",
             "transports": {
               "cli": "not_required",
               "mcp_http": "target",
@@ -885,7 +953,9 @@
             "verified": false
           },
           "workbuddy": {
+            "evidence": [],
             "identity_strength": "declared",
+            "status": "declared",
             "transports": {
               "cli": "unverified",
               "mcp_http": "unverified",
@@ -895,16 +965,16 @@
             "verified": false
           }
         },
-        "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
+        "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "1.12.1"
+      "version": "1.12.2"
     }
   },
   "schema_version": "1",
   "shared_runtime": {
     "package": "ovo-lab",
-    "source_version": "1.1.5"
+    "source_version": "1.1.6"
   },
   "source_versions": "website/versions.json"
 }
