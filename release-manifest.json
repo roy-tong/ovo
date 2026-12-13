@@ -567,18 +567,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/verovo/1.12.1/json",
+          "url": "https://pypi.org/pypi/verovo/1.12.2/json",
           "verified": false,
-          "version": "1.12.1"
+          "version": "1.12.2"
         }
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Verovo/代码仓库/skills/verovo/SKILL.md",
         "sha256": "c5019c7004a6a5197d265d8b47683b690fb5e6385dd7b45b990e2cdf8f9eabad",
-        "version": "1.12.1"
+        "version": "1.12.2"
       },
-      "skill_version": "1.12.1",
+      "skill_version": "1.12.2",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -655,7 +655,7 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "1.12.1"
+      "version": "1.12.2"
     },
     "vidovo": {
       "capability_status": "preview",

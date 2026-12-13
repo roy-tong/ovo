@@ -15,7 +15,7 @@
       "demo": "mkt demo"
     },
     "verovo": {
-      "stable": "1.12.1",
+      "stable": "1.12.2",
       "package": "verovo",
       "command": "verovo",
       "demo": "verovo review --sample"
