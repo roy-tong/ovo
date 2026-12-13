@@ -149,7 +149,7 @@
         "local-first project workspace"
       ],
       "installation": {
-        "preview": "pipx install folovo==1.1.1"
+        "preview": "pipx install folovo==1.1.2"
       },
       "prerequisites": [
         "Python 3.9+",

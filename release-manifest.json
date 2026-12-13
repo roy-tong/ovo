@@ -246,18 +246,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/folovo/1.1.1/json",
+          "url": "https://pypi.org/pypi/folovo/1.1.2/json",
           "verified": false,
-          "version": "1.1.1"
+          "version": "1.1.2"
         }
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Folovo/skills/folovo/SKILL.md",
         "sha256": "1ce3448da58beb660fd54551413caf964f9ab944186148f90f07054f2256dc99",
-        "version": "1.1.1"
+        "version": "1.1.2"
       },
-      "skill_version": "1.1.1",
+      "skill_version": "1.1.2",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -334,7 +334,7 @@
         "boundary": "适配器配置不是实测证据；verified=false 与 transports=unverified 都表示未完成端到端验收。",
         "verified": false
       },
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     "growovo": {
       "capability_status": "stable",

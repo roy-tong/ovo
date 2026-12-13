@@ -21,7 +21,7 @@
       "demo": "verovo review --sample"
     },
     "folovo": {
-      "preview": "1.1.1",
+      "preview": "1.1.2",
       "package": "folovo",
       "command": "folovo",
       "demo": "folovo --version"
