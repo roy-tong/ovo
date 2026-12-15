@@ -3,38 +3,38 @@
   "updated_at": "2026-12-15",
   "products": {
     "askovo": {
-      "stable": "2.39.1",
+      "stable": "2.40.0",
       "package": "askovo",
       "command": "askovo",
       "demo": "askovo demo"
     },
     "growovo": {
-      "stable": "1.18.2",
+      "stable": "1.19.0",
       "package": "growovo",
       "command": "mkt",
       "demo": "mkt demo"
     },
     "verovo": {
-      "stable": "1.12.3",
+      "stable": "1.13.0",
       "package": "verovo",
       "command": "verovo",
       "demo": "verovo review --sample"
     },
     "folovo": {
-      "preview": "1.4.0",
+      "preview": "1.5.0",
       "package": "folovo",
       "command": "folovo",
       "demo": "folovo --version"
     },
     "vidovo": {
-      "preview": "1.13.0",
+      "preview": "1.14.0",
       "package": "vidovo",
       "command": "vidovo",
       "demo": "vidovo version"
     }
   },
   "shared_runtime": {
-    "stable": "1.4.0",
+    "stable": "1.5.0",
     "package": "ovo-lab",
     "command": "ovo-lab"
   }
