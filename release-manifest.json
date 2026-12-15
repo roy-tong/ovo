@@ -32,7 +32,7 @@
           "name": "askovo_check"
         },
         {
-          "description": "Audit a study end to end: run all gates, compute deterministic corpus signals, and return per-claim verdicts (supported / exceeds_evidence / open). Use this fir",
+          "description": "Audit a study end to end: run gates, corpus signals, per-claim verdicts, and optional execution_verify/intel_status summaries.",
           "name": "askovo_audit"
         },
         {
@@ -226,7 +226,7 @@
           "name": "folovo_review"
         },
         {
-          "description": "Export an approved draft. format=md/html/both/artifact/editions/deck/r2p. editions writes WeChat, blog, HTML slides and editable PPTX; deck writes static HTML p",
+          "description": "Export an approved draft, run risk-tiered direct_deliver, export storyboard_handoff, or compose a Studio Deck (format=md/html/both/artifact/editions/deck/r2p/st",
           "name": "folovo_export"
         },
         {
@@ -238,7 +238,7 @@
           "name": "folovo_project"
         },
         {
-          "description": "Apply bounded host context. Schema /2 accepts sequential operations [{op: patch|replace|remove, path, value}] on whitelisted JSON-pointer-like paths; remove omi",
+          "description": "Apply bounded host context (/2 patch/replace/remove or legacy /1) or import Askovo seven-node reasoning (action=import_askovo_reasoning).",
           "name": "folovo_context"
         },
         {
@@ -250,7 +250,7 @@
           "name": "folovo_platforms"
         },
         {
-          "description": "Read verified adoption decisions, editorial notes and optional reported publication metrics for one named owner.",
+          "description": "Read verified adoption decisions/notes or manage local My Voice / My Taste preference learning (action=summary|record_feedback|synthesize|status|rollback).",
           "name": "folovo_editorial_memory"
         }
       ],
@@ -260,18 +260,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/folovo/1.1.2/json",
+          "url": "https://pypi.org/pypi/folovo/1.4.0/json",
           "verified": false,
-          "version": "1.1.2"
+          "version": "1.4.0"
         }
       ],
-      "runtime_min_version": "1.1.1",
+      "runtime_min_version": "1.4.0",
       "skill": {
         "path": "Folovo/skills/folovo/SKILL.md",
-        "sha256": "1ce3448da58beb660fd54551413caf964f9ab944186148f90f07054f2256dc99",
-        "version": "1.1.2"
+        "sha256": "d7f059dd2ed1a49bde6a629db9caa69556caf8bb26392dbac82144bfdff720ae",
+        "version": "1.4.0"
       },
-      "skill_version": "1.1.2",
+      "skill_version": "1.4.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -362,7 +362,7 @@
         "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "1.1.2"
+      "version": "1.4.0"
     },
     "growovo": {
       "capability_status": "stable",
@@ -415,7 +415,7 @@
           "name": "mkt_campaign"
         },
         {
-          "description": "AI Growth Service：目标编译、持久服务、下一动作、资产、入站、生命周期、周期汇报、渠道投入效率、单轮 cycle wake、cycle 问题解决投影、执行与结果评估。action 使用 growth CLI 同名子命令；默认 live，preview 仅在目标合同或 dry_run 中显式指定。",
+          "description": "AI Growth Service：目标编译、持久服务、下一动作、资产、入站、生命周期、周期汇报、渠道投入效率、单轮 cycle wake、cycle 问题解决投影、业务关系记忆(memory)、增长服务场景(scenario)、执行与结果评估。action 使用 growth CLI 同名子命令；默认 live，pr",
           "name": "mkt_growth"
         },
         {
@@ -579,7 +579,7 @@
           "name": "verovo_period_intake"
         },
         {
-          "description": "Read OTel, LiteLLM or ccusage telemetry with complete row reconciliation. Optional explicit identity mappings produce provenance-bearing Request/Span/Attempt/Op",
+          "description": "Read OTel, LiteLLM, ccusage, or OVO family telemetry/usage/receipt/acceptance files with complete row reconciliation. Optional explicit identity mappings produc",
           "name": "verovo_telemetry_import"
         },
         {
@@ -735,13 +735,21 @@
         "ovo.task-contract/1": "schema",
         "ovo.task-result/1": "schema"
       },
-      "mcp_default_profile": "full",
-      "mcp_full_tool_count": 30,
-      "mcp_tool_count": 30,
+      "mcp_default_profile": "task",
+      "mcp_full_tool_count": 43,
+      "mcp_tool_count": 43,
       "mcp_tools": [
         {
           "description": "",
           "name": "inspect_media"
+        },
+        {
+          "description": "Detect authoritative ProjectionDescriptorV2 (L0-L4 evidence, conflict detection, optional override).",
+          "name": "detect_media_projection"
+        },
+        {
+          "description": "Run the independent six-layer Planar Highlight Engine (P1-P6) on a flat video.",
+          "name": "discover_planar_highlights"
         },
         {
           "description": "",
@@ -858,6 +866,50 @@
         {
           "description": "",
           "name": "get_project_conversion_receipt"
+        },
+        {
+          "description": "Business-level discovery: same receipt contract as the CLI.",
+          "name": "discover_highlights"
+        },
+        {
+          "description": "Record selection decisions and a durable review sidecar.",
+          "name": "review_highlights"
+        },
+        {
+          "description": "Apply event-boundary, viewpoint or selection corrections.",
+          "name": "correct_highlights"
+        },
+        {
+          "description": "Return ranked viewpoint candidates for planned events.",
+          "name": "plan_highlight_viewpoints"
+        },
+        {
+          "description": "Choose the best planned shot for one highlight, with alternatives.",
+          "name": "direct_highlight_shot"
+        },
+        {
+          "description": "Re-plan the cut sequence from the current selections.",
+          "name": "build_highlight_sequence"
+        },
+        {
+          "description": "Summarise job artifacts without claiming editorial acceptance.",
+          "name": "review_job_output"
+        },
+        {
+          "description": "",
+          "name": "get_preferences"
+        },
+        {
+          "description": "",
+          "name": "set_preferences"
+        },
+        {
+          "description": "",
+          "name": "set_task_preferences"
+        },
+        {
+          "description": "",
+          "name": "record_user_confirmation"
         }
       ],
       "package": "vidovo",
@@ -866,18 +918,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/vidovo/1.12.2/json",
+          "url": "https://pypi.org/pypi/vidovo/1.13.0/json",
           "verified": false,
-          "version": "1.12.2"
+          "version": "1.13.0"
         }
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Vidovo/360-agent/src/agent360/resources/360-editing/SKILL.md",
         "sha256": "96b0e5024a297afcefee53ff36e7654398563b9c30fef98951ce4bfde5461d92",
-        "version": "1.12.2"
+        "version": "1.13.0"
       },
-      "skill_version": "1.12.2",
+      "skill_version": "1.13.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -968,13 +1020,13 @@
         "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "1.12.2"
+      "version": "1.13.0"
     }
   },
   "schema_version": "1",
   "shared_runtime": {
     "package": "ovo-lab",
-    "source_version": "1.1.6"
+    "source_version": "1.4.0"
   },
   "source_versions": "website/versions.json"
 }

@@ -1,6 +1,6 @@
 {
   "schema": "ovo.release-channels/1",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-15",
   "products": {
     "askovo": {
       "stable": "2.39.1",
@@ -21,16 +21,21 @@
       "demo": "verovo review --sample"
     },
     "folovo": {
-      "preview": "1.1.2",
+      "preview": "1.4.0",
       "package": "folovo",
       "command": "folovo",
       "demo": "folovo --version"
     },
     "vidovo": {
-      "preview": "1.12.2",
+      "preview": "1.13.0",
       "package": "vidovo",
       "command": "vidovo",
       "demo": "vidovo version"
     }
+  },
+  "shared_runtime": {
+    "stable": "1.4.0",
+    "package": "ovo-lab",
+    "command": "ovo-lab"
   }
 }

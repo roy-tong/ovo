@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize marked install blocks, copy commands and the agent manifest."""
+"""Synchronize marked install blocks, inline version markers, copy commands and the agent manifest."""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +9,14 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+REPO_NAMES = {
+    "askovo": "Askovo",
+    "growovo": "Growovo",
+    "verovo": "Verovo",
+    "folovo": "Folovo",
+    "vidovo": "Vidovo",
+    "ovo-lab": "ovo-lab",
+}
 
 
 def replace_block(text, tag, replacement):
@@ -29,15 +37,34 @@ def replace_block(text, tag, replacement):
     return updated
 
 
+def replace_inline(text, tag, replacement):
+    """Replace one or more inline markers (e.g. ``<!--OVO:folovo-ver-->``)."""
+    pattern = re.compile(
+        r"(<!--(?:OVO|VERSION):" + re.escape(tag) + r"-->)(.*?)(<!--/(?:OVO|VERSION):" + re.escape(tag) + r"-->)",
+        re.DOTALL,
+    )
+    return pattern.sub(lambda match: match.group(1) + replacement + match.group(3), text)
+
+
 def install_block(product, channel, html=False):
     version = product[channel]
-    command = "pipx install %s==%s\n%s" % (product["package"], version, product["demo"])
+    if product.get("demo"):
+        command = "pipx install %s==%s\n%s" % (product["package"], version, product["demo"])
+    else:
+        command = "pip install %s==%s" % (product["package"], version)
     return "<pre><code>%s</code></pre>" % command if html else command
 
 
-def render(text, products, html=False):
-    """Return the text with every install block and copy command brought up to date."""
-    for name, product in products.items():
+def _active_version(row):
+    return row.get("stable") or row.get("preview") or ""
+
+
+def render(text, products, html=False, shared_runtime=None):
+    """Return the text with every install block, inline version marker and copy command updated."""
+    entries = dict(products)
+    if isinstance(shared_runtime, dict) and shared_runtime.get("stable"):
+        entries["ovo-lab"] = shared_runtime
+    for name, product in entries.items():
         for channel in ("stable", "preview"):
             if channel not in product:
                 continue
@@ -46,7 +73,8 @@ def render(text, products, html=False):
             if ("<!--OVO:%s-->" % tag) in text or ("<!--VERSION:%s-->" % tag) in text:
                 text = replace_block(text, tag, replacement)
             elif (
-                replacement in text
+                product.get("demo")
+                and replacement in text
                 and ("<!--OVO:%s-" % name) not in text
                 and ("<!--VERSION:%s-" % name) not in text
             ):
@@ -56,7 +84,7 @@ def render(text, products, html=False):
                     "<!--%s:%s-->%s<!--/%s:%s-->" % (style, tag, replacement, style, tag),
                     1,
                 )
-            if html:
+            if html and product.get("demo"):
                 command = "pipx install %s==%s\n%s" % (
                     product["package"], product[channel], product["demo"])
                 escaped = html_module.escape(command, quote=True).replace("\n", "&#10;")
@@ -65,20 +93,30 @@ def render(text, products, html=False):
                     r'-->\s*<button\b[^>]*\bdata-copy=")pipx install ' +
                     re.escape(product["package"]) + r'==[^"]*(")')
                 text = pattern.sub(lambda match: match.group(1) + escaped + match.group(2), text)
+        ver = _active_version(product)
+        pkg = product.get("package") or name
+        if ver:
+            text = replace_inline(text, "%s-ver" % name, ver)
+            text = replace_inline(text, "%s-pin" % name, "%s==%s" % (pkg, ver))
+            repo = REPO_NAMES.get(name, name)
+            text = replace_inline(
+                text, "%s-git" % name,
+                "git+https://github.com/roy-tong/%s.git@v%s" % (repo, ver),
+            )
     return text
 
 
-def sync_file(path, products, html=False):
+def sync_file(path, products, html=False, shared_runtime=None):
     """Rewrite one file in place. Returns True when it was out of date."""
     original = path.read_text(encoding="utf-8")
-    updated = render(original, products, html=html)
+    updated = render(original, products, html=html, shared_runtime=shared_runtime)
     if updated == original:
         return False
     path.write_text(updated, encoding="utf-8")
     return True
 
 
-def render_manifest(text, products):
+def render_manifest(text, products, shared_runtime=None):
     """Update installation commands in the manifest without assuming compact JSON.
 
     The manifest is hand-edited and pretty-printed; matching its serialized
@@ -95,15 +133,21 @@ def render_manifest(text, products):
         if record.get("installation") != installation:
             record["installation"] = installation
             changed = True
+    if isinstance(shared_runtime, dict) and shared_runtime.get("stable") and "ovo-lab" in document.get("products", {}):
+        cmd = "pip install %s==%s" % (shared_runtime.get("package") or "ovo-lab", shared_runtime["stable"])
+        installation = {"stable": cmd, "preview": cmd}
+        if document["products"]["ovo-lab"].get("installation") != installation:
+            document["products"]["ovo-lab"]["installation"] = installation
+            changed = True
     if not changed:
         return text
     return json.dumps(document, ensure_ascii=False, indent=2) + "\n"
 
 
-def sync_manifest(products):
+def sync_manifest(products, shared_runtime=None):
     path = ROOT / "agent-tools.json"
     original = path.read_text(encoding="utf-8")
-    updated = render_manifest(original, products)
+    updated = render_manifest(original, products, shared_runtime=shared_runtime)
     if updated == original:
         return False
     path.write_text(updated, encoding="utf-8")
@@ -111,16 +155,17 @@ def sync_manifest(products):
 
 
 def targets(args):
-    """Every file that carries an install block, as (path, product-or-None).
+    """Every file that carries an install block or version marker, as (path, product-or-None).
 
-    The three product subpages are listed here on purpose: they carry the same
-    markers as the landing pages, and leaving them out is how the site ended up
-    advertising a preview version two RCs behind versions.json.
+    Product subpages and ovo-lab pages are listed here on purpose: they carry
+    managed version markers so no page drifts behind versions.json.
     """
     files = [(ROOT / "start.html", None), (ROOT / "en-start.html", None)]
     for name in ("askovo", "growovo", "verovo", "folovo", "vidovo"):
         for page in ("index.html", "en.html"):
             files.append((ROOT / name / page, name))
+    for page in ("index.html", "en.html"):
+        files.append((ROOT / "ovo-lab" / page, None))
     for relative in ("llms.txt", "README.md"):
         files.append((ROOT / relative, None))
     for name, directory in (
@@ -150,21 +195,23 @@ def main():
     if document.get("schema") != "ovo.release-channels/1":
         raise ValueError("unsupported release channel schema")
     products = document["products"]
+    shared_runtime = document.get("shared_runtime")
     stale = []
     for path, product in targets(args):
         if not path.is_file():
             continue
         scoped = products if product is None else {product: products[product]}
+        scoped_shared = shared_runtime if product is None else None
         original = path.read_text(encoding="utf-8")
-        if render(original, scoped, html=path.suffix == ".html") != original:
+        if render(original, scoped, html=path.suffix == ".html", shared_runtime=scoped_shared) != original:
             stale.append(path)
             if not args.check:
-                sync_file(path, scoped, html=path.suffix == ".html")
+                sync_file(path, scoped, html=path.suffix == ".html", shared_runtime=scoped_shared)
     manifest = ROOT / "agent-tools.json"
-    if render_manifest(manifest.read_text(encoding="utf-8"), products) != manifest.read_text(encoding="utf-8"):
+    if render_manifest(manifest.read_text(encoding="utf-8"), products, shared_runtime=shared_runtime) != manifest.read_text(encoding="utf-8"):
         stale.append(manifest)
         if not args.check:
-            sync_manifest(products)
+            sync_manifest(products, shared_runtime=shared_runtime)
     if args.check:
         if stale:
             for path in stale:
