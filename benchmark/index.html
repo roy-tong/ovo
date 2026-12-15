@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 计费工具准确度公开基准榜 · Verovo · OVO Lab</title>
+<meta name="description" content="覆盖 110+ 开源 AI 计费与用量工具的公开准确度基准榜：17 个已合并上游 PR、25+ 项修复与维护者采纳、正面干净通过项与未修复边界。不打综合分、不卖位。">
+<link rel="canonical" href="https://roy-tong.github.io/ovo/benchmark/">
+<link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/benchmark/">
+<link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/benchmark/en.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 计费工具准确度公开基准榜 · Verovo">
+<meta property="og:description" content="核查 110+ 开源 AI 计费工具在 5 类高频账单陷阱下的真实表现：17 个上游 PR 已合并，每一条绑定公开 GitHub 证据。">
+<meta property="og:url" content="https://roy-tong.github.io/ovo/benchmark/">
+<meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v2">
+<style>
+  .bench-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px 72px; }
+  .bench-wrap h1 { font-size: clamp(28px, 4vw, 40px); margin: 8px 0 12px; letter-spacing: -0.02em; line-height: 1.2; }
+  .bench-lede { color: #525750; max-width: 72ch; line-height: 1.7; margin: 0 0 24px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 22px 0 28px; }
+  .kpi-card { background: #0C0E0D; color: #F5F6F1; border-radius: 10px; padding: 16px 18px; border: 1px solid rgba(255,255,255,0.08); }
+  .kpi-card .k { font-size: 11.5px; letter-spacing: .06em; color: #89918B; font-family: ui-monospace, Menlo, monospace; }
+  .kpi-card .v { font-size: 30px; font-weight: 700; margin: 6px 0 2px; color: #C5ED70; font-family: ui-monospace, Menlo, monospace; }
+  .kpi-card .n { font-size: 12.5px; color: #B8BEB9; }
+  .cta-strip { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 24px; }
+  .b-btn { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 999px; border: 1px solid #0C0E0D; background: #0C0E0D; color: #fff; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .b-btn.signal { background: #B53D1B; border-color: #B53D1B; color: #fff; }
+  .b-btn.secondary { background: #fff; color: #0C0E0D; border-color: #c8c5ba; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 16px; background: #F5F6F1; border: 1px solid #d7d5cc; border-radius: 10px; margin-bottom: 16px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill-btn { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid #c8c5ba; background: #fff; color: #1d1b17; cursor: pointer; }
+  .pill-btn[aria-pressed="true"] { background: #0C0E0D; color: #C5ED70; border-color: #0C0E0D; }
+  .search-in { font: inherit; font-size: 13.5px; padding: 7px 12px; border-radius: 8px; border: 1px solid #c8c5ba; background: #fff; min-width: 220px; }
+  .table-scroll { overflow-x: auto; border: 1px solid #d7d5cc; border-radius: 10px; background: #fff; }
+  .table-scroll:focus-visible { outline: 2px solid #3B5394; outline-offset: 2px; }
+  table.bench { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 780px; }
+  table.bench th { text-align: left; font-size: 12px; color: #525750; background: #F5F6F1; padding: 11px 12px; border-bottom: 1px solid #d7d5cc; }
+  table.bench td { padding: 11px 12px; border-bottom: 1px solid #eceae2; vertical-align: top; line-height: 1.55; }
+  table.bench tr:last-child td { border-bottom: 0; }
+  .repo-name { font-weight: 700; font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #0C0E0D; }
+  .repo-meta { display: block; font-size: 12px; color: #525750; margin-top: 2px; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .st-fixed_pr { background: #dff2e4; color: #145c2c; border: 1px solid #a8dcba; }
+  .st-maintainer_adopted { background: #e6f0fb; color: #1b4b8a; border: 1px solid #b6d1f2; }
+  .st-conformance_pass { background: #edf7d7; color: #345412; border: 1px solid #c5de8f; }
+  .st-open_finding { background: #fbeae5; color: #9c3112; border: 1px solid #f0bfb0; }
+  .cls-tag { display: inline-block; font-size: 11.5px; font-family: ui-monospace, Menlo, monospace; padding: 2px 7px; border-radius: 4px; background: #f0efe8; color: #333; white-space: nowrap; }
+  .share-mini { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid #c8c5ba; background: #faf9f4; color: #0C0E0D; cursor: pointer; white-space: nowrap; }
+  .share-mini:hover { background: #0C0E0D; color: #C5ED70; border-color: #0C0E0D; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #0C0E0D; color: #C5ED70; padding: 10px 16px; border-radius: 8px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 50; }
+  .toast[hidden] { display: none; }
+  .submit-box { margin-top: 28px; padding: 22px 24px; border-radius: 10px; background: #F5F6F1; border: 1px solid #d7d5cc; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .submit-box pre { margin: 8px 0 0; padding: 12px; background: #0C0E0D; color: #F5F6F1; border-radius: 8px; overflow-x: auto; font-size: 12.5px; }
+  .boundary { margin-top: 32px; padding-top: 16px; border-top: 1px solid #d7d5cc; color: #525750; font-size: 13px; line-height: 1.7; }
+</style>
+<meta name="theme-color" content="#0c0e0d"><link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="frame nav"><a class="brand" href="/ovo/index.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/index.html">概览</a><a href="https://roy-tong.github.io/academic/">研究</a><a href="/ovo/ventures.html" aria-current="page">产品与服务</a><a href="/ovo/engineering.html">开源工程</a><a href="/ovo/journal.html">手记</a><a href="/ovo/about.html">关于</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/">Roy Tong ↗</a><a class="language" href="/ovo/benchmark/en.html" hreflang="en" lang="en">EN</a><a class="pill" href="/ovo/start.html">开始使用 ↗</a></div></div></header>
+
+<main id="main">
+  <div class="bench-wrap">
+    <div class="kicker">VEROVO · AI 计费工具准确度公开基准榜 · 更新于 2026-12-14</div>
+    <h1>哪些 AI Coding 计费工具把账算对了？</h1>
+    <p class="bench-lede">
+      我们对 110+ 个开源 Claude Code、Codex、网关与可观测项目，逐一跑了 5 类高频账单陷阱核查。下表每一行都绑定公开的 GitHub PR、Issue 或干净通过记录——不打主观综合分，不卖排名，也不代表对方背书。
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="k">已核查开源仓</div><div class="v">110+</div><div class="n">Claude Code、Codex、OTel 与网关</div></div>
+      <div class="kpi-card"><div class="k">已合并上游 PR</div><div class="v">17</div><div class="n">含 claude-hud (27.9k★)、openlit</div></div>
+      <div class="kpi-card"><div class="k">维护者修复与采纳</div><div class="v">25+</div><div class="n">含 Langfuse、Kilo Code、Jan、ccusage</div></div>
+      <div class="kpi-card"><div class="k">高频计费陷阱类</div><div class="v">5</div><div class="n">多块重算 / 重发 / 缓存 / 漂移 / 缺失≠0</div></div>
+    </div>
+
+    <div class="cta-strip">
+      <a class="b-btn signal" href="/ovo/checkup/">30 秒零上传查自己的日志 →</a>
+      <a class="b-btn" href="https://github.com/roy-tong/Verovo">GitHub 点 Star 收藏 ↗</a>
+      <a class="b-btn secondary" href="https://github.com/roy-tong/Verovo/issues/new?title=Benchmark+Submission%3A+">提交你的工具免费体检 ↗</a>
+      <a class="b-btn secondary" href="/ovo/verify/">浏览器 WASM 证明包校验 ↗</a>
+    </div>
+
+    <div class="controls" aria-label="筛选基准榜条目">
+      <div class="pills" id="status-pills" role="group" aria-label="按状态筛选">
+        <button type="button" class="pill-btn" data-status="all" aria-pressed="true">全部 (32)</button>
+        <button type="button" class="pill-btn" data-status="fixed_pr" aria-pressed="false">PR 已合并</button>
+        <button type="button" class="pill-btn" data-status="maintainer_adopted" aria-pressed="false">维护者已采纳</button>
+        <button type="button" class="pill-btn" data-status="conformance_pass" aria-pressed="false">干净通过</button>
+        <button type="button" class="pill-btn" data-status="open_finding" aria-pressed="false">待修复发现</button>
+      </div>
+      <div class="pills" id="class-pills" role="group" aria-label="按陷阱类别筛选">
+        <button type="button" class="pill-btn" data-cls="all" aria-pressed="true">全部类别</button>
+        <button type="button" class="pill-btn" data-cls="cache" aria-pressed="false">缓存 1h/包含式</button>
+        <button type="button" class="pill-btn" data-cls="reemit" aria-pressed="false">Codex 重复事件</button>
+        <button type="button" class="pill-btn" data-cls="multiblock" aria-pressed="false">多块 3× 重算</button>
+        <button type="button" class="pill-btn" data-cls="missing_zero" aria-pressed="false">缺失 ≠ $0</button>
+        <button type="button" class="pill-btn" data-cls="price_drift" aria-pressed="false">价目表漂移</button>
+        <button type="button" class="pill-btn" data-cls="resume_fork" aria-pressed="false">续跑/分叉丢失</button>
+        <button type="button" class="pill-btn" data-cls="clean" aria-pressed="false">干净通过</button>
+      </div>
+      <input type="search" id="bench-search" class="search-in" placeholder="搜索仓库名、缺陷或分类…" aria-label="搜索仓库">
+    </div>
+
+    <div class="table-scroll" role="region" aria-label="AI 计费工具准确度基准榜表格" tabindex="0">
+      <table class="bench">
+        <thead>
+          <tr>
+            <th>仓库</th>
+            <th>状态</th>
+            <th>陷阱类别</th>
+            <th>核查事实与修复说明</th>
+            <th>公开链接</th>
+            <th>一键转发</th>
+          </tr>
+        </thead>
+        <tbody id="bench-body"></tbody>
+      </table>
+    </div>
+    <p id="bench-count" style="font-size:13px;color:#525750;margin-top:10px" aria-live="polite"></p>
+
+    <section class="submit-box" aria-labelledby="self-test">
+      <div>
+        <h2 id="self-test" style="margin:0 0 8px;font-size:18px">2 分钟用同套公开夹具自测你的工具</h2>
+        <p style="margin:0;font-size:14px;color:#525750;line-height:1.65">
+          所有一致性测试夹具都是纯 JSONL/JSON，附带预期汇总值，不强绑定 Verovo 运行时。跑通后在 Verovo 开 Issue 提交测试结果，核验无误即收录进 <strong>干净通过</strong> 列表。
+        </p>
+        <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;font-size:13.5px">
+          <a href="/ovo/verify/fixtures/claude-cache-billing.jsonl">claude-cache-billing.jsonl ↗</a>
+          <a href="/ovo/verify/fixtures/otel-usage-reconciliation.json">otel-usage-reconciliation.json ↗</a>
+          <a href="/ovo/verify/fixtures/agent-acceptance-boundary.jsonl">agent-acceptance-boundary.jsonl ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="kicker">本机命令行快速核查（零上传、免 API Key）</div>
+        <pre><code>pipx install verovo==1.12.3
+verovo review --sample
+verovo sources --check --out-prefix /tmp/verovo-check</code></pre>
+      </div>
+    </section>
+
+    <section class="boundary" aria-label="证据边界">
+      <strong>证据边界：</strong>本榜每条记录仅反映对应日期与 commit / 公开链接下的可复现核查事实；已合并 PR 与干净通过条目不代表第三方维护者背书，也不等同于全场景零缺陷或付费商业合同。
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<footer><div class="frame foot"><a class="brand" href="/ovo/index.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/academic/">Research ↗</a> <a href="/ovo/askovo/">Askovo</a> <a href="/ovo/growovo/">Growovo</a> <a href="/ovo/verovo/">Verovo</a> <a href="/ovo/folovo/">Folovo</a> <a href="/ovo/vidovo/">Vidovo</a> <a href="/ovo/ovo-lab/">ovo-lab</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
+
+<script src="/ovo/assets/benchmark-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ENTRIES = window.VEROVO_BENCHMARK_ENTRIES || [];
+  var tbody = document.getElementById("bench-body");
+  var countEl = document.getElementById("bench-count");
+  var searchEl = document.getElementById("bench-search");
+  var toastEl = document.getElementById("toast");
+
+  var state = { status: "all", cls: "all", q: "" };
+
+  var STATUS_LABELS = {
+    fixed_pr: "已修复 · PR 合并",
+    maintainer_adopted: "维护者已采纳",
+    conformance_pass: "干净通过",
+    open_finding: "待修复发现"
+  };
+
+  var CLS_LABELS = {
+    cache: "缓存 1h / 包含式",
+    reemit: "Codex 重复事件",
+    multiblock: "多块 3× 重算",
+    missing_zero: "缺失 ≠ $0",
+    price_drift: "价目表漂移",
+    resume_fork: "续跑/分叉丢失",
+    clean: "干净通过 (5/5)"
+  };
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function fmtStars(n) {
+    if (!n) return "";
+    return n >= 1000 ? (n / 1000).toFixed(1) + "k★" : n + "★";
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toastEl.hidden = true; }, 2400);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast("已复制转发文案，可直接粘贴到 X / 社区");
+      }, function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast("已复制转发文案"); } catch (_e) {}
+    document.body.removeChild(ta);
+  }
+
+  function render() {
+    var q = state.q.trim().toLowerCase();
+    var filtered = ENTRIES.filter(function (item) {
+      if (state.status !== "all" && item.status !== state.status) return false;
+      if (state.cls !== "all" && item.bugClass !== state.cls) return false;
+      if (q) {
+        var hay = (item.repo + " " + item.category + " " + item.summaryZh + " " + item.summaryEn + " " + item.ref).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    tbody.innerHTML = filtered.map(function (item, idx) {
+      return "<tr>" +
+        "<td><span class='repo-name'>" + esc(item.repo) + "</span><span class='repo-meta'>" + esc(item.category) + " · " + fmtStars(item.stars) + " · " + esc(item.date) + "</span></td>" +
+        "<td><span class='badge st-" + esc(item.status) + "'>" + esc(STATUS_LABELS[item.status] || item.status) + "</span></td>" +
+        "<td><span class='cls-tag'>" + esc(CLS_LABELS[item.bugClass] || item.bugClass) + "</span></td>" +
+        "<td>" + esc(item.summaryZh) + "</td>" +
+        "<td><a href='" + esc(item.url) + "' target='_blank' rel='noopener'>" + esc(item.ref) + " ↗</a></td>" +
+        "<td><button type='button' class='share-mini' data-share-idx='" + idx + "'>复制 X 文案</button></td>" +
+      "</tr>";
+    }).join("");
+
+    tbody.querySelectorAll("button[data-share-idx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var item = filtered[Number(btn.getAttribute("data-share-idx"))];
+        if (item) copyText(item.shareZh);
+      });
+    });
+
+    countEl.textContent = "当前显示 " + filtered.length + " / " + ENTRIES.length + " 条具名公开记录（完整 110+ 仓库审计见 Verovo 公开报告）。";
+  }
+
+  document.getElementById("status-pills").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-status]");
+    if (!btn) return;
+    state.status = btn.getAttribute("data-status");
+    this.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    render();
+  });
+
+  document.getElementById("class-pills").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-cls]");
+    if (!btn) return;
+    state.cls = btn.getAttribute("data-cls");
+    this.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    render();
+  });
+
+  searchEl.addEventListener("input", function () {
+    state.q = searchEl.value;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

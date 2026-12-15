@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 
 root = Path(sys.argv[1]).resolve()
 folovo_root = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else root.parent / "Folovo"
-products = ("askovo", "growovo", "verovo", "folovo", "vidovo", "ovo-lab", "verify")
+products = ("askovo", "growovo", "verovo", "folovo", "vidovo", "ovo-lab", "verify", "benchmark", "checkup")
 pages = (
     {"index.html", "en.html"}
     | {p + n + ".html" for p in ("", "en-") for n in ("cases", "journal", "start", "about", "ventures", "engineering")}
@@ -27,6 +27,7 @@ allowed = pages | {
     ".nojekyll", "LICENSE", "README.md", "DESIGN.md", "llms.txt", "robots.txt", "sitemap.xml",
     "versions.json", "agent-tools.json", "release-manifest.json", "assets/sync_versions.py", "assets/check_public.py",
     "assets/app.js", "assets/brand-tokens.css", "assets/ovo.css", "assets/home.js",
+    "assets/benchmark-data.js", "assets/bill-checkup.js",
     "assets/orbital-favicon.svg", "assets/orbital-mark.svg", "assets/social-preview.png",
     "assets/x-banner-20261202-en.png",
     "assets/askovo.webp", "assets/growovo.webp", "assets/verovo.webp",

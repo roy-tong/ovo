@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Cost Tracker Accuracy Benchmark · Verovo · OVO Lab</title>
+<meta name="description" content="Public, linkable accuracy index across 110+ open-source AI cost and usage tools: 17 merged upstream PRs, maintainer adoptions, clean conformance passes, and open accounting findings. No composite scores.">
+<link rel="canonical" href="https://roy-tong.github.io/ovo/benchmark/en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/benchmark/">
+<link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/benchmark/en.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Cost Tracker Accuracy Benchmark · Verovo">
+<meta property="og:description" content="110+ open-source AI cost tools audited across 5 recurring billing bug classes: 17 merged upstream PRs, 25+ fixes/adoptions, plus clean passes.">
+<meta property="og:url" content="https://roy-tong.github.io/ovo/benchmark/en.html">
+<meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v2">
+<style>
+  .bench-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px 72px; }
+  .bench-wrap h1 { font-size: clamp(28px, 4vw, 42px); margin: 8px 0 12px; letter-spacing: -0.02em; line-height: 1.15; }
+  .bench-lede { color: #525750; max-width: 72ch; line-height: 1.65; margin: 0 0 24px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 22px 0 28px; }
+  .kpi-card { background: #0C0E0D; color: #F5F6F1; border-radius: 10px; padding: 16px 18px; border: 1px solid rgba(255,255,255,0.08); }
+  .kpi-card .k { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #89918B; font-family: ui-monospace, Menlo, monospace; }
+  .kpi-card .v { font-size: 30px; font-weight: 700; margin: 6px 0 2px; color: #C5ED70; font-family: ui-monospace, Menlo, monospace; }
+  .kpi-card .n { font-size: 12.5px; color: #B8BEB9; }
+  .cta-strip { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 24px; }
+  .b-btn { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 999px; border: 1px solid #0C0E0D; background: #0C0E0D; color: #fff; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .b-btn.signal { background: #B53D1B; border-color: #B53D1B; color: #fff; }
+  .b-btn.secondary { background: #fff; color: #0C0E0D; border-color: #c8c5ba; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 16px; background: #F5F6F1; border: 1px solid #d7d5cc; border-radius: 10px; margin-bottom: 16px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill-btn { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid #c8c5ba; background: #fff; color: #1d1b17; cursor: pointer; }
+  .pill-btn[aria-pressed="true"] { background: #0C0E0D; color: #C5ED70; border-color: #0C0E0D; }
+  .search-in { font: inherit; font-size: 13.5px; padding: 7px 12px; border-radius: 8px; border: 1px solid #c8c5ba; background: #fff; min-width: 220px; }
+  .table-scroll { overflow-x: auto; border: 1px solid #d7d5cc; border-radius: 10px; background: #fff; }
+  .table-scroll:focus-visible { outline: 2px solid #3B5394; outline-offset: 2px; }
+  table.bench { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 780px; }
+  table.bench th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: #525750; background: #F5F6F1; padding: 11px 12px; border-bottom: 1px solid #d7d5cc; }
+  table.bench td { padding: 11px 12px; border-bottom: 1px solid #eceae2; vertical-align: top; line-height: 1.5; }
+  table.bench tr:last-child td { border-bottom: 0; }
+  .repo-name { font-weight: 700; font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #0C0E0D; }
+  .repo-meta { display: block; font-size: 12px; color: #525750; margin-top: 2px; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .st-fixed_pr { background: #dff2e4; color: #145c2c; border: 1px solid #a8dcba; }
+  .st-maintainer_adopted { background: #e6f0fb; color: #1b4b8a; border: 1px solid #b6d1f2; }
+  .st-conformance_pass { background: #edf7d7; color: #345412; border: 1px solid #c5de8f; }
+  .st-open_finding { background: #fbeae5; color: #9c3112; border: 1px solid #f0bfb0; }
+  .cls-tag { display: inline-block; font-size: 11.5px; font-family: ui-monospace, Menlo, monospace; padding: 2px 7px; border-radius: 4px; background: #f0efe8; color: #333; white-space: nowrap; }
+  .share-mini { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid #c8c5ba; background: #faf9f4; color: #0C0E0D; cursor: pointer; white-space: nowrap; }
+  .share-mini:hover { background: #0C0E0D; color: #C5ED70; border-color: #0C0E0D; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #0C0E0D; color: #C5ED70; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-family: ui-monospace, Menlo, monospace; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 50; }
+  .toast[hidden] { display: none; }
+  .submit-box { margin-top: 28px; padding: 22px 24px; border-radius: 10px; background: #F5F6F1; border: 1px solid #d7d5cc; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .submit-box pre { margin: 8px 0 0; padding: 12px; background: #0C0E0D; color: #F5F6F1; border-radius: 8px; overflow-x: auto; font-size: 12.5px; }
+  .boundary { margin-top: 32px; padding-top: 16px; border-top: 1px solid #d7d5cc; color: #525750; font-size: 13px; line-height: 1.65; }
+</style>
+<meta name="theme-color" content="#0c0e0d"><link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame nav"><a class="brand" href="/ovo/en.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/en.html">Overview</a><a href="https://roy-tong.github.io/en/academic/">Research</a><a href="/ovo/en-ventures.html" aria-current="page">Ventures</a><a href="/ovo/en-engineering.html">Engineering</a><a href="/ovo/en-journal.html">Journal</a><a href="/ovo/en-about.html">About</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/en/">Roy Tong ↗</a><a class="language" href="/ovo/benchmark/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="pill" href="/ovo/en-start.html">Get started ↗</a></div></div></header>
+
+<main id="main">
+  <div class="bench-wrap">
+    <div class="kicker">VEROVO · PUBLIC AI COST TRACKER ACCURACY BENCHMARK · UPDATED 2026-12-14</div>
+    <h1>Which AI coding cost trackers get the bill right?</h1>
+    <p class="bench-lede">
+      We audited 110+ open-source Claude Code, Codex, gateway and observability repositories against 5 recurring token-accounting bug classes. Every row below links to its public PR, issue, or clean audit pass — no composite scores, no pay-for-placement, and no implied endorsement.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="k">REPOS AUDITED</div><div class="v">110+</div><div class="n">Claude Code, Codex, OTel &amp; gateways</div></div>
+      <div class="kpi-card"><div class="k">UPSTREAM PRS MERGED</div><div class="v">17</div><div class="n">incl. claude-hud (27.9k★) &amp; openlit</div></div>
+      <div class="kpi-card"><div class="k">FIXES &amp; ADOPTIONS</div><div class="v">25+</div><div class="n">incl. Langfuse, Kilo Code, Jan, ccusage</div></div>
+      <div class="kpi-card"><div class="k">BUG CLASSES TESTED</div><div class="v">5</div><div class="n">multi-block, re-emit, cache, drift, missing≠0</div></div>
+    </div>
+
+    <div class="cta-strip">
+      <a class="b-btn signal" href="/ovo/checkup/en.html">Check your own logs in 30s (zero upload) →</a>
+      <a class="b-btn" href="https://github.com/roy-tong/Verovo">Star Verovo on GitHub ↗</a>
+      <a class="b-btn secondary" href="https://github.com/roy-tong/Verovo/issues/new?title=Benchmark+Submission%3A+">Submit your tool for free check ↗</a>
+      <a class="b-btn secondary" href="/ovo/verify/en.html">Verify Proof Bundle (WASM) ↗</a>
+    </div>
+
+    <div class="controls" aria-label="Filter benchmark entries">
+      <div class="pills" id="status-pills" role="group" aria-label="Filter by status">
+        <button type="button" class="pill-btn" data-status="all" aria-pressed="true">All (32)</button>
+        <button type="button" class="pill-btn" data-status="fixed_pr" aria-pressed="false">PR Merged</button>
+        <button type="button" class="pill-btn" data-status="maintainer_adopted" aria-pressed="false">Maintainer Adopted</button>
+        <button type="button" class="pill-btn" data-status="conformance_pass" aria-pressed="false">Clean Pass</button>
+        <button type="button" class="pill-btn" data-status="open_finding" aria-pressed="false">Open Finding</button>
+      </div>
+      <div class="pills" id="class-pills" role="group" aria-label="Filter by bug class">
+        <button type="button" class="pill-btn" data-cls="all" aria-pressed="true">All Classes</button>
+        <button type="button" class="pill-btn" data-cls="cache" aria-pressed="false">Cache 1h/Inclusive</button>
+        <button type="button" class="pill-btn" data-cls="reemit" aria-pressed="false">Codex Re-emit</button>
+        <button type="button" class="pill-btn" data-cls="multiblock" aria-pressed="false">Multi-block 3x</button>
+        <button type="button" class="pill-btn" data-cls="missing_zero" aria-pressed="false">Missing ≠ $0</button>
+        <button type="button" class="pill-btn" data-cls="price_drift" aria-pressed="false">Price Drift</button>
+        <button type="button" class="pill-btn" data-cls="resume_fork" aria-pressed="false">Resume/Fork</button>
+        <button type="button" class="pill-btn" data-cls="clean" aria-pressed="false">Clean</button>
+      </div>
+      <input type="search" id="bench-search" class="search-in" placeholder="Search repo, bug, or category…" aria-label="Search repositories">
+    </div>
+
+    <div class="table-scroll" role="region" aria-label="AI Cost Tracker Accuracy Benchmark table" tabindex="0">
+      <table class="bench">
+        <thead>
+          <tr>
+            <th>Repository</th>
+            <th>Status</th>
+            <th>Bug Class</th>
+            <th>Observed Evidence &amp; Fix</th>
+            <th>Public Link</th>
+            <th>Credit on X</th>
+          </tr>
+        </thead>
+        <tbody id="bench-body"></tbody>
+      </table>
+    </div>
+    <p id="bench-count" style="font-size:13px;color:#525750;margin-top:10px" aria-live="polite"></p>
+
+    <section class="submit-box" aria-labelledby="self-test">
+      <div>
+        <h2 id="self-test" style="margin:0 0 8px;font-size:18px">Run the same 5 checks on your own tool in 2 minutes</h2>
+        <p style="margin:0;font-size:14px;color:#525750;line-height:1.6">
+          All conformance fixtures are plain open JSONL/JSON with expected totals — no Verovo runtime required. Open an issue with your passing run and we will list your project under <strong>Clean Pass</strong>.
+        </p>
+        <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;font-size:13.5px">
+          <a href="/ovo/verify/fixtures/claude-cache-billing.jsonl">claude-cache-billing.jsonl ↗</a>
+          <a href="/ovo/verify/fixtures/otel-usage-reconciliation.json">otel-usage-reconciliation.json ↗</a>
+          <a href="/ovo/verify/fixtures/agent-acceptance-boundary.jsonl">agent-acceptance-boundary.jsonl ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="kicker">CLI QUICK CHECK (ZERO API KEY)</div>
+        <pre><code>pipx install verovo==1.12.3
+verovo review --sample
+verovo sources --check --out-prefix /tmp/verovo-check</code></pre>
+      </div>
+    </section>
+
+    <section class="boundary" aria-label="Evidence boundary">
+      <strong>Evidence boundary:</strong> Every row above records a dated, reproducible observation on a pinned commit or public issue/PR. Merged PRs and Clean Pass listings do not imply endorsement by third-party maintainers, do not guarantee absence of untested defects, and are not paid commercial contracts.
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<footer><div class="frame foot"><a class="brand" href="/ovo/en.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/en/academic/">Research ↗</a> <a href="/ovo/askovo/en.html">Askovo</a> <a href="/ovo/growovo/en.html">Growovo</a> <a href="/ovo/verovo/en.html">Verovo</a> <a href="/ovo/folovo/en.html">Folovo</a> <a href="/ovo/vidovo/en.html">Vidovo</a> <a href="/ovo/ovo-lab/en.html">ovo-lab</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
+
+<script src="/ovo/assets/benchmark-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ENTRIES = window.VEROVO_BENCHMARK_ENTRIES || [];
+  var tbody = document.getElementById("bench-body");
+  var countEl = document.getElementById("bench-count");
+  var searchEl = document.getElementById("bench-search");
+  var toastEl = document.getElementById("toast");
+
+  var state = { status: "all", cls: "all", q: "" };
+
+  var STATUS_LABELS = {
+    fixed_pr: "Fixed · PR Merged",
+    maintainer_adopted: "Maintainer Adopted",
+    conformance_pass: "Clean Pass",
+    open_finding: "Open Finding"
+  };
+
+  var CLS_LABELS = {
+    cache: "Cache 1h / Inclusive",
+    reemit: "Codex Re-emit",
+    multiblock: "Multi-block 3x",
+    missing_zero: "Missing ≠ $0",
+    price_drift: "Price Drift",
+    resume_fork: "Resume / Fork",
+    clean: "Clean (5/5)"
+  };
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function fmtStars(n) {
+    if (!n) return "";
+    return n >= 1000 ? (n / 1000).toFixed(1) + "k★" : n + "★";
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toastEl.hidden = true; }, 2400);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast("Copied X shoutout to clipboard");
+      }, function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast("Copied X shoutout to clipboard"); } catch (_e) {}
+    document.body.removeChild(ta);
+  }
+
+  function render() {
+    var q = state.q.trim().toLowerCase();
+    var filtered = ENTRIES.filter(function (item) {
+      if (state.status !== "all" && item.status !== state.status) return false;
+      if (state.cls !== "all" && item.bugClass !== state.cls) return false;
+      if (q) {
+        var hay = (item.repo + " " + item.category + " " + item.summaryEn + " " + item.ref).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    tbody.innerHTML = filtered.map(function (item, idx) {
+      return "<tr>" +
+        "<td><span class='repo-name'>" + esc(item.repo) + "</span><span class='repo-meta'>" + esc(item.category) + " · " + fmtStars(item.stars) + " · " + esc(item.date) + "</span></td>" +
+        "<td><span class='badge st-" + esc(item.status) + "'>" + esc(STATUS_LABELS[item.status] || item.status) + "</span></td>" +
+        "<td><span class='cls-tag'>" + esc(CLS_LABELS[item.bugClass] || item.bugClass) + "</span></td>" +
+        "<td>" + esc(item.summaryEn) + "</td>" +
+        "<td><a href='" + esc(item.url) + "' target='_blank' rel='noopener'>" + esc(item.ref) + " ↗</a></td>" +
+        "<td><button type='button' class='share-mini' data-share-idx='" + idx + "'>Copy X post</button></td>" +
+      "</tr>";
+    }).join("");
+
+    tbody.querySelectorAll("button[data-share-idx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var item = filtered[Number(btn.getAttribute("data-share-idx"))];
+        if (item) copyText(item.shareEn);
+      });
+    });
+
+    countEl.textContent = "Showing " + filtered.length + " of " + ENTRIES.length + " named benchmark entries (full 110+ repo audit linked in Verovo report).";
+  }
+
+  document.getElementById("status-pills").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-status]");
+    if (!btn) return;
+    state.status = btn.getAttribute("data-status");
+    this.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    render();
+  });
+
+  document.getElementById("class-pills").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-cls]");
+    if (!btn) return;
+    state.cls = btn.getAttribute("data-cls");
+    this.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    render();
+  });
+
+  searchEl.addEventListener("input", function () {
+    state.q = searchEl.value;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
