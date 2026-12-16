@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30 秒剪辑工程体检 · 零上传 · Vidovo</title>
+<meta name="description" content="拖入本地 .otio、CapCut/剪映 draft_content.json、.fcpxml 或 Premiere XML，纯浏览器零上传 30 秒查出断链弹窗、帧率漂移、加密草稿阻断与 360° 空间元数据缺失。">
+<link rel="canonical" href="https://roy-tong.github.io/ovo/vidovo-check/">
+<link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/vidovo-check/">
+<link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/vidovo-check/en.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="30 秒剪辑工程体检 · Vidovo（零上传）">
+<meta property="og:description" content="跨剪辑软件导工程前，30 秒本机零上传排查断链、帧率漂移、加密阻断与 360° 空间元数据，可导出脱敏 PNG 诊断卡。">
+<meta property="og:url" content="https://roy-tong.github.io/ovo/vidovo-check/">
+<meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v2">
+<style>
+  .chk-wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
+  .chk-wrap h1 { font-size: clamp(28px, 4vw, 40px); margin: 8px 0 10px; letter-spacing: -0.02em; line-height: 1.15; }
+  .chk-lede { color: #525750; max-width: 68ch; line-height: 1.65; margin: 0 0 22px; }
+  .sample-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 14px 16px; border-radius: 10px; border: 1px solid #d7d5cc; background: #F5F6F1; margin-bottom: 18px; }
+  .sample-bar span { font-size: 13px; color: #525750; font-weight: 600; }
+  .c-btn, label.c-btn { font: inherit; font-size: 13.5px; font-weight: 600; padding: 8px 15px; border-radius: 999px; border: 1px solid #0C0E0D; background: #0C0E0D; color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+  .c-btn.signal { background: #B53D1B; border-color: #B53D1B; color: #fff; }
+  .c-btn.secondary { background: #fff; color: #0C0E0D; border-color: #c8c5ba; }
+  .drop { border: 1.5px dashed #b8b5a9; border-radius: 10px; padding: 28px 20px; text-align: center; background: #fff; transition: border-color .15s, background .15s; }
+  .drop.over { border-color: #0C0E0D; background: #F5F6F1; }
+  .drop strong { display: block; font-size: 16px; margin-bottom: 6px; }
+  .drop small { color: #525750; display: block; line-height: 1.6; }
+  .c-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+  input[type=file] { display: none; }
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin: 20px 0; }
+  .metric { background: #fff; border: 1px solid #d7d5cc; border-radius: 10px; padding: 14px 16px; }
+  .metric .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: #525750; font-family: ui-monospace, Menlo, monospace; }
+  .metric .v { font-size: 24px; font-weight: 700; margin: 5px 0 2px; font-family: ui-monospace, Menlo, monospace; color: #0C0E0D; }
+  .metric.alert .v { color: #B53D1B; }
+  .metric.ok .v { color: #24683b; }
+  .metric .n { font-size: 12.5px; color: #525750; }
+  .findings-box { background: #fff; border: 1px solid #d7d5cc; border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .findings-box h2 { font-size: 16px; margin: 0 0 12px; }
+  .findings-list { list-style: none; padding: 0; margin: 0; }
+  .findings-list li { padding: 10px 0; border-bottom: 1px solid #eceae2; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .findings-list li:last-child { border-bottom: 0; }
+  .badge { font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .badge.PASS { background: #e8f5ec; color: #1e6034; }
+  .badge.FAIL, .badge.BLOCKED { background: #fdebe6; color: #a43414; }
+  .badge.PASS_WITH_GAP, .badge.UNCHECKED, .badge.UNPROVEN { background: #fbf4dd; color: #7a5a06; }
+  .card-panel { margin-top: 22px; background: #0C0E0D; border-radius: 12px; padding: 18px; color: #F5F6F1; }
+  .card-panel canvas { width: 100%; height: auto; border-radius: 8px; display: block; border: 1px solid rgba(255,255,255,0.12); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .card-actions .c-btn.phosphor { background: #C5ED70; color: #0C0E0D; border-color: #C5ED70; }
+  .card-actions .c-btn.ghost-dark { background: transparent; color: #F5F6F1; border-color: rgba(255,255,255,0.28); }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #0C0E0D; color: #C5ED70; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-family: ui-monospace, Menlo, monospace; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 50; }
+  .toast[hidden] { display: none; }
+  .privacy { margin-top: 32px; padding-top: 16px; border-top: 1px solid #d7d5cc; color: #525750; font-size: 13px; line-height: 1.65; }
+</style>
+<meta name="theme-color" content="#0c0e0d"><link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="frame nav"><a class="brand" href="/ovo/" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/">总览</a><a href="https://roy-tong.github.io/academic/">研究</a><a href="/ovo/ventures.html" aria-current="page">产品</a><a href="/ovo/engineering.html">工程</a><a href="/ovo/journal.html">记录</a><a href="/ovo/about.html">关于</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/">Roy Tong ↗</a><a class="language" href="/ovo/vidovo-check/en.html" hreflang="en" lang="en">EN</a><a class="pill" href="/ovo/start.html">快速开始 ↗</a></div></div></header>
+
+<main id="main">
+  <div class="chk-wrap">
+    <div class="kicker">VIDOVO / UEP · 30 秒剪辑工程体检 · 纯本机运行 · 零上传</div>
+    <h1>你的时间线换到另一款剪辑软件会崩吗？</h1>
+    <p class="chk-lede">
+      拖入本地 OpenTimelineIO（<code>.otio</code>）、CapCut / 剪映（<code>draft_content.json</code>）、Final Cut Pro（<code>.fcpxml</code>）或 Premiere FCP7（<code>.xml</code>）工程文件——或直接点下方内置样例。全程断网可用，一键排查断链弹窗、帧率漂移、加密草稿阻断和 360° 空间元数据缺失。
+    </p>
+
+    <div class="sample-bar">
+      <span>一键内置样例：</span>
+      <button type="button" class="c-btn signal" id="s-drift">Premiere XML 断链 + 29.97 漂移</button>
+      <button type="button" class="c-btn secondary" id="s-enc">剪映 11.9.3 加密草稿（BLOCKED）</button>
+      <button type="button" class="c-btn secondary" id="s-clean">CapCut 9.9.0 干净回环</button>
+    </div>
+
+    <div class="drop" id="drop">
+      <strong>拖入本地 <code>.otio</code> / <code>.fcpxml</code> / <code>.xml</code> / <code>draft_content.json</code> 文件</strong>
+      <small>素材和路径绝不离开本机；导出的脱敏 PNG 诊断卡仅展示轨道统计与检查结论。</small>
+      <div class="c-row">
+        <label class="c-btn" for="files">选择本地工程文件</label>
+        <input type="file" id="files" accept=".otio,.json,.xml,.fcpxml,.txt">
+        <button type="button" class="c-btn secondary" id="paste-toggle">直接粘贴工程 JSON / XML</button>
+      </div>
+    </div>
+
+    <div id="paste-box" hidden style="margin-top:16px">
+      <textarea id="raw-input" rows="8" aria-label="原始工程 JSON 或 XML" style="width:100%;font:12.5px/1.5 ui-monospace,Menlo,monospace;padding:12px;border:1px solid #c8c5ba;border-radius:8px;background:#fff" placeholder="粘贴 .otio JSON、CapCut draft_content.json、.fcpxml 或 Premiere FCP7 XML"></textarea>
+      <div class="c-row" style="justify-content:flex-start">
+        <button type="button" class="c-btn" id="run-paste">开始体检</button>
+      </div>
+    </div>
+
+    <section id="result" hidden aria-live="polite" style="margin-top:26px">
+      <div class="res-grid" id="metrics-grid"></div>
+      <div class="findings-box">
+        <h2>跨软件交接 5 项诊断结果</h2>
+        <ul class="findings-list" id="findings-list"></ul>
+      </div>
+
+      <div class="card-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+          <span style="font-size:13px;font-family:ui-monospace,Menlo,monospace;color:#C5ED70">可分享脱敏诊断卡（1200×630 PNG · 不含本机路径与素材）</span>
+        </div>
+        <canvas id="share-canvas" width="1200" height="630" aria-label="Vidovo 剪辑工程体检汇总卡"></canvas>
+        <div class="card-actions">
+          <button type="button" class="c-btn phosphor" id="dl-card">下载 PNG 诊断卡</button>
+          <button type="button" class="c-btn ghost-dark" id="copy-summary">复制分享摘要</button>
+          <a class="c-btn ghost-dark" href="/ovo/vidovo/">了解 Vidovo 与 UEP →</a>
+          <a class="c-btn ghost-dark" href="https://github.com/roy-tong/Vidovo">⭐ 前往 GitHub 点 Star ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy">
+      <strong>隐私与证据边界：</strong>页面加载后零网络请求，可断网验证。遇到加密草稿（如剪映 11.9.3+）会诚实报 <code>BLOCKED</code>，不做任何破解绕过。完整本地 360° 重投影与免相机 30 秒试跑请执行 <code>pip install vidovo &amp;&amp; python3 examples/quickstart_30s.py</code>；Premiere Pro 与 DaVinci Resolve 真机宿主往返仍为开放外部验收门。
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<footer><div class="frame foot"><a class="brand" href="/ovo/">ovo lab</a><span>MIT · 创始人 <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/academic/">研究 ↗</a> <a href="/ovo/askovo/">Askovo</a> <a href="/ovo/growovo/">Growovo</a> <a href="/ovo/verovo/">Verovo</a> <a href="/ovo/folovo/">Folovo</a> <a href="/ovo/vidovo/">Vidovo</a> <a href="/ovo/ovo-lab/">ovo-lab</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
+
+<script src="/ovo/assets/nle-checkup.js"></script>
+<script>
+(function () {
+  "use strict";
+  var engine = window.VidovoNleCheckup;
+  var drop = document.getElementById("drop");
+  var filesIn = document.getElementById("files");
+  var pasteBox = document.getElementById("paste-box");
+  var rawIn = document.getElementById("raw-input");
+  var resultSec = document.getElementById("result");
+  var metricsGrid = document.getElementById("metrics-grid");
+  var findingsList = document.getElementById("findings-list");
+  var canvas = document.getElementById("share-canvas");
+  var toastEl = document.getElementById("toast");
+  var lastRes = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toastEl.hidden = true; }, 2400);
+  }
+
+  function makeMetric(cls, k, v, n) {
+    var box = document.createElement("div");
+    box.className = "metric" + (cls ? " " + cls : "");
+    var ek = document.createElement("div"); ek.className = "k"; ek.textContent = k;
+    var ev = document.createElement("div"); ev.className = "v"; ev.textContent = v;
+    var en = document.createElement("div"); en.className = "n"; en.textContent = n;
+    box.appendChild(ek); box.appendChild(ev); box.appendChild(en);
+    return box;
+  }
+
+  function renderResult(res) {
+    lastRes = res;
+    resultSec.hidden = false;
+    metricsGrid.textContent = "";
+    findingsList.textContent = "";
+
+    var vCls = res.verdict === "PASS" ? "ok" : (res.verdict === "FAIL" || res.verdict === "BLOCKED" ? "alert" : "");
+    metricsGrid.appendChild(makeMetric(vCls, "综合结论", res.verdict, res.format));
+    metricsGrid.appendChild(makeMetric(res.metrics.relinkRisks > 0 ? "alert" : "ok", "断链路径风险", String(res.metrics.relinkRisks), "缺失或本机绝对路径"));
+    metricsGrid.appendChild(makeMetric(res.metrics.rateCount > 1 ? "alert" : "", "帧率检测", res.metrics.ratesText || "n/a", res.metrics.rateCount > 1 ? "发现混帧率漂移风险" : "识别到的时间线帧率"));
+    metricsGrid.appendChild(makeMetric("", "轨道 / 片段", res.metrics.videoTracks + "V / " + res.metrics.audioTracks + "A", res.metrics.clips + " 个片段"));
+
+    for (var i = 0; i < res.checks.length; i++) {
+      var c = res.checks[i];
+      var li = document.createElement("li");
+      var left = document.createElement("div");
+      var strong = document.createElement("strong"); strong.textContent = c.title + " — ";
+      var desc = document.createElement("span"); desc.textContent = c.detail;
+      left.appendChild(strong); left.appendChild(desc);
+      var badge = document.createElement("span");
+      badge.className = "badge " + c.status;
+      badge.textContent = c.status;
+      li.appendChild(left); li.appendChild(badge);
+      findingsList.appendChild(li);
+    }
+
+    engine.renderShareCard(canvas, res);
+    resultSec.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      renderResult(engine.analyzeProject(String(reader.result || ""), file.name));
+    };
+    reader.readAsText(file);
+  }
+
+  document.getElementById("s-drift").addEventListener("click", function () {
+    renderResult(engine.analyzeProject(engine.SAMPLES.premiere_drift.content, engine.SAMPLES.premiere_drift.name));
+  });
+  document.getElementById("s-enc").addEventListener("click", function () {
+    renderResult(engine.analyzeProject(engine.SAMPLES.jianying_encrypted.content, engine.SAMPLES.jianying_encrypted.name));
+  });
+  document.getElementById("s-clean").addEventListener("click", function () {
+    renderResult(engine.analyzeProject(engine.SAMPLES.capcut_clean.content, engine.SAMPLES.capcut_clean.name));
+  });
+  document.getElementById("paste-toggle").addEventListener("click", function () {
+    pasteBox.hidden = !pasteBox.hidden;
+  });
+  document.getElementById("run-paste").addEventListener("click", function () {
+    renderResult(engine.analyzeProject(rawIn.value, "pasted.txt"));
+  });
+
+  filesIn.addEventListener("change", function (e) {
+    if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+  });
+  drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", function () { drop.classList.remove("over"); });
+  drop.addEventListener("drop", function (e) {
+    e.preventDefault(); drop.classList.remove("over");
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  document.getElementById("dl-card").addEventListener("click", function () {
+    if (!lastRes) return;
+    var a = document.createElement("a");
+    a.href = canvas.toDataURL("image/png");
+    a.download = "vidovo-nle-checkup.png";
+    a.click();
+    showToast("已保存 vidovo-nle-checkup.png");
+  });
+
+  document.getElementById("copy-summary").addEventListener("click", function () {
+    if (!lastRes) return;
+    var msg = "用 Vidovo/UEP 零上传查了本地 " + lastRes.format + "：" + lastRes.verdict +
+      "（断链风险 " + lastRes.metrics.relinkRisks + " 处，" + lastRes.metrics.videoTracks + "V/" + lastRes.metrics.audioTracks + "A，" +
+      (lastRes.metrics.ratesText || "n/a") + "）。免费断网体验：https://roy-tong.github.io/ovo/vidovo-check/";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(function () { showToast("已复制分享摘要"); });
+    }
+  });
+})();
+</script>
+</body>
+</html>

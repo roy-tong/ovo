@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-Second NLE Project Health Check · Zero Upload · Vidovo</title>
+<meta name="description" content="Drop local .otio, CapCut/Jianying draft_content.json, .fcpxml, or Premiere XML in your browser (zero upload) to catch relink dialogs, frame-rate drift, encrypted drafts, and missing 360° metadata.">
+<link rel="canonical" href="https://roy-tong.github.io/ovo/vidovo-check/en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/vidovo-check/">
+<link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/vidovo-check/en.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="30-Second NLE Project Health Check · Vidovo (Zero Upload)">
+<meta property="og:description" content="Check .otio, CapCut, FCPXML, and Premiere XML timelines locally in your browser before NLE handoff breaks. Exports a redacted PNG summary card.">
+<meta property="og:url" content="https://roy-tong.github.io/ovo/vidovo-check/en.html">
+<meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v2">
+<style>
+  .chk-wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
+  .chk-wrap h1 { font-size: clamp(28px, 4vw, 40px); margin: 8px 0 10px; letter-spacing: -0.02em; line-height: 1.15; }
+  .chk-lede { color: #525750; max-width: 68ch; line-height: 1.65; margin: 0 0 22px; }
+  .sample-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 14px 16px; border-radius: 10px; border: 1px solid #d7d5cc; background: #F5F6F1; margin-bottom: 18px; }
+  .sample-bar span { font-size: 13px; color: #525750; font-weight: 600; }
+  .c-btn, label.c-btn { font: inherit; font-size: 13.5px; font-weight: 600; padding: 8px 15px; border-radius: 999px; border: 1px solid #0C0E0D; background: #0C0E0D; color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+  .c-btn.signal { background: #B53D1B; border-color: #B53D1B; color: #fff; }
+  .c-btn.secondary { background: #fff; color: #0C0E0D; border-color: #c8c5ba; }
+  .drop { border: 1.5px dashed #b8b5a9; border-radius: 10px; padding: 28px 20px; text-align: center; background: #fff; transition: border-color .15s, background .15s; }
+  .drop.over { border-color: #0C0E0D; background: #F5F6F1; }
+  .drop strong { display: block; font-size: 16px; margin-bottom: 6px; }
+  .drop small { color: #525750; display: block; line-height: 1.6; }
+  .c-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+  input[type=file] { display: none; }
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin: 20px 0; }
+  .metric { background: #fff; border: 1px solid #d7d5cc; border-radius: 10px; padding: 14px 16px; }
+  .metric .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: #525750; font-family: ui-monospace, Menlo, monospace; }
+  .metric .v { font-size: 24px; font-weight: 700; margin: 5px 0 2px; font-family: ui-monospace, Menlo, monospace; color: #0C0E0D; }
+  .metric.alert .v { color: #B53D1B; }
+  .metric.ok .v { color: #24683b; }
+  .metric .n { font-size: 12.5px; color: #525750; }
+  .findings-box { background: #fff; border: 1px solid #d7d5cc; border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .findings-box h2 { font-size: 16px; margin: 0 0 12px; }
+  .findings-list { list-style: none; padding: 0; margin: 0; }
+  .findings-list li { padding: 10px 0; border-bottom: 1px solid #eceae2; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .findings-list li:last-child { border-bottom: 0; }
+  .badge { font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .badge.PASS { background: #e8f5ec; color: #1e6034; }
+  .badge.FAIL, .badge.BLOCKED { background: #fdebe6; color: #a43414; }
+  .badge.PASS_WITH_GAP, .badge.UNCHECKED, .badge.UNPROVEN { background: #fbf4dd; color: #7a5a06; }
+  .card-panel { margin-top: 22px; background: #0C0E0D; border-radius: 12px; padding: 18px; color: #F5F6F1; }
+  .card-panel canvas { width: 100%; height: auto; border-radius: 8px; display: block; border: 1px solid rgba(255,255,255,0.12); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .card-actions .c-btn.phosphor { background: #C5ED70; color: #0C0E0D; border-color: #C5ED70; }
+  .card-actions .c-btn.ghost-dark { background: transparent; color: #F5F6F1; border-color: rgba(255,255,255,0.28); }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #0C0E0D; color: #C5ED70; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-family: ui-monospace, Menlo, monospace; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 50; }
+  .toast[hidden] { display: none; }
+  .privacy { margin-top: 32px; padding-top: 16px; border-top: 1px solid #d7d5cc; color: #525750; font-size: 13px; line-height: 1.65; }
+</style>
+<meta name="theme-color" content="#0c0e0d"><link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame nav"><a class="brand" href="/ovo/en.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/en.html">Overview</a><a href="https://roy-tong.github.io/en/academic/">Research</a><a href="/ovo/en-ventures.html" aria-current="page">Ventures</a><a href="/ovo/en-engineering.html">Engineering</a><a href="/ovo/en-journal.html">Journal</a><a href="/ovo/en-about.html">About</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/en/">Roy Tong ↗</a><a class="language" href="/ovo/vidovo-check/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="pill" href="/ovo/en-start.html">Get started ↗</a></div></div></header>
+
+<main id="main">
+  <div class="chk-wrap">
+    <div class="kicker">VIDOVO / UEP · 30-SECOND NLE PROJECT HEALTH CHECK · 100% LOCAL · ZERO UPLOAD</div>
+    <h1>Will your timeline survive cross-NLE handoff?</h1>
+    <p class="chk-lede">
+      Drop a local OpenTimelineIO (<code>.otio</code>), CapCut / Jianying (<code>draft_content.json</code>), Final Cut Pro (<code>.fcpxml</code>), or Premiere FCP7 (<code>.xml</code>) file — or test a built-in sample below. Everything runs offline in your browser tab and catches relink dialogs, frame-rate drift, encrypted drafts, and missing 360° spatial metadata.
+    </p>
+
+    <div class="sample-bar">
+      <span>1-click realistic samples:</span>
+      <button type="button" class="c-btn signal" id="s-drift">Premiere XML Relink + 29.97 Drift</button>
+      <button type="button" class="c-btn secondary" id="s-enc">Jianying 11.9.3 Encrypted (BLOCKED)</button>
+      <button type="button" class="c-btn secondary" id="s-clean">CapCut 9.9.0 Clean Round-Trip</button>
+    </div>
+
+    <div class="drop" id="drop">
+      <strong>Drop an <code>.otio</code>, <code>.fcpxml</code>, <code>.xml</code>, or <code>draft_content.json</code> project file here</strong>
+      <small>Nothing leaves your device. Only aggregate track counts and diagnostic verdicts appear on the exported PNG card — never filenames, local paths, or video footage.</small>
+      <div class="c-row">
+        <label class="c-btn" for="files">Choose local project file</label>
+        <input type="file" id="files" accept=".otio,.json,.xml,.fcpxml,.txt">
+        <button type="button" class="c-btn secondary" id="paste-toggle">Paste raw timeline JSON / XML</button>
+      </div>
+    </div>
+
+    <div id="paste-box" hidden style="margin-top:16px">
+      <textarea id="raw-input" rows="8" aria-label="Raw timeline JSON or XML" style="width:100%;font:12.5px/1.5 ui-monospace,Menlo,monospace;padding:12px;border:1px solid #c8c5ba;border-radius:8px;background:#fff" placeholder="Paste .otio JSON, CapCut draft_content.json, .fcpxml, or Premiere FCP7 XML"></textarea>
+      <div class="c-row" style="justify-content:flex-start">
+        <button type="button" class="c-btn" id="run-paste">Run NLE check</button>
+      </div>
+    </div>
+
+    <section id="result" hidden aria-live="polite" style="margin-top:26px">
+      <div class="res-grid" id="metrics-grid"></div>
+      <div class="findings-box">
+        <h2>NLE Handoff Diagnostics (5 Checks)</h2>
+        <ul class="findings-list" id="findings-list"></ul>
+      </div>
+
+      <div class="card-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+          <span style="font-size:13px;font-family:ui-monospace,Menlo,monospace;color:#C5ED70">SHAREABLE NLE DIAGNOSTIC CARD (1200×630 PNG · NO PATHS OR MEDIA)</span>
+        </div>
+        <canvas id="share-canvas" width="1200" height="630" aria-label="Vidovo NLE Project Health Check summary card"></canvas>
+        <div class="card-actions">
+          <button type="button" class="c-btn phosphor" id="dl-card">Download PNG Card</button>
+          <button type="button" class="c-btn ghost-dark" id="copy-summary">Copy X / Reddit Summary</button>
+          <a class="c-btn ghost-dark" href="/ovo/vidovo/en.html">About Vidovo &amp; UEP →</a>
+          <a class="c-btn ghost-dark" href="https://github.com/roy-tong/Vidovo">⭐ Star Vidovo on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy">
+      <strong>Privacy &amp; evidence boundary:</strong> Zero network requests after page load — disconnect Wi-Fi to verify. Encrypted drafts (such as Jianying 11.9.3+) are reported honestly as <code>BLOCKED</code> with zero bypass. Full local 360° reprojection and editable timeline compilation (including a 30-second zero-camera quickstart) run via <code>pip install vidovo &amp;&amp; python3 examples/quickstart_30s.py</code>; live Premiere Pro and DaVinci Resolve desktop host round-trips remain open external gates.
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<footer><div class="frame foot"><a class="brand" href="/ovo/en.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/en/academic/">Research ↗</a> <a href="/ovo/askovo/en.html">Askovo</a> <a href="/ovo/growovo/en.html">Growovo</a> <a href="/ovo/verovo/en.html">Verovo</a> <a href="/ovo/folovo/en.html">Folovo</a> <a href="/ovo/vidovo/en.html">Vidovo</a> <a href="/ovo/ovo-lab/en.html">ovo-lab</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
+
+<script src="/ovo/assets/nle-checkup.js"></script>
+<script>
+(function () {
+  "use strict";
+  var engine = window.VidovoNleCheckup;
+  var drop = document.getElementById("drop");
+  var filesIn = document.getElementById("files");
+  var pasteBox = document.getElementById("paste-box");
+  var rawIn = document.getElementById("raw-input");
+  var resultSec = document.getElementById("result");
+  var metricsGrid = document.getElementById("metrics-grid");
+  var findingsList = document.getElementById("findings-list");
+  var canvas = document.getElementById("share-canvas");
+  var toastEl = document.getElementById("toast");
+  var lastRes = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toastEl.hidden = true; }, 2400);
+  }
+
+  function makeMetric(cls, k, v, n) {
+    var box = document.createElement("div");
+    box.className = "metric" + (cls ? " " + cls : "");
+    var ek = document.createElement("div"); ek.className = "k"; ek.textContent = k;
+    var ev = document.createElement("div"); ev.className = "v"; ev.textContent = v;
+    var en = document.createElement("div"); en.className = "n"; en.textContent = n;
+    box.appendChild(ek); box.appendChild(ev); box.appendChild(en);
+    return box;
+  }
+
+  function renderResult(res) {
+    lastRes = res;
+    resultSec.hidden = false;
+    metricsGrid.textContent = "";
+    findingsList.textContent = "";
+
+    var vCls = res.verdict === "PASS" ? "ok" : (res.verdict === "FAIL" || res.verdict === "BLOCKED" ? "alert" : "");
+    metricsGrid.appendChild(makeMetric(vCls, "OVERALL VERDICT", res.verdict, res.format));
+    metricsGrid.appendChild(makeMetric(res.metrics.relinkRisks > 0 ? "alert" : "ok", "RELINK PATH RISKS", String(res.metrics.relinkRisks), "Missing or machine-bound paths"));
+    metricsGrid.appendChild(makeMetric(res.metrics.rateCount > 1 ? "alert" : "", "FRAME RATES", res.metrics.ratesText || "n/a", res.metrics.rateCount > 1 ? "Mixed rates detected" : "Detected timeline rate"));
+    metricsGrid.appendChild(makeMetric("", "TRACKS / CLIPS", res.metrics.videoTracks + "V / " + res.metrics.audioTracks + "A", res.metrics.clips + " clip item(s)"));
+
+    for (var i = 0; i < res.checks.length; i++) {
+      var c = res.checks[i];
+      var li = document.createElement("li");
+      var left = document.createElement("div");
+      var strong = document.createElement("strong"); strong.textContent = c.title + " — ";
+      var desc = document.createElement("span"); desc.textContent = c.detail;
+      left.appendChild(strong); left.appendChild(desc);
+      var badge = document.createElement("span");
+      badge.className = "badge " + c.status;
+      badge.textContent = c.status;
+      li.appendChild(left); li.appendChild(badge);
+      findingsList.appendChild(li);
+    }
+
+    engine.renderShareCard(canvas, res);
+    resultSec.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      renderResult(engine.analyzeProject(String(reader.result || ""), file.name));
+    };
+    reader.readAsText(file);
+  }
+
+  document.getElementById("s-drift").addEventListener("click", function () {
+    renderResult(engine.analyzeProject(engine.SAMPLES.premiere_drift.content, engine.SAMPLES.premiere_drift.name));
+  });
+  document.getElementById("s-enc").addEventListener("click", function () {
+    renderResult(engine.analyzeProject(engine.SAMPLES.jianying_encrypted.content, engine.SAMPLES.jianying_encrypted.name));
+  });
+  document.getElementById("s-clean").addEventListener("click", function () {
+    renderResult(engine.analyzeProject(engine.SAMPLES.capcut_clean.content, engine.SAMPLES.capcut_clean.name));
+  });
+  document.getElementById("paste-toggle").addEventListener("click", function () {
+    pasteBox.hidden = !pasteBox.hidden;
+  });
+  document.getElementById("run-paste").addEventListener("click", function () {
+    renderResult(engine.analyzeProject(rawIn.value, "pasted.txt"));
+  });
+
+  filesIn.addEventListener("change", function (e) {
+    if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+  });
+  drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", function () { drop.classList.remove("over"); });
+  drop.addEventListener("drop", function (e) {
+    e.preventDefault(); drop.classList.remove("over");
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  document.getElementById("dl-card").addEventListener("click", function () {
+    if (!lastRes) return;
+    var a = document.createElement("a");
+    a.href = canvas.toDataURL("image/png");
+    a.download = "vidovo-nle-checkup.png";
+    a.click();
+    showToast("Saved vidovo-nle-checkup.png");
+  });
+
+  document.getElementById("copy-summary").addEventListener("click", function () {
+    if (!lastRes) return;
+    var msg = "Checked my " + lastRes.format + " locally with Vidovo/UEP (zero upload): " + lastRes.verdict +
+      " — " + lastRes.metrics.relinkRisks + " relink path risk(s), " + lastRes.metrics.videoTracks + "V/" + lastRes.metrics.audioTracks + "A tracks (" +
+      (lastRes.metrics.ratesText || "n/a") + "). Try it offline: https://roy-tong.github.io/ovo/vidovo-check/en.html";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(function () { showToast("Copied summary to clipboard"); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
