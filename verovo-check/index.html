@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 秒 AI 账单体检卡 · 零上传离线检测 · Verovo</title>
+<meta name="description" content="把本机 Claude Code JSONL、Codex 日志或 OTel Span 拖进浏览器（100% 离线零上传），30 秒查出多块 3× 重算、1h 缓存错价与缺失用量陷阱，并一键导出可分享 PNG 体检卡。">
+<link rel="canonical" href="https://roy-tong.github.io/ovo/checkup/">
+<link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/checkup/">
+<link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/checkup/en.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="30 秒 AI 账单体检卡 · Verovo（零上传离线）">
+<meta property="og:description" content="在浏览器里直接扫描你的 Claude Code / Codex / OTel 日志，查出 110+ 开源工具高频踩坑的 5 类算错钱问题，一键出图。">
+<meta property="og:url" content="https://roy-tong.github.io/ovo/checkup/">
+<meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v2">
+<style>
+  .chk-wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
+  .chk-wrap h1 { font-size: clamp(28px, 4vw, 38px); margin: 8px 0 10px; letter-spacing: -0.02em; line-height: 1.2; }
+  .chk-lede { color: #525750; max-width: 68ch; line-height: 1.7; margin: 0 0 22px; }
+  .sample-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 14px 16px; border-radius: 10px; border: 1px solid #d7d5cc; background: #F5F6F1; margin-bottom: 18px; }
+  .sample-bar span { font-size: 13px; color: #525750; font-weight: 600; }
+  .c-btn, label.c-btn { font: inherit; font-size: 13.5px; font-weight: 600; padding: 8px 15px; border-radius: 999px; border: 1px solid #0C0E0D; background: #0C0E0D; color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+  .c-btn.signal { background: #B53D1B; border-color: #B53D1B; color: #fff; }
+  .c-btn.secondary { background: #fff; color: #0C0E0D; border-color: #c8c5ba; }
+  .drop { border: 1.5px dashed #b8b5a9; border-radius: 10px; padding: 28px 20px; text-align: center; background: #fff; transition: border-color .15s, background .15s; }
+  .drop.over { border-color: #0C0E0D; background: #F5F6F1; }
+  .drop strong { display: block; font-size: 16px; margin-bottom: 6px; }
+  .drop small { color: #525750; display: block; line-height: 1.65; }
+  .c-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+  input[type=file] { display: none; }
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin: 20px 0; }
+  .metric { background: #fff; border: 1px solid #d7d5cc; border-radius: 10px; padding: 14px 16px; }
+  .metric .k { font-size: 11.5px; color: #525750; font-family: ui-monospace, Menlo, monospace; }
+  .metric .v { font-size: 26px; font-weight: 700; margin: 5px 0 2px; font-family: ui-monospace, Menlo, monospace; color: #0C0E0D; }
+  .metric.alert .v { color: #B53D1B; }
+  .metric.ok .v { color: #24683b; }
+  .metric .n { font-size: 12.5px; color: #525750; }
+  .findings-box { background: #fff; border: 1px solid #d7d5cc; border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .findings-box h2 { font-size: 16px; margin: 0 0 12px; }
+  .findings-list { list-style: none; padding: 0; margin: 0; }
+  .findings-list li { padding: 9px 0; border-bottom: 1px solid #eceae2; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .findings-list li:last-child { border-bottom: 0; }
+  .card-panel { margin-top: 22px; background: #0C0E0D; border-radius: 12px; padding: 18px; color: #F5F6F1; }
+  .card-panel canvas { width: 100%; height: auto; border-radius: 8px; display: block; border: 1px solid rgba(255,255,255,0.12); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .card-actions .c-btn.phosphor { background: #C5ED70; color: #0C0E0D; border-color: #C5ED70; }
+  .card-actions .c-btn.ghost-dark { background: transparent; color: #F5F6F1; border-color: rgba(255,255,255,0.28); }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #0C0E0D; color: #C5ED70; padding: 10px 16px; border-radius: 8px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 50; }
+  .toast[hidden] { display: none; }
+  .privacy { margin-top: 32px; padding-top: 16px; border-top: 1px solid #d7d5cc; color: #525750; font-size: 13px; line-height: 1.7; }
+</style>
+<meta name="theme-color" content="#0c0e0d"><link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="frame nav"><a class="brand" href="/ovo/index.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/index.html">概览</a><a href="https://roy-tong.github.io/academic/">研究</a><a href="/ovo/ventures.html" aria-current="page">产品与服务</a><a href="/ovo/engineering.html">开源工程</a><a href="/ovo/journal.html">手记</a><a href="/ovo/about.html">关于</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/">Roy Tong ↗</a><a class="language" href="/ovo/checkup/en.html" hreflang="en" lang="en">EN</a><a class="pill" href="/ovo/start.html">开始使用 ↗</a></div></div></header>
+
+<main id="main">
+  <div class="chk-wrap">
+    <div class="kicker">VEROVO · 30 秒 AI 账单体检卡 · 100% 本机离线 · 零上传</div>
+    <h1>30 秒查查你的 AI Coding 账单有没有被算错。</h1>
+    <p class="chk-lede">
+      把本机 Claude Code 日志（<code>~/.claude/projects/*/*.jsonl</code>）、Codex rollout 日志或 OTel Span 拖进来，或直接点内置样例。全部计算在浏览器本机完成，零上传，一键生成脱敏可晒 PNG 体检卡。
+    </p>
+
+    <div class="sample-bar">
+      <span>一键试跑真实陷阱样例：</span>
+      <button type="button" class="c-btn signal" id="s-claude">Claude Code 3× 多块 + 1h 缓存陷阱</button>
+      <button type="button" class="c-btn secondary" id="s-codex">Codex 重复事件 + 中断 Span</button>
+      <button type="button" class="c-btn secondary" id="s-clean">干净基线样例</button>
+    </div>
+
+    <div class="drop" id="drop">
+      <strong>拖入一个或多个 <code>.jsonl</code> / <code>.json</code> 日志文件</strong>
+      <small>文件不离开本机浏览器。生成的 PNG 分享卡仅包含汇总统计和陷阱命中数，绝不输出任何 Prompt、代码或本地路径。</small>
+      <div class="c-row">
+        <label class="c-btn" for="files">选择本机文件</label>
+        <input type="file" id="files" accept=".jsonl,.json,.ndjson,.txt" multiple>
+        <button type="button" class="c-btn secondary" id="paste-toggle">粘贴原始 JSONL / JSON</button>
+      </div>
+    </div>
+
+    <div id="paste-box" hidden style="margin-top:16px">
+      <textarea id="raw-input" rows="8" style="width:100%;font:12.5px/1.5 ui-monospace,Menlo,monospace;padding:12px;border:1px solid #c8c5ba;border-radius:8px;background:#fff" placeholder="粘贴 Claude Code JSONL、Codex token_count JSONL 或 OTel Span JSON"></textarea>
+      <div class="c-row" style="justify-content:flex-start">
+        <button type="button" class="c-btn" id="run-paste">开始离线体检</button>
+      </div>
+    </div>
+
+    <section id="result" hidden aria-live="polite" style="margin-top:26px">
+      <div class="res-grid" id="metrics-grid"></div>
+      <div class="findings-box">
+        <h2>5 类常见计费陷阱检出明细</h2>
+        <ul class="findings-list" id="findings-list"></ul>
+      </div>
+
+      <div class="card-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+          <span style="font-size:13px;font-family:ui-monospace,Menlo,monospace;color:#C5ED70">可分享脱敏体检卡（1200×630 PNG · 不含任何 Prompt 与路径）</span>
+        </div>
+        <canvas id="share-canvas" width="1200" height="630" aria-label="Verovo AI 账单体检摘要图"></canvas>
+        <div class="card-actions">
+          <button type="button" class="c-btn phosphor" id="dl-card">下载 PNG 体检卡</button>
+          <button type="button" class="c-btn ghost-dark" id="copy-summary">复制 X / 社区晒图文本</button>
+          <a class="c-btn ghost-dark" href="/ovo/benchmark/">查看 110+ 工具准确度基准榜 →</a>
+          <a class="c-btn ghost-dark" href="https://github.com/roy-tong/Verovo">⭐ 去 GitHub 给 Verovo 点 Star ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy">
+      <strong>隐私与证据边界：</strong>页面加载完成后零网络请求，可断开 Wi-Fi 后直接拖入日志复核。内置单价仅覆盖常见 Anthropic / OpenAI 模型，未知模型和缺失用量行严格保留 <code>UNPROVEN</code>，绝不补成 <code>$0.00</code>。如需整目录扫描本机历史日志，请运行 <code>pipx install verovo &amp;&amp; verovo sources --check</code>。
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<footer><div class="frame foot"><a class="brand" href="/ovo/index.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/academic/">Research ↗</a> <a href="/ovo/askovo/">Askovo</a> <a href="/ovo/growovo/">Growovo</a> <a href="/ovo/verovo/">Verovo</a> <a href="/ovo/folovo/">Folovo</a> <a href="/ovo/vidovo/">Vidovo</a> <a href="/ovo/ovo-lab/">ovo-lab</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
+
+<script src="/ovo/assets/bill-checkup.js"></script>
+<script>
+(function () {
+  "use strict";
+  var engine = window.VerovoBillCheckup;
+  var drop = document.getElementById("drop");
+  var filesIn = document.getElementById("files");
+  var pasteBox = document.getElementById("paste-box");
+  var rawIn = document.getElementById("raw-input");
+  var resultSec = document.getElementById("result");
+  var metricsGrid = document.getElementById("metrics-grid");
+  var findingsList = document.getElementById("findings-list");
+  var canvas = document.getElementById("share-canvas");
+  var toastEl = document.getElementById("toast");
+  var lastStats = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toastEl.hidden = true; }, 2400);
+  }
+
+  function renderStats(stats) {
+    lastStats = stats;
+    resultSec.hidden = false;
+
+    var ratioClass = stats.inflationRatio > 1.05 ? "alert" : "ok";
+    var dupes = stats.findings.multiblockDupes + stats.findings.codexReemits;
+    var cacheTraps = stats.findings.cache1hMismatchRows + stats.findings.openaiInclusiveTrapRows;
+
+    metricsGrid.innerHTML =
+      "<div class='metric " + ratioClass + "'><div class='k'>朴素累加 / 核清倍率</div><div class='v'>" + stats.inflationRatio.toFixed(2) + "x</div><div class='n'>" + engine.fmtInt(stats.naiveTokens) + " → " + engine.fmtInt(stats.reconciledTokens) + " tokens</div></div>" +
+      "<div class='metric " + (dupes > 0 ? "alert" : "ok") + "'><div class='k'>重复块 / 重发事件</div><div class='v'>" + dupes + "</div><div class='n'>多块重复 " + stats.findings.multiblockDupes + " · Codex 重发 " + stats.findings.codexReemits + "</div></div>" +
+      "<div class='metric " + (cacheTraps > 0 ? "alert" : "ok") + "'><div class='k'>缓存计价陷阱行数</div><div class='v'>" + cacheTraps + "</div><div class='n'>1h 写入 " + stats.findings.cache1hMismatchRows + " · OpenAI 包含式 " + stats.findings.openaiInclusiveTrapRows + "</div></div>" +
+      "<div class='metric'><div class='k'>UNPROVEN（未补零）</div><div class='v'>" + stats.unprovenEvents + "</div><div class='n'>缺失用量 " + stats.findings.missingUsageSpans + " · 未知单价 " + stats.findings.unknownModelRows + "</div></div>";
+
+    var rows = [
+      ["Claude 多内容块 message.id 重复累加（2×–5×）", stats.findings.multiblockDupes > 0 ? "检出 " + stats.findings.multiblockDupes + " 行重复块（多算 " + engine.fmtInt(stats.findings.multiblockExtraTokens) + " tokens）" : "未检出"],
+      ["Codex 字节一致 token_count 重复发射", stats.findings.codexReemits > 0 ? "检出 " + stats.findings.codexReemits + " 行重发事件（多算 " + engine.fmtInt(stats.findings.codexExtraTokens) + " tokens）" : "未检出"],
+      ["Anthropic 1h 缓存写入（2.0× vs 1.25×）", stats.findings.cache1hMismatchRows > 0 ? "检出 " + stats.findings.cache1hMismatchRows + " 行（若误按 1.25× 算会低估 " + engine.fmtUsd(stats.findings.cache1hUnderstatedUsd) + "）" : "未检出"],
+      ["OpenAI 包含式 cached_tokens 重复加收", stats.findings.openaiInclusiveTrapRows > 0 ? "检出 " + stats.findings.openaiInclusiveTrapRows + " 行（若二次累加会多算 " + engine.fmtUsd(stats.findings.openaiDoubleChargeUsd) + "）" : "未检出"],
+      ["中断/失败 Span 缺失用量（严格保留 UNPROVEN）", stats.findings.missingUsageSpans > 0 ? "检出 " + stats.findings.missingUsageSpans + " 行缺失用量（未静默归零）" : "未检出"],
+      ["参考费用核对（仅限已定价事件）", "朴素估算 " + engine.fmtUsd(stats.naiveCostUsd) + " → Verovo 核清 " + engine.fmtUsd(stats.reconciledCostUsd)]
+    ];
+
+    findingsList.innerHTML = rows.map(function (r) {
+      return "<li><span><strong>" + r[0] + "</strong></span><span style='font-family:ui-monospace,Menlo,monospace;font-size:13px'>" + r[1] + "</span></li>";
+    }).join("");
+
+    engine.drawShareCard(canvas, stats, "zh");
+  }
+
+  function runTexts(texts) {
+    renderStats(engine.analyzeLogs(texts));
+  }
+
+  document.getElementById("s-claude").addEventListener("click", function () { runTexts([engine.SAMPLES.claude]); });
+  document.getElementById("s-codex").addEventListener("click", function () { runTexts([engine.SAMPLES.codex]); });
+  document.getElementById("s-clean").addEventListener("click", function () { runTexts([engine.SAMPLES.clean]); });
+
+  document.getElementById("paste-toggle").addEventListener("click", function () {
+    pasteBox.hidden = !pasteBox.hidden;
+  });
+  document.getElementById("run-paste").addEventListener("click", function () {
+    runTexts([rawIn.value]);
+  });
+
+  function readFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    Promise.all(files.map(function (f) { return f.text(); })).then(runTexts);
+  }
+
+  filesIn.addEventListener("change", function () { readFiles(filesIn.files); });
+  drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", function () { drop.classList.remove("over"); });
+  drop.addEventListener("drop", function (e) {
+    e.preventDefault();
+    drop.classList.remove("over");
+    readFiles(e.dataTransfer.files);
+  });
+
+  document.getElementById("dl-card").addEventListener("click", function () {
+    if (!lastStats) return;
+    var a = document.createElement("a");
+    a.download = "verovo-bill-checkup.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+    showToast("已下载 verovo-bill-checkup.png");
+  });
+
+  document.getElementById("copy-summary").addEventListener("click", function () {
+    if (!lastStats) return;
+    var text = engine.buildShareText(lastStats, "zh");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast("已复制晒图文案，可直接发 X / Linux.do / 微信群"); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("已复制晒图文案"); } catch (_e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 打开页面即展示 Claude Code 真实陷阱样例，3 秒看懂价值
+  runTexts([engine.SAMPLES.claude]);
+})();
+</script>
+</body>
+</html>

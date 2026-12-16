@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30-Second AI Bill Health Check · Zero Upload · Verovo</title>
+<meta name="description" content="Drop local Claude Code JSONL, Codex rollout logs, or OTel GenAI spans in your browser (zero upload) to catch multi-block 3x inflation, cache-tier bugs, and missing-usage traps — plus export a shareable checkup card.">
+<link rel="canonical" href="https://roy-tong.github.io/ovo/checkup/en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/checkup/">
+<link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/checkup/en.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="30-Second AI Bill Health Check · Verovo (Zero Upload)">
+<meta property="og:description" content="Check if your Claude Code / Codex / OTel logs trigger the 5 billing bugs found across 110+ open-source trackers. Runs 100% locally in your browser.">
+<meta property="og:url" content="https://roy-tong.github.io/ovo/checkup/en.html">
+<meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v2">
+<style>
+  .chk-wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
+  .chk-wrap h1 { font-size: clamp(28px, 4vw, 40px); margin: 8px 0 10px; letter-spacing: -0.02em; line-height: 1.15; }
+  .chk-lede { color: #525750; max-width: 68ch; line-height: 1.65; margin: 0 0 22px; }
+  .sample-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 14px 16px; border-radius: 10px; border: 1px solid #d7d5cc; background: #F5F6F1; margin-bottom: 18px; }
+  .sample-bar span { font-size: 13px; color: #525750; font-weight: 600; }
+  .c-btn, label.c-btn { font: inherit; font-size: 13.5px; font-weight: 600; padding: 8px 15px; border-radius: 999px; border: 1px solid #0C0E0D; background: #0C0E0D; color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+  .c-btn.signal { background: #B53D1B; border-color: #B53D1B; color: #fff; }
+  .c-btn.secondary { background: #fff; color: #0C0E0D; border-color: #c8c5ba; }
+  .drop { border: 1.5px dashed #b8b5a9; border-radius: 10px; padding: 28px 20px; text-align: center; background: #fff; transition: border-color .15s, background .15s; }
+  .drop.over { border-color: #0C0E0D; background: #F5F6F1; }
+  .drop strong { display: block; font-size: 16px; margin-bottom: 6px; }
+  .drop small { color: #525750; display: block; line-height: 1.6; }
+  .c-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+  input[type=file] { display: none; }
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin: 20px 0; }
+  .metric { background: #fff; border: 1px solid #d7d5cc; border-radius: 10px; padding: 14px 16px; }
+  .metric .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: #525750; font-family: ui-monospace, Menlo, monospace; }
+  .metric .v { font-size: 26px; font-weight: 700; margin: 5px 0 2px; font-family: ui-monospace, Menlo, monospace; color: #0C0E0D; }
+  .metric.alert .v { color: #B53D1B; }
+  .metric.ok .v { color: #24683b; }
+  .metric .n { font-size: 12.5px; color: #525750; }
+  .findings-box { background: #fff; border: 1px solid #d7d5cc; border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .findings-box h2 { font-size: 16px; margin: 0 0 12px; }
+  .findings-list { list-style: none; padding: 0; margin: 0; }
+  .findings-list li { padding: 9px 0; border-bottom: 1px solid #eceae2; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .findings-list li:last-child { border-bottom: 0; }
+  .card-panel { margin-top: 22px; background: #0C0E0D; border-radius: 12px; padding: 18px; color: #F5F6F1; }
+  .card-panel canvas { width: 100%; height: auto; border-radius: 8px; display: block; border: 1px solid rgba(255,255,255,0.12); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .card-actions .c-btn.phosphor { background: #C5ED70; color: #0C0E0D; border-color: #C5ED70; }
+  .card-actions .c-btn.ghost-dark { background: transparent; color: #F5F6F1; border-color: rgba(255,255,255,0.28); }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #0C0E0D; color: #C5ED70; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-family: ui-monospace, Menlo, monospace; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 50; }
+  .toast[hidden] { display: none; }
+  .privacy { margin-top: 32px; padding-top: 16px; border-top: 1px solid #d7d5cc; color: #525750; font-size: 13px; line-height: 1.65; }
+</style>
+<meta name="theme-color" content="#0c0e0d"><link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame nav"><a class="brand" href="/ovo/en.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/en.html">Overview</a><a href="https://roy-tong.github.io/en/academic/">Research</a><a href="/ovo/en-ventures.html" aria-current="page">Ventures</a><a href="/ovo/en-engineering.html">Engineering</a><a href="/ovo/en-journal.html">Journal</a><a href="/ovo/en-about.html">About</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/en/">Roy Tong ↗</a><a class="language" href="/ovo/checkup/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="pill" href="/ovo/en-start.html">Get started ↗</a></div></div></header>
+
+<main id="main">
+  <div class="chk-wrap">
+    <div class="kicker">VEROVO · 30-SECOND AI BILL HEALTH CHECK · 100% LOCAL · ZERO UPLOAD</div>
+    <h1>Is your AI coding bill overcounted or missing spend?</h1>
+    <p class="chk-lede">
+      Drop local Claude Code JSONL (<code>~/.claude/projects/*/*.jsonl</code>), Codex rollout logs, or OTel GenAI spans — or run a built-in sample below. Everything runs offline in your browser tab and exports a clean, redacted PNG checkup card.
+    </p>
+
+    <div class="sample-bar">
+      <span>1-click realistic samples:</span>
+      <button type="button" class="c-btn signal" id="s-claude">Claude Code 3× Multi-block + 1h Cache</button>
+      <button type="button" class="c-btn secondary" id="s-codex">Codex Re-emit + Aborted Span</button>
+      <button type="button" class="c-btn secondary" id="s-clean">Clean Baseline</button>
+    </div>
+
+    <div class="drop" id="drop">
+      <strong>Drop one or more <code>.jsonl</code> / <code>.json</code> log files here</strong>
+      <small>Nothing leaves your device. Only aggregate token counts and hazard classes appear on the shareable card — never prompts, code, or file paths.</small>
+      <div class="c-row">
+        <label class="c-btn" for="files">Choose local files</label>
+        <input type="file" id="files" accept=".jsonl,.json,.ndjson,.txt" multiple>
+        <button type="button" class="c-btn secondary" id="paste-toggle">Paste raw JSONL / JSON</button>
+      </div>
+    </div>
+
+    <div id="paste-box" hidden style="margin-top:16px">
+      <textarea id="raw-input" rows="8" style="width:100%;font:12.5px/1.5 ui-monospace,Menlo,monospace;padding:12px;border:1px solid #c8c5ba;border-radius:8px;background:#fff" placeholder="Paste Claude Code JSONL, Codex token_count JSONL, or OTel spans JSON"></textarea>
+      <div class="c-row" style="justify-content:flex-start">
+        <button type="button" class="c-btn" id="run-paste">Run checkup</button>
+      </div>
+    </div>
+
+    <section id="result" hidden aria-live="polite" style="margin-top:26px">
+      <div class="res-grid" id="metrics-grid"></div>
+      <div class="findings-box">
+        <h2>Detected Billing Hazard Breakdown</h2>
+        <ul class="findings-list" id="findings-list"></ul>
+      </div>
+
+      <div class="card-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+          <span style="font-size:13px;font-family:ui-monospace,Menlo,monospace;color:#C5ED70">SHAREABLE BILL HEALTH CHECK CARD (1200×630 PNG · NO PROMPTS OR PATHS)</span>
+        </div>
+        <canvas id="share-canvas" width="1200" height="630" aria-label="Verovo Bill Health Check summary card"></canvas>
+        <div class="card-actions">
+          <button type="button" class="c-btn phosphor" id="dl-card">Download PNG Card</button>
+          <button type="button" class="c-btn ghost-dark" id="copy-summary">Copy X / Reddit Summary</button>
+          <a class="c-btn ghost-dark" href="/ovo/benchmark/en.html">See 110+ Tool Accuracy Benchmark →</a>
+          <a class="c-btn ghost-dark" href="https://github.com/roy-tong/Verovo">⭐ Star Verovo on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy">
+      <strong>Privacy &amp; evidence boundary:</strong> Zero network requests after page load — turn off Wi-Fi and drop your files to verify. Reference USD rates cover common Anthropic/OpenAI models; unknown models and missing-usage rows stay <code>UNPROVEN</code> instead of becoming <code>$0.00</code>. For full local CLI scanning across directories, run <code>pipx install verovo &amp;&amp; verovo sources --check</code>.
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<footer><div class="frame foot"><a class="brand" href="/ovo/en.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/en/academic/">Research ↗</a> <a href="/ovo/askovo/en.html">Askovo</a> <a href="/ovo/growovo/en.html">Growovo</a> <a href="/ovo/verovo/en.html">Verovo</a> <a href="/ovo/folovo/en.html">Folovo</a> <a href="/ovo/vidovo/en.html">Vidovo</a> <a href="/ovo/ovo-lab/en.html">ovo-lab</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
+
+<script src="/ovo/assets/bill-checkup.js"></script>
+<script>
+(function () {
+  "use strict";
+  var engine = window.VerovoBillCheckup;
+  var drop = document.getElementById("drop");
+  var filesIn = document.getElementById("files");
+  var pasteBox = document.getElementById("paste-box");
+  var rawIn = document.getElementById("raw-input");
+  var resultSec = document.getElementById("result");
+  var metricsGrid = document.getElementById("metrics-grid");
+  var findingsList = document.getElementById("findings-list");
+  var canvas = document.getElementById("share-canvas");
+  var toastEl = document.getElementById("toast");
+  var lastStats = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toastEl.hidden = true; }, 2400);
+  }
+
+  function renderStats(stats) {
+    lastStats = stats;
+    resultSec.hidden = false;
+
+    var ratioClass = stats.inflationRatio > 1.05 ? "alert" : "ok";
+    var dupes = stats.findings.multiblockDupes + stats.findings.codexReemits;
+    var cacheTraps = stats.findings.cache1hMismatchRows + stats.findings.openaiInclusiveTrapRows;
+
+    metricsGrid.innerHTML =
+      "<div class='metric " + ratioClass + "'><div class='k'>NAIVE / RECONCILED RATIO</div><div class='v'>" + stats.inflationRatio.toFixed(2) + "x</div><div class='n'>" + engine.fmtInt(stats.naiveTokens) + " → " + engine.fmtInt(stats.reconciledTokens) + " tokens</div></div>" +
+      "<div class='metric " + (dupes > 0 ? "alert" : "ok") + "'><div class='k'>DUPLICATE / RE-EMIT ROWS</div><div class='v'>" + dupes + "</div><div class='n'>" + stats.findings.multiblockDupes + " multi-block · " + stats.findings.codexReemits + " Codex re-emit</div></div>" +
+      "<div class='metric " + (cacheTraps > 0 ? "alert" : "ok") + "'><div class='k'>CACHE PRICING TRAPS</div><div class='v'>" + cacheTraps + "</div><div class='n'>" + stats.findings.cache1hMismatchRows + " 1h-TTL · " + stats.findings.openaiInclusiveTrapRows + " OpenAI inclusive</div></div>" +
+      "<div class='metric'><div class='k'>UNPROVEN ROWS (≠ $0)</div><div class='v'>" + stats.unprovenEvents + "</div><div class='n'>" + stats.findings.missingUsageSpans + " missing usage · " + stats.findings.unknownModelRows + " unknown price</div></div>";
+
+    var rows = [
+      ["Multi-block message.id re-summation (2x–5x)", stats.findings.multiblockDupes > 0 ? stats.findings.multiblockDupes + " duplicate blocks (" + engine.fmtInt(stats.findings.multiblockExtraTokens) + " inflated tokens)" : "0 detected"],
+      ["Codex byte-identical token_count re-emissions", stats.findings.codexReemits > 0 ? stats.findings.codexReemits + " re-emitted events (" + engine.fmtInt(stats.findings.codexExtraTokens) + " inflated tokens)" : "0 detected"],
+      ["Anthropic 1h prompt-cache writes (2.0x vs 1.25x)", stats.findings.cache1hMismatchRows > 0 ? stats.findings.cache1hMismatchRows + " rows (understated by " + engine.fmtUsd(stats.findings.cache1hUnderstatedUsd) + " if priced at 1.25x)" : "0 detected"],
+      ["OpenAI inclusive cached_tokens double-charge", stats.findings.openaiInclusiveTrapRows > 0 ? stats.findings.openaiInclusiveTrapRows + " rows (overcharged by " + engine.fmtUsd(stats.findings.openaiDoubleChargeUsd) + " if added on top)" : "0 detected"],
+      ["Missing / aborted span usage (kept UNPROVEN)", stats.findings.missingUsageSpans > 0 ? stats.findings.missingUsageSpans + " spans without usage (never coerced to $0.00)" : "0 detected"],
+      ["Reference cost (priced events only)", "Naive " + engine.fmtUsd(stats.naiveCostUsd) + " → Verovo reconciled " + engine.fmtUsd(stats.reconciledCostUsd)]
+    ];
+
+    findingsList.innerHTML = rows.map(function (r) {
+      return "<li><span><strong>" + r[0] + "</strong></span><span style='font-family:ui-monospace,Menlo,monospace;font-size:13px'>" + r[1] + "</span></li>";
+    }).join("");
+
+    engine.drawShareCard(canvas, stats, "en");
+  }
+
+  function runTexts(texts) {
+    renderStats(engine.analyzeLogs(texts));
+  }
+
+  document.getElementById("s-claude").addEventListener("click", function () { runTexts([engine.SAMPLES.claude]); });
+  document.getElementById("s-codex").addEventListener("click", function () { runTexts([engine.SAMPLES.codex]); });
+  document.getElementById("s-clean").addEventListener("click", function () { runTexts([engine.SAMPLES.clean]); });
+
+  document.getElementById("paste-toggle").addEventListener("click", function () {
+    pasteBox.hidden = !pasteBox.hidden;
+  });
+  document.getElementById("run-paste").addEventListener("click", function () {
+    runTexts([rawIn.value]);
+  });
+
+  function readFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    Promise.all(files.map(function (f) { return f.text(); })).then(runTexts);
+  }
+
+  filesIn.addEventListener("change", function () { readFiles(filesIn.files); });
+  drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", function () { drop.classList.remove("over"); });
+  drop.addEventListener("drop", function (e) {
+    e.preventDefault();
+    drop.classList.remove("over");
+    readFiles(e.dataTransfer.files);
+  });
+
+  document.getElementById("dl-card").addEventListener("click", function () {
+    if (!lastStats) return;
+    var a = document.createElement("a");
+    a.download = "verovo-bill-checkup.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+    showToast("Downloaded verovo-bill-checkup.png");
+  });
+
+  document.getElementById("copy-summary").addEventListener("click", function () {
+    if (!lastStats) return;
+    var text = engine.buildShareText(lastStats, "en");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast("Copied summary text to clipboard"); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("Copied summary text"); } catch (_e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Auto-run Claude sample on initial load so visitors see value within 3 seconds
+  runTexts([engine.SAMPLES.claude]);
+})();
+</script>
+</body>
+</html>
