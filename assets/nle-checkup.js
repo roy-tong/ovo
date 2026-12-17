@@ -395,7 +395,7 @@
       content: JSON.stringify({
         fps: 30,
         canvas_config: { width: 1920, height: 1080, fps: 30 },
-        metadata: { generator: "vidovo-uep-1.14.0", projection: "equirectangular_reframe_360" },
+        metadata: { generator: "vidovo-uep-1.23.0", projection: "equirectangular_reframe_360" },
         materials: {
           videos: [
             { id: "v1", path: "media/cut1_highway_pov.mp4", fps: 30 },

@@ -9,32 +9,32 @@
       "demo": "askovo demo"
     },
     "growovo": {
-      "stable": "1.19.0",
+      "stable": "1.20.0",
       "package": "growovo",
       "command": "mkt",
       "demo": "mkt demo"
     },
     "verovo": {
-      "stable": "1.13.0",
+      "stable": "1.14.0",
       "package": "verovo",
       "command": "verovo",
       "demo": "verovo review --sample"
     },
     "folovo": {
-      "preview": "1.5.0",
+      "preview": "1.5.2",
       "package": "folovo",
       "command": "folovo",
       "demo": "folovo --version"
     },
     "vidovo": {
-      "preview": "1.14.0",
+      "preview": "1.23.0",
       "package": "vidovo",
       "command": "vidovo",
       "demo": "vidovo version"
     }
   },
   "shared_runtime": {
-    "stable": "1.5.0",
+    "stable": "1.6.0",
     "package": "ovo-lab",
     "command": "ovo-lab"
   }

@@ -260,18 +260,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/folovo/1.5.0/json",
+          "url": "https://pypi.org/pypi/folovo/1.5.2/json",
           "verified": false,
-          "version": "1.5.0"
+          "version": "1.5.2"
         }
       ],
       "runtime_min_version": "1.4.0",
       "skill": {
         "path": "Folovo/skills/folovo/SKILL.md",
         "sha256": "d7f059dd2ed1a49bde6a629db9caa69556caf8bb26392dbac82144bfdff720ae",
-        "version": "1.5.0"
+        "version": "1.5.2"
       },
-      "skill_version": "1.5.0",
+      "skill_version": "1.5.2",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -362,7 +362,7 @@
         "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "1.5.0"
+      "version": "1.5.2"
     },
     "growovo": {
       "capability_status": "stable",
@@ -437,18 +437,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/growovo/1.19.0/json",
+          "url": "https://pypi.org/pypi/growovo/1.20.0/json",
           "verified": false,
-          "version": "1.19.0"
+          "version": "1.20.0"
         }
       ],
       "runtime_min_version": "1.1.6",
       "skill": {
         "path": "Growovo/代码仓库/Growovo/skills/growovo-gtm/SKILL.md",
         "sha256": "356d8346f196826d7cfd7a2fd59d24287aeb3ed1542aab5d0efede9f61f7f881",
-        "version": "1.19.0"
+        "version": "1.20.0"
       },
-      "skill_version": "1.19.0",
+      "skill_version": "1.20.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -539,7 +539,7 @@
         "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "1.19.0"
+      "version": "1.20.0"
     },
     "verovo": {
       "capability_status": "stable",
@@ -609,324 +609,15 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/verovo/1.13.0/json",
-          "verified": false,
-          "version": "1.13.0"
-        }
-      ],
-      "runtime_min_version": "1.1.1",
-      "skill": {
-        "path": "Verovo/代码仓库/skills/verovo/SKILL.md",
-        "sha256": "c5019c7004a6a5197d265d8b47683b690fb5e6385dd7b45b990e2cdf8f9eabad",
-        "version": "1.13.0"
-      },
-      "skill_version": "1.13.0",
-      "supported_hosts": {
-        "adapters": {
-          "claude_code": {
-            "evidence": [],
-            "identity_strength": "declared",
-            "status": "declared",
-            "transports": {
-              "cli": "supported_path",
-              "mcp_http": "unverified",
-              "mcp_stdio": "supported_path",
-              "mobile_http": "not_applicable"
-            },
-            "verified": false
-          },
-          "codex": {
-            "evidence": [],
-            "identity_strength": "declared",
-            "status": "declared",
-            "transports": {
-              "cli": "supported_path",
-              "mcp_http": "unverified",
-              "mcp_stdio": "supported_path",
-              "mobile_http": "not_applicable"
-            },
-            "verified": false
-          },
-          "direct_cli": {
-            "evidence": [],
-            "identity_strength": "declared",
-            "status": "not_supported",
-            "transports": {
-              "cli": "native",
-              "mcp_http": "not_applicable",
-              "mcp_stdio": "not_applicable",
-              "mobile_http": "not_applicable"
-            },
-            "verified": false
-          },
-          "kimi_code": {
-            "evidence": [],
-            "identity_strength": "declared",
-            "status": "declared",
-            "transports": {
-              "cli": "supported_path",
-              "mcp_http": "unverified",
-              "mcp_stdio": "supported_path",
-              "mobile_http": "not_applicable"
-            },
-            "verified": false
-          },
-          "manual": {
-            "evidence": [],
-            "identity_strength": "unknown",
-            "status": "not_supported",
-            "transports": {
-              "cli": "not_applicable",
-              "mcp_http": "not_applicable",
-              "mcp_stdio": "not_applicable",
-              "mobile_http": "not_applicable"
-            },
-            "verified": false
-          },
-          "personal_ai": {
-            "evidence": [],
-            "identity_strength": "unknown",
-            "status": "declared",
-            "transports": {
-              "cli": "not_required",
-              "mcp_http": "target",
-              "mcp_stdio": "host_dependent",
-              "mobile_http": "target"
-            },
-            "verified": false
-          },
-          "workbuddy": {
-            "evidence": [],
-            "identity_strength": "declared",
-            "status": "declared",
-            "transports": {
-              "cli": "unverified",
-              "mcp_http": "unverified",
-              "mcp_stdio": "unverified",
-              "mobile_http": "not_applicable"
-            },
-            "verified": false
-          }
-        },
-        "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
-        "verified": false
-      },
-      "version": "1.13.0"
-    },
-    "vidovo": {
-      "capability_status": "preview",
-      "cli_entrypoint": "vidovo",
-      "console_scripts": [
-        {
-          "name": "360agent",
-          "target": "agent360.cli:app"
-        },
-        {
-          "name": "vidovo",
-          "target": "agent360.cli:app"
-        }
-      ],
-      "contract_versions": {
-        "ovo.delegated-task/1": "schema",
-        "ovo.proof/1": "schema",
-        "ovo.result-receipt/1": "schema",
-        "ovo.service-capability/1": "schema",
-        "ovo.storyboard-handoff/1": "schema",
-        "ovo.task-contract/1": "schema",
-        "ovo.task-result/1": "schema"
-      },
-      "mcp_default_profile": "task",
-      "mcp_full_tool_count": 43,
-      "mcp_tool_count": 43,
-      "mcp_tools": [
-        {
-          "description": "",
-          "name": "inspect_media"
-        },
-        {
-          "description": "Detect authoritative ProjectionDescriptorV2 (L0-L4 evidence, conflict detection, optional override).",
-          "name": "detect_media_projection"
-        },
-        {
-          "description": "Run the independent six-layer Planar Highlight Engine (P1-P6) on a flat video.",
-          "name": "discover_planar_highlights"
-        },
-        {
-          "description": "",
-          "name": "submit_edit_job"
-        },
-        {
-          "description": "",
-          "name": "submit_discovery_job"
-        },
-        {
-          "description": "",
-          "name": "get_job"
-        },
-        {
-          "description": "Read-only check of an interrupted job: resume, repair, wait or blocked.",
-          "name": "check_job_recovery"
-        },
-        {
-          "description": "Resume, mark repair-ready or block an interrupted job after a recovery check.",
-          "name": "recover_job"
-        },
-        {
-          "description": "",
-          "name": "cancel_job"
-        },
-        {
-          "description": "",
-          "name": "get_artifact"
-        },
-        {
-          "description": "",
-          "name": "review_candidates"
-        },
-        {
-          "description": "Re-render failed shots from the current checkpoint or force selected IDs in a new version.",
-          "name": "repair_shots"
-        },
-        {
-          "description": "",
-          "name": "learn_camera_preference"
-        },
-        {
-          "description": "",
-          "name": "plan_shots"
-        },
-        {
-          "description": "",
-          "name": "review_shot_plans"
-        },
-        {
-          "description": "",
-          "name": "render_selected_shots"
-        },
-        {
-          "description": "",
-          "name": "readback_project"
-        },
-        {
-          "description": "",
-          "name": "reframe_shot"
-        },
-        {
-          "description": "Fingerprint and classify a project file or directory; optionally run multi-level media relink.",
-          "name": "inspect_project"
-        },
-        {
-          "description": "Parse a project into the canonical UEP project model.",
-          "name": "analyze_project"
-        },
-        {
-          "description": "Return the adapter and feature capability matrix.",
-          "name": "get_project_capabilities"
-        },
-        {
-          "description": "Translate a project into a target application project (or preview/resolve conflicts when plan_only=True).",
-          "name": "convert_project"
-        },
-        {
-          "description": "Validate a translated project against its source with explicit evidence.",
-          "name": "validate_translation"
-        },
-        {
-          "description": "Read back host edits as a structural diff, or run three-way merge when ours_path is supplied.",
-          "name": "readback_interop_project"
-        },
-        {
-          "description": "Structural diff between two projects (or L1 REA file diff when mode='rea').",
-          "name": "diff_projects"
-        },
-        {
-          "description": "Read a translation receipt from a package directory or JSON file.",
-          "name": "get_translation_receipt"
-        },
-        {
-          "description": "Submit a durable project conversion job into the unified JobService runtime.",
-          "name": "submit_project_conversion"
-        },
-        {
-          "description": "",
-          "name": "get_project_conversion"
-        },
-        {
-          "description": "",
-          "name": "cancel_project_conversion"
-        },
-        {
-          "description": "",
-          "name": "recover_project_conversion"
-        },
-        {
-          "description": "",
-          "name": "list_project_conversions"
-        },
-        {
-          "description": "",
-          "name": "get_project_conversion_receipt"
-        },
-        {
-          "description": "Business-level discovery: same receipt contract as the CLI.",
-          "name": "discover_highlights"
-        },
-        {
-          "description": "Record selection decisions and a durable review sidecar.",
-          "name": "review_highlights"
-        },
-        {
-          "description": "Apply event-boundary, viewpoint or selection corrections.",
-          "name": "correct_highlights"
-        },
-        {
-          "description": "Return ranked viewpoint candidates for planned events.",
-          "name": "plan_highlight_viewpoints"
-        },
-        {
-          "description": "Choose the best planned shot for one highlight, with alternatives.",
-          "name": "direct_highlight_shot"
-        },
-        {
-          "description": "Re-plan the cut sequence from the current selections.",
-          "name": "build_highlight_sequence"
-        },
-        {
-          "description": "Summarise job artifacts without claiming editorial acceptance.",
-          "name": "review_job_output"
-        },
-        {
-          "description": "",
-          "name": "get_preferences"
-        },
-        {
-          "description": "",
-          "name": "set_preferences"
-        },
-        {
-          "description": "",
-          "name": "set_task_preferences"
-        },
-        {
-          "description": "",
-          "name": "record_user_confirmation"
-        }
-      ],
-      "package": "vidovo",
-      "release_channel": "preview",
-      "release_evidence": [
-        {
-          "kind": "pypi",
-          "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/vidovo/1.14.0/json",
+          "url": "https://pypi.org/pypi/verovo/1.14.0/json",
           "verified": false,
           "version": "1.14.0"
         }
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
-        "path": "Vidovo/360-agent/src/agent360/resources/360-editing/SKILL.md",
-        "sha256": "96b0e5024a297afcefee53ff36e7654398563b9c30fef98951ce4bfde5461d92",
+        "path": "Verovo/代码仓库/skills/verovo/SKILL.md",
+        "sha256": "c5019c7004a6a5197d265d8b47683b690fb5e6385dd7b45b990e2cdf8f9eabad",
         "version": "1.14.0"
       },
       "skill_version": "1.14.0",
@@ -1021,12 +712,197 @@
         "verified": false
       },
       "version": "1.14.0"
+    },
+    "vidovo": {
+      "capability_status": "preview",
+      "cli_entrypoint": "vidovo",
+      "console_scripts": [
+        {
+          "name": "360agent",
+          "target": "agent360.cli:app"
+        },
+        {
+          "name": "vidovo",
+          "target": "agent360.cli:app"
+        }
+      ],
+      "contract_versions": {
+        "ovo.delegated-task/1": "schema",
+        "ovo.proof/1": "schema",
+        "ovo.result-receipt/1": "schema",
+        "ovo.service-capability/1": "schema",
+        "ovo.storyboard-handoff/1": "schema",
+        "ovo.task-contract/1": "schema",
+        "ovo.task-result/1": "schema"
+      },
+      "mcp_default_profile": "task",
+      "mcp_full_tool_count": 48,
+      "mcp_tool_count": 12,
+      "mcp_tools": [
+        {
+          "description": "",
+          "name": "inspect_media"
+        },
+        {
+          "description": "",
+          "name": "submit_edit_job"
+        },
+        {
+          "description": "",
+          "name": "get_job"
+        },
+        {
+          "description": "Resume, mark repair-ready or block an interrupted job after a recovery check.",
+          "name": "recover_job"
+        },
+        {
+          "description": "",
+          "name": "cancel_job"
+        },
+        {
+          "description": "Translate a project into a target application project (or preview/resolve conflicts when plan_only=True).",
+          "name": "convert_project"
+        },
+        {
+          "description": "Validate a translated project against its source with explicit evidence.",
+          "name": "validate_translation"
+        },
+        {
+          "description": "Business-level discovery: same receipt contract as the CLI.",
+          "name": "discover_highlights"
+        },
+        {
+          "description": "Record selection decisions and a durable review sidecar.",
+          "name": "review_highlights"
+        },
+        {
+          "description": "",
+          "name": "set_task_preferences"
+        },
+        {
+          "description": "",
+          "name": "record_user_confirmation"
+        },
+        {
+          "description": "AG-001: Unified semantic natural-language revision, multi-turn version undo/restore & incremental diff.",
+          "name": "revise_task"
+        }
+      ],
+      "package": "vidovo",
+      "release_channel": "preview",
+      "release_evidence": [
+        {
+          "kind": "pypi",
+          "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
+          "url": "https://pypi.org/pypi/vidovo/1.23.0/json",
+          "verified": false,
+          "version": "1.23.0"
+        }
+      ],
+      "runtime_min_version": "1.1.1",
+      "skill": {
+        "path": "Vidovo/360-agent/src/agent360/resources/360-editing/SKILL.md",
+        "sha256": "96b0e5024a297afcefee53ff36e7654398563b9c30fef98951ce4bfde5461d92",
+        "version": "1.23.0"
+      },
+      "skill_version": "1.23.0",
+      "supported_hosts": {
+        "adapters": {
+          "claude_code": {
+            "evidence": [],
+            "identity_strength": "declared",
+            "status": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "codex": {
+            "evidence": [],
+            "identity_strength": "declared",
+            "status": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "direct_cli": {
+            "evidence": [],
+            "identity_strength": "declared",
+            "status": "not_supported",
+            "transports": {
+              "cli": "native",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "kimi_code": {
+            "evidence": [],
+            "identity_strength": "declared",
+            "status": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "manual": {
+            "evidence": [],
+            "identity_strength": "unknown",
+            "status": "not_supported",
+            "transports": {
+              "cli": "not_applicable",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "personal_ai": {
+            "evidence": [],
+            "identity_strength": "unknown",
+            "status": "declared",
+            "transports": {
+              "cli": "not_required",
+              "mcp_http": "target",
+              "mcp_stdio": "host_dependent",
+              "mobile_http": "target"
+            },
+            "verified": false
+          },
+          "workbuddy": {
+            "evidence": [],
+            "identity_strength": "declared",
+            "status": "declared",
+            "transports": {
+              "cli": "unverified",
+              "mcp_http": "unverified",
+              "mcp_stdio": "unverified",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          }
+        },
+        "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
+        "verified": false
+      },
+      "version": "1.23.0"
     }
   },
   "schema_version": "1",
   "shared_runtime": {
     "package": "ovo-lab",
-    "source_version": "1.5.0"
+    "source_version": "1.6.0"
   },
   "source_versions": "website/versions.json"
 }
