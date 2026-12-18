@@ -1,40 +1,48 @@
 {
   "schema": "ovo.release-channels/1",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-17",
   "products": {
     "askovo": {
-      "stable": "2.40.0",
+      "stable": "2.40.1",
       "package": "askovo",
       "command": "askovo",
       "demo": "askovo demo"
     },
     "growovo": {
-      "stable": "1.20.0",
+      "stable": "1.20.1",
       "package": "growovo",
       "command": "mkt",
       "demo": "mkt demo"
     },
     "verovo": {
-      "stable": "1.14.0",
+      "stable": "1.14.1",
       "package": "verovo",
       "command": "verovo",
       "demo": "verovo review --sample"
     },
     "folovo": {
-      "preview": "1.5.2",
+      "preview": "1.5.3",
       "package": "folovo",
       "command": "folovo",
       "demo": "folovo --version"
     },
     "vidovo": {
-      "preview": "1.23.0",
+      "preview": "1.23.1",
       "package": "vidovo",
       "command": "vidovo",
       "demo": "vidovo version"
+    },
+    "resovo": {
+      "preview": "1.3.2",
+      "package": "resovo",
+      "command": "resovo",
+      "demo": "resovo --version",
+      "install": "pip install git+https://github.com/roy-tong/Resovo.git@v1.3.1",
+      "distribution": "github_release"
     }
   },
   "shared_runtime": {
-    "stable": "1.6.0",
+    "stable": "1.7.0",
     "package": "ovo-lab",
     "command": "ovo-lab"
   }

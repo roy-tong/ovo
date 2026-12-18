@@ -1,6 +1,6 @@
 {
   "schema": "ovo.capability-manifest/1",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-17",
   "release_source": "https://roy-tong.github.io/ovo/versions.json",
   "positioning": "AI-native professional services. Beyond Assistance. Deliver Outcomes.",
   "about": {
@@ -24,7 +24,7 @@
         "research watches"
       ],
       "installation": {
-        "stable": "pipx install askovo==2.40.0"
+        "stable": "pipx install askovo==2.40.1"
       },
       "prerequisites": [
         "a consequential decision",
@@ -64,7 +64,7 @@
         "lifecycle follow-up"
       ],
       "installation": {
-        "stable": "pipx install growovo==1.20.0"
+        "stable": "pipx install growovo==1.20.1"
       },
       "prerequisites": [
         "a real repository",
@@ -105,7 +105,7 @@
         "local task and billing registry resolution"
       ],
       "installation": {
-        "stable": "pipx install verovo==1.14.0"
+        "stable": "pipx install verovo==1.14.1"
       },
       "prerequisites": [
         "accessible local agent logs or supplier records",
@@ -149,7 +149,7 @@
         "local-first project workspace"
       ],
       "installation": {
-        "preview": "pipx install folovo==1.5.2"
+        "preview": "pipx install folovo==1.5.3"
       },
       "prerequisites": [
         "Python 3.9+",
@@ -470,8 +470,8 @@
         "public-redacted acceptance view"
       ],
       "installation": {
-        "stable": "pip install ovo-lab==1.6.0",
-        "preview": "pip install ovo-lab==1.6.0"
+        "stable": "pip install ovo-lab==1.7.0",
+        "preview": "pip install ovo-lab==1.7.0"
       },
       "prerequisites": [
         "one task with a completion claim",
@@ -509,7 +509,7 @@
         "job runtime, MCP and project-local Skill"
       ],
       "installation": {
-        "preview": "pipx install vidovo==1.23.0"
+        "preview": "pipx install vidovo==1.23.1"
       },
       "prerequisites": [
         "Python 3.10+",
@@ -567,6 +567,49 @@
         }
       },
       "boundary": "A rendered MP4 or generated UEP/NLE project is not editorial acceptance, host verification or commercial distribution permission."
+    },
+    "resovo": {
+      "user_intents": [
+        "continue a research project across sessions",
+        "challenge whether an idea is genuinely novel",
+        "check whether a new version made scientific progress",
+        "record execution receipts and human judgments"
+      ],
+      "capabilities": [
+        "typed 7-primitive research graph with immutable checkpoints",
+        "boundary-aware research memory and cross-session handoff",
+        "typed dependency invalidation on edits",
+        "L2 execution receipts and graded release gates",
+        "novelty dossier, progress report and portfolio economics",
+        "scientific fact pack export for downstream tools"
+      ],
+      "installation": {
+        "preview": "pip install git+https://github.com/roy-tong/Resovo.git@v1.3.1"
+      },
+      "prerequisites": [
+        "Python 3.9+",
+        "a host agent (Codex, Claude Code or any MCP/CLI agent)",
+        "a local research workspace; nothing is uploaded"
+      ],
+      "first_task": "resovo --version && resovo import ./my-paper-repo --project paper-1",
+      "expected_output": [
+        "typed research graph and checkpoints",
+        "sync diff with invalidation",
+        "graded gate report",
+        "optional fact pack"
+      ],
+      "evidence": "Execution receipts, judgments and checkpoints stay local and rebuildable. Gate passes never substitute for human peer review.",
+      "limitations": [
+        "founder self-use track; multi-rater L2/L3 validation ongoing",
+        "not published on PyPI; install from the tagged GitHub release",
+        "no primary-source literature check is fabricated; uncaptured history stays UNCAPTURED_LEGACY"
+      ],
+      "status": {
+        "lifecycle": "founder_self_use",
+        "pypi": "not_published",
+        "multi_rater_validation": "ongoing"
+      },
+      "boundary": "A gate pass or fact pack is a research-integrity artifact, not peer review or scientific truth."
     }
   }
 }

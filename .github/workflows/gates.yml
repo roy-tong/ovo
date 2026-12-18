@@ -30,3 +30,20 @@ jobs:
       - name: 公开范围、站内链接与 Folovo 结构引用
         working-directory: website
         run: python3 assets/check_public.py . ../Folovo
+      # 发布顺序守卫：官网可以先展示已发布的产品新版本，但不能声称尚未发布的版本。
+      # 2026-12-17 Family CI 失败正是因为 versions.json 先于产品 Release 更新。
+      - name: 官网不得声称尚未发布的产品版本
+        uses: actions/checkout@v4
+        with:
+          repository: roy-tong/ovo-lab
+          ref: main
+          path: ovo-lab
+      - name: 版本声明不早于产品 Release
+        working-directory: website
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 ../ovo-lab/scripts/check_release_sync.py \
+            --website . \
+            --config ../ovo-lab/contracts/family-checkout.json \
+            --tag-source github --drift ahead --local-setup "" --json

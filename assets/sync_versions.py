@@ -15,6 +15,7 @@ REPO_NAMES = {
     "verovo": "Verovo",
     "folovo": "Folovo",
     "vidovo": "Vidovo",
+    "resovo": "Resovo",
     "ovo-lab": "ovo-lab",
 }
 
@@ -48,7 +49,11 @@ def replace_inline(text, tag, replacement):
 
 def install_block(product, channel, html=False):
     version = product[channel]
-    if product.get("demo"):
+    # Products distributed outside PyPI (e.g. GitHub Releases only) carry an
+    # explicit install command; a pipx line would point at a missing project.
+    if product.get("install"):
+        command = product["install"]
+    elif product.get("demo"):
         command = "pipx install %s==%s\n%s" % (product["package"], version, product["demo"])
     else:
         command = "pip install %s==%s" % (product["package"], version)
@@ -127,7 +132,8 @@ def render_manifest(text, products, shared_runtime=None):
     for name, product in products.items():
         record = document["products"][name]
         installation = {
-            channel: "pipx install %s==%s" % (product["package"], product[channel])
+            channel: product["install"] if product.get("install")
+            else "pipx install %s==%s" % (product["package"], product[channel])
             for channel in ("stable", "preview") if channel in product
         }
         if record.get("installation") != installation:
