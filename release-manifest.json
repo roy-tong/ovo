@@ -1080,7 +1080,7 @@
   "schema_version": "1",
   "shared_runtime": {
     "package": "ovo-lab",
-    "source_version": "1.7.0"
+    "source_version": "1.6.0"
   },
   "source_versions": "website/versions.json"
 }

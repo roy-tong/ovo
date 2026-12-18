@@ -42,7 +42,7 @@
     }
   },
   "shared_runtime": {
-    "stable": "1.7.0",
+    "stable": "1.6.0",
     "package": "ovo-lab",
     "command": "ovo-lab"
   }
