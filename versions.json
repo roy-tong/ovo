@@ -21,7 +21,7 @@
       "demo": "verovo review --sample"
     },
     "folovo": {
-      "preview": "1.6.1",
+      "preview": "1.6.3",
       "package": "folovo",
       "command": "folovo",
       "demo": "folovo --version"
@@ -42,7 +42,7 @@
     }
   },
   "shared_runtime": {
-    "stable": "1.8.1",
+    "stable": "1.8.3",
     "package": "ovo-lab",
     "command": "ovo-lab"
   }
