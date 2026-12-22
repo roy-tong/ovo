@@ -260,18 +260,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/folovo/1.5.3/json",
+          "url": "https://pypi.org/pypi/folovo/1.6.0/json",
           "verified": false,
-          "version": "1.5.3"
+          "version": "1.6.0"
         }
       ],
-      "runtime_min_version": "1.4.0",
+      "runtime_min_version": "1.8.0",
       "skill": {
         "path": "Folovo/skills/folovo/SKILL.md",
-        "sha256": "d7f059dd2ed1a49bde6a629db9caa69556caf8bb26392dbac82144bfdff720ae",
-        "version": "1.5.3"
+        "sha256": "663aceb3e794bb46a5b6ed04f5a434b95f14fb059b1ec7cfc86549a3b541b938",
+        "version": "1.6.0"
       },
-      "skill_version": "1.5.3",
+      "skill_version": "1.6.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -362,7 +362,7 @@
         "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "1.5.3"
+      "version": "1.6.0"
     },
     "growovo": {
       "capability_status": "stable",
@@ -972,18 +972,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/vidovo/1.23.1/json",
+          "url": "https://pypi.org/pypi/vidovo/1.25.0/json",
           "verified": false,
-          "version": "1.23.1"
+          "version": "1.25.0"
         }
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Vidovo/360-agent/src/agent360/resources/360-editing/SKILL.md",
-        "sha256": "96b0e5024a297afcefee53ff36e7654398563b9c30fef98951ce4bfde5461d92",
-        "version": "1.23.1"
+        "sha256": "58fd8a657e0f680e01be8f2e257156020922f6f5d2d0639752152524c90f0c7c",
+        "version": "1.25.0"
       },
-      "skill_version": "1.23.1",
+      "skill_version": "1.25.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -1074,13 +1074,13 @@
         "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "1.23.1"
+      "version": "1.25.0"
     }
   },
   "schema_version": "1",
   "shared_runtime": {
     "package": "ovo-lab",
-    "source_version": "1.7.0"
+    "source_version": "1.8.0"
   },
   "source_versions": "website/versions.json"
 }
