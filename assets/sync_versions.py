@@ -47,16 +47,27 @@ def replace_inline(text, tag, replacement):
     return pattern.sub(lambda match: match.group(1) + replacement + match.group(3), text)
 
 
+def install_command(product, version, *, prefer_pipx=False):
+    if product.get("distribution") == "github_release":
+        repository = str(product.get("repository") or "").strip()
+        if not repository:
+            raise ValueError("github_release product requires repository")
+        return "pip install git+%s@v%s" % (repository, version)
+    if product.get("install"):
+        return product["install"]
+    return "%s install %s==%s" % ("pipx" if prefer_pipx else "pip", product["package"], version)
+
+
 def install_block(product, channel, html=False):
     version = product[channel]
-    # Products distributed outside PyPI (e.g. GitHub Releases only) carry an
-    # explicit install command; a pipx line would point at a missing project.
-    if product.get("install"):
-        command = product["install"]
+    if product.get("install") or product.get("distribution") == "github_release":
+        command = install_command(product, version)
+        if product.get("demo"):
+            command += "\n" + product["demo"]
     elif product.get("demo"):
         command = "pipx install %s==%s\n%s" % (product["package"], version, product["demo"])
     else:
-        command = "pip install %s==%s" % (product["package"], version)
+        command = install_command(product, version)
     return "<pre><code>%s</code></pre>" % command if html else command
 
 
@@ -132,8 +143,7 @@ def render_manifest(text, products, shared_runtime=None):
     for name, product in products.items():
         record = document["products"][name]
         installation = {
-            channel: product["install"] if product.get("install")
-            else "pipx install %s==%s" % (product["package"], product[channel])
+            channel: install_command(product, product[channel], prefer_pipx=True)
             for channel in ("stable", "preview") if channel in product
         }
         if record.get("installation") != installation:
