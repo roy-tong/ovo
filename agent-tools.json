@@ -24,7 +24,7 @@
         "research watches"
       ],
       "installation": {
-        "stable": "pipx install askovo==2.40.1"
+        "stable": "pipx install askovo==2.40.2"
       },
       "prerequisites": [
         "a consequential decision",
@@ -64,7 +64,7 @@
         "lifecycle follow-up"
       ],
       "installation": {
-        "stable": "pipx install growovo==1.20.1"
+        "stable": "pipx install growovo==1.20.2"
       },
       "prerequisites": [
         "a real repository",
@@ -105,7 +105,7 @@
         "local task and billing registry resolution"
       ],
       "installation": {
-        "stable": "pipx install verovo==1.14.1"
+        "stable": "pipx install verovo==1.14.2"
       },
       "prerequisites": [
         "accessible local agent logs or supplier records",
@@ -149,7 +149,7 @@
         "local-first project workspace"
       ],
       "installation": {
-        "preview": "pipx install folovo==1.6.3"
+        "preview": "pipx install folovo==1.6.4"
       },
       "prerequisites": [
         "Python 3.9+",
@@ -470,8 +470,8 @@
         "public-redacted acceptance view"
       ],
       "installation": {
-        "stable": "pip install ovo-lab==1.8.3",
-        "preview": "pip install ovo-lab==1.8.3"
+        "stable": "pip install ovo-lab==1.8.4",
+        "preview": "pip install ovo-lab==1.8.4"
       },
       "prerequisites": [
         "one task with a completion claim",
@@ -509,7 +509,7 @@
         "job runtime, MCP and project-local Skill"
       ],
       "installation": {
-        "preview": "pipx install vidovo==1.25.0"
+        "preview": "pipx install vidovo==1.25.1"
       },
       "prerequisites": [
         "Python 3.10+",
@@ -584,7 +584,7 @@
         "scientific fact pack export for downstream tools"
       ],
       "installation": {
-        "preview": "pip install git+https://github.com/roy-tong/Resovo.git@v1.3.1"
+        "preview": "pip install git+https://github.com/roy-tong/Resovo.git@v1.3.3"
       },
       "prerequisites": [
         "Python 3.9+",
