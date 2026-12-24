@@ -39,6 +39,14 @@
       "demo": "resovo --version",
       "repository": "https://github.com/roy-tong/Resovo.git",
       "distribution": "github_release"
+    },
+    "adovo": {
+      "preview": "2.0.1",
+      "package": "adovo",
+      "command": "adovo",
+      "demo": "adovo pilot demo",
+      "repository": "https://github.com/roy-tong/Adovo.git",
+      "distribution": "github_release"
     }
   },
   "shared_runtime": {

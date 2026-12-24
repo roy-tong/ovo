@@ -16,6 +16,7 @@ REPO_NAMES = {
     "folovo": "Folovo",
     "vidovo": "Vidovo",
     "resovo": "Resovo",
+    "adovo": "Adovo",
     "ovo-lab": "ovo-lab",
 }
 
@@ -177,7 +178,7 @@ def targets(args):
     managed version markers so no page drifts behind versions.json.
     """
     files = [(ROOT / "start.html", None), (ROOT / "en-start.html", None)]
-    for name in ("askovo", "growovo", "verovo", "folovo", "vidovo"):
+    for name in ("askovo", "growovo", "verovo", "folovo", "vidovo", "adovo"):
         for page in ("index.html", "en.html"):
             files.append((ROOT / name / page, name))
     for page in ("index.html", "en.html"):

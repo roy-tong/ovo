@@ -2,6 +2,182 @@
   "boundary": "每个产品的版本、渠道、包名、CLI、MCP 默认/全量工具数、Skill 哈希、共享层下限与合同版本来自源码和 versions.json；supported_hosts.adapters.status 是宿主级声明，能力级 not_supported 表示该能力不在场景 applicable_hosts 范围，不代表否定宿主；verified=false 表示未完成宿主验收；release_evidence.verified=false 表示未独立核验 PyPI/线上发布。",
   "generated_at": "deterministic: run script after version changes",
   "products": {
+    "adovo": {
+      "capability_status": "preview",
+      "cli_entrypoint": "adovo",
+      "console_scripts": [
+        {
+          "name": "adovo",
+          "target": "adovo.cli:main"
+        },
+        {
+          "name": "adovo-mcp",
+          "target": "adovo.mcp:main"
+        }
+      ],
+      "contract_versions": {
+        "ovo.capability-usage/1": "module",
+        "ovo.execution-usage/1": "module",
+        "ovo.proof/1": "schema",
+        "ovo.task-contract/1": "schema",
+        "ovo.task-result/1": "schema",
+        "ovo.task-state/1": "schema"
+      },
+      "mcp_default_profile": "task",
+      "mcp_full_tool_count": 12,
+      "mcp_tool_count": 10,
+      "mcp_tools": [
+        {
+          "description": "Read Adovo workspace lifecycle, family ovo.task-result/1 projection, and hash-chain integrity.",
+          "name": "adovo_status"
+        },
+        {
+          "description": "Return deterministic next step, OR dispatch v2.0 5-step boss pilot operations (status, submit, plan, guide, ingest, brief, override, memory, eval; MCP cannot se",
+          "name": "adovo_next"
+        },
+        {
+          "description": "Draft a capital & storefront Mandate and return the CLI sign-off command (MCP cannot self-sign).",
+          "name": "adovo_draft_mandate"
+        },
+        {
+          "description": "Run 4-dimension cross-border tracking & storefront bleed audit or live storefront URL probe.",
+          "name": "adovo_audit_signals"
+        },
+        {
+          "description": "Project scene/user/pain/need nodes read-only from Askovo product-reasoning.json with SHA-256 provenance.",
+          "name": "adovo_project_angles"
+        },
+        {
+          "description": "Read channel playbooks, build strategies, run capability/scenario/golden ops, or compile an ExperimentPlan IR.",
+          "name": "adovo_plan_experiment"
+        },
+        {
+          "description": "Verify storefront PDP/Lander SKU stockout, price match, policy compliance, and hero promise alignment.",
+          "name": "adovo_check_match"
+        },
+        {
+          "description": "Idempotently stage verified experiment arms as PAUSED drafts with independent readback verification.",
+          "name": "adovo_stage_paused"
+        },
+        {
+          "description": "Reconcile 3-tier ledgers or run outcomes, strategy learning, lead funnel, attribution, incrementality and marginal rebalance ops.",
+          "name": "adovo_reconcile"
+        },
+        {
+          "description": "Export family deliverables or run native packs, execution receipts, rights, connector smoke and L3 protocol ops.",
+          "name": "adovo_export_family"
+        }
+      ],
+      "package": "adovo",
+      "release_channel": "preview",
+      "release_evidence": [
+        {
+          "kind": "github_release",
+          "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
+          "url": "https://github.com/roy-tong/Adovo/releases/tag/v2.0.1",
+          "verified": false,
+          "version": "2.0.1"
+        }
+      ],
+      "runtime_min_version": "1.4.0",
+      "skill": {
+        "path": "SKILL.md",
+        "sha256": "52541305f4ae2f7c8f481ffe5f6d8ae5af6936faaeaae030342c5c3ad85536dd",
+        "version": "2.0.1"
+      },
+      "skill_version": "2.0.1",
+      "supported_hosts": {
+        "adapters": {
+          "claude_code": {
+            "evidence": [],
+            "identity_strength": "declared",
+            "status": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "codex": {
+            "evidence": [],
+            "identity_strength": "declared",
+            "status": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "direct_cli": {
+            "evidence": [],
+            "identity_strength": "declared",
+            "status": "not_supported",
+            "transports": {
+              "cli": "native",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "kimi_code": {
+            "evidence": [],
+            "identity_strength": "declared",
+            "status": "declared",
+            "transports": {
+              "cli": "supported_path",
+              "mcp_http": "unverified",
+              "mcp_stdio": "supported_path",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "manual": {
+            "evidence": [],
+            "identity_strength": "unknown",
+            "status": "not_supported",
+            "transports": {
+              "cli": "not_applicable",
+              "mcp_http": "not_applicable",
+              "mcp_stdio": "not_applicable",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          },
+          "personal_ai": {
+            "evidence": [],
+            "identity_strength": "unknown",
+            "status": "declared",
+            "transports": {
+              "cli": "not_required",
+              "mcp_http": "target",
+              "mcp_stdio": "host_dependent",
+              "mobile_http": "target"
+            },
+            "verified": false
+          },
+          "workbuddy": {
+            "evidence": [],
+            "identity_strength": "declared",
+            "status": "declared",
+            "transports": {
+              "cli": "unverified",
+              "mcp_http": "unverified",
+              "mcp_stdio": "unverified",
+              "mobile_http": "not_applicable"
+            },
+            "verified": false
+          }
+        },
+        "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
+        "verified": false
+      },
+      "version": "2.0.1"
+    },
     "askovo": {
       "capability_status": "stable",
       "cli_entrypoint": "askovo",
@@ -81,7 +257,7 @@
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
-        "path": "Askovo/skills/askovo/SKILL.md",
+        "path": "SKILL.md",
         "sha256": "5a03fe59a3b3347434b91f8ef27d4a7f43388d1a1d19dfbab839d475a24af504",
         "version": "2.40.2"
       },
@@ -267,7 +443,7 @@
       ],
       "runtime_min_version": "1.8.4",
       "skill": {
-        "path": "Folovo/skills/folovo/SKILL.md",
+        "path": "SKILL.md",
         "sha256": "7c36c9660994952a3c0f6901f6f2ec5da1535b7e7dd3c15c8411ba92103e6944",
         "version": "1.6.4"
       },
@@ -444,7 +620,7 @@
       ],
       "runtime_min_version": "1.1.6",
       "skill": {
-        "path": "Growovo/代码仓库/Growovo/skills/growovo-gtm/SKILL.md",
+        "path": "SKILL.md",
         "sha256": "356d8346f196826d7cfd7a2fd59d24287aeb3ed1542aab5d0efede9f61f7f881",
         "version": "1.20.2"
       },
@@ -622,7 +798,7 @@
       ],
       "runtime_min_version": "1.4.0",
       "skill": {
-        "path": "Resovo/skills/resovo/SKILL.md",
+        "path": "SKILL.md",
         "sha256": "8a61e5a89850e272c983daaea0e99e232ad0aa94cc106e4bfb2c7c32637aff34",
         "version": "1.3.3"
       },
@@ -794,7 +970,7 @@
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
-        "path": "Verovo/代码仓库/skills/verovo/SKILL.md",
+        "path": "SKILL.md",
         "sha256": "c5019c7004a6a5197d265d8b47683b690fb5e6385dd7b45b990e2cdf8f9eabad",
         "version": "2.0.0"
       },
@@ -979,7 +1155,7 @@
       ],
       "runtime_min_version": "1.8.0",
       "skill": {
-        "path": "Vidovo/360-agent/src/agent360/resources/360-editing/SKILL.md",
+        "path": "SKILL.md",
         "sha256": "58fd8a657e0f680e01be8f2e257156020922f6f5d2d0639752152524c90f0c7c",
         "version": "1.25.1"
       },

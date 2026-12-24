@@ -1,6 +1,6 @@
 {
   "schema": "ovo.capability-manifest/1",
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-24",
   "release_source": "https://roy-tong.github.io/ovo/versions.json",
   "positioning": "AI-native professional services. Beyond Assistance. Deliver Outcomes.",
   "about": {
@@ -610,6 +610,51 @@
         "multi_rater_validation": "ongoing"
       },
       "boundary": "A gate pass or fact pack is a research-integrity artifact, not peer review or scientific truth."
+    },
+    "adovo": {
+      "user_intents": [
+        "audit paid acquisition tracking waste and platform ROAS inflation",
+        "plan a paid acquisition pilot from a single clear goal and budget cap",
+        "verify storefront message match, stock and settlement net profit",
+        "reconcile media spend into Verovo CPAO and PACE attribution ledgers"
+      ],
+      "capabilities": [
+        "11 CN/global channel playbooks with 110 source-linked atomic strategies",
+        "Boss 5-step walkthrough (G1-G4 goals, budget caps, mandate signing, operator card, daily brief)",
+        "account long-term memory and boss override ledger",
+        "3-tier separated attribution (platform / observed / verified net cash)",
+        "storefront stockout and promise-match gate with PAUSED-first mutation gateway",
+        "Adovo Proof Bundle (ovo.proof/1) and Verovo ovo.execution-usage/1 export"
+      ],
+      "installation": {
+        "preview": "pip install git+https://github.com/roy-tong/Adovo.git@v2.0.1"
+      },
+      "prerequisites": [
+        "Python 3.9+",
+        "a host agent (Codex, Claude Code, Kimi Code or any MCP/CLI agent)",
+        "a local Adovo workspace; no cloud account required for demo or operator-card mode"
+      ],
+      "first_task": "adovo pilot demo",
+      "expected_output": [
+        "11-channel strategy briefs with locked source snapshots",
+        "G1-G4 pilot plan and budget buckets after human-signed authorization",
+        "2-minute operator card for manual execution on channels without a live API",
+        "daily decision brief and family task/proof envelopes"
+      ],
+      "evidence": "Internal deterministic 10-case buyer exam scores 100/100 with zero veto violations, and 66 unit tests pass. These are local engineering checks, not external client business results.",
+      "limitations": [
+        "preview channel; external client L3 validation has not passed and Adovo is not a delegated service",
+        "not published on PyPI; install from the tagged GitHub release",
+        "WeChat Official Account and Tencent Ads have no live write API in Adovo; execution uses operator cards and CSV/data import",
+        "live ad writes are gated by human-only CLI mandate signing and paused-first staging"
+      ],
+      "status": {
+        "lifecycle": "preview",
+        "pypi": "not_published",
+        "l2_l3_acceptance": "l3_external_client_pending",
+        "delegated_service": false
+      },
+      "boundary": "Deterministic PACE plans and local proof bundles do not prove platform ROI or external buyer acceptance. L3 client acceptance remains pending."
     }
   }
 }
