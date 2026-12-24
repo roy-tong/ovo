@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OVO Lab · Research. Build. Prove. — Independent Research &amp; Product Lab</title>
-  <meta name="description" content="OVO Lab is an independent research and product lab founded by Roy Tong. Two complementary pillars — OVO Lab Research (Agent Economics &amp; Measurement) and OVO Lab Ventures (AI-native professional services: Verovo, Growovo, Askovo, Folovo; plus Vidovo incubation) — backed by shared open engineering.">
+  <meta name="description" content="OVO Lab is an independent research and product lab founded by Roy Tong: deliver business outcomes (RaaS) backed by free open-source CLIs and neutral Agent Economics research. Verovo v2.0.1, Adovo v2.1.0 (preview), Growovo, Askovo, Folovo, Vidovo, and Resovo.">
   <link rel="canonical" href="https://roy-tong.github.io/ovo/en.html">
   <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/">
   <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/en.html">
   <meta property="og:title" content="OVO Lab · Research. Build. Prove.">
-  <meta property="og:description" content="An independent research and product lab. We research what matters, build what works, and prove what delivers.">
+  <meta property="og:description" content="Deliver business outcomes, not software seats — backed by free open-source CLIs and neutral Agent Economics measurement.">
   <meta property="og:url" content="https://roy-tong.github.io/ovo/en.html">
   <meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png?v=desk-v2">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0c0e0d">
   <link rel="icon" type="image/svg+xml" href="assets/orbital-favicon.svg?v=2">
-  <link rel="stylesheet" href="assets/ovo.css?v=if-v2">
-  <script defer src="assets/app.js?v=delegate-v3"></script>
-  <script defer src="assets/home.js?v=home-v1"></script>
+  <link rel="stylesheet" href="assets/ovo.css?v=if-v3">
+  <script defer src="assets/app.js?v=delegate-v4"></script>
+  <script defer src="assets/home.js?v=home-v2"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchOrganization","name":"OVO Lab","alternateName":"OVO Lab — Independent Research & Product Lab","url":"https://roy-tong.github.io/ovo/en.html","founder":{"@type":"Person","name":"Roy Tong","url":"https://roy-tong.github.io/en/","sameAs":["https://github.com/roy-tong","https://x.com/elliwoodtong"]},"sameAs":["https://roy-tong.github.io/en/academic/","https://github.com/roy-tong/ovo-lab","https://github.com/roy-tong/Askovo","https://github.com/roy-tong/Growovo","https://github.com/roy-tong/Verovo","https://github.com/roy-tong/Folovo","https://github.com/roy-tong/Vidovo","https://x.com/elliwoodtong"]}</script>
 </head>
 <body>
@@ -69,7 +69,7 @@
           </h1>
           <svg class="hero-orbital" viewBox="0 0 160 160" fill="none" aria-hidden="true" focusable="false">
             <circle cx="80" cy="80" r="74" stroke="#89918b" stroke-opacity=".35" stroke-width="1"/>
-            <circle cx="80" cy="80" r="58" stroke="#e8e9e2" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 5"/>
+            <circle class="orbital-ring-dash" cx="80" cy="80" r="58" stroke="#e8e9e2" stroke-opacity=".28" stroke-width="1" stroke-dasharray="3 5"/>
             <g class="orbital-ticks" stroke="#89918b" stroke-width="1.2" stroke-linecap="round">
               <path d="M80 4V14M80 146V156M4 80H14M146 80H156"/>
               <path d="M26 26L33 33M127 127L134 134M134 26L127 33M33 127L26 134" stroke-opacity=".55"/>
@@ -78,7 +78,7 @@
             <circle class="orbital-lens-r" cx="98" cy="80" r="30" stroke="#e8e9e2" stroke-width="1.8"/>
             <path d="M80 44V116M40 80H120" stroke="#c5ed70" stroke-opacity=".45" stroke-width="1"/>
             <circle cx="80" cy="80" r="6" fill="#c5ed70"/>
-            <circle cx="80" cy="80" r="12" stroke="#c5ed70" stroke-opacity=".55" stroke-width="1"/>
+            <circle class="orbital-core-pulse" cx="80" cy="80" r="12" stroke="#c5ed70" stroke-opacity=".55" stroke-width="1"/>
           </svg>
         </div>
 
@@ -99,7 +99,7 @@
 
         <div class="hero-body">
           <div class="hero-copy">
-            <p class="lede">Models can already write a report, draft outreach, or summarize a bill in seconds. The hard part isn't generating something that looks fine — it's finishing real work an owner can actually sign off on. OVO Lab pairs independent research on Agent Economics with open-source tools for product research, growth, and AI billing.</p>
+            <p class="lede">AI made drafting copy and reports take seconds, without making real business outcomes easier to guarantee. OVO Lab keeps its underlying tools free and open source, pairs software systems with senior operators to deliver real growth outcomes, and audits AI bills so buyers know what works and what wastes money.</p>
             <p class="venture-thesis">VENTURES · AI-NATIVE PROFESSIONAL SERVICES: Beyond Assistance. Deliver Outcomes.</p>
             <div class="cta">
               <a class="btn btn-phosphor" href="#delegate">Write a work order</a>
@@ -112,35 +112,54 @@
           <div class="docket-wrap">
             <div class="task-preview">
               <div class="tabs" role="group" aria-label="Sample deliverables">
-                <button type="button" data-select="0" aria-pressed="true" aria-controls="preview-askovo"><b>Askovo</b><span>Research</span></button>
-                <button type="button" data-select="1" aria-pressed="false" aria-controls="preview-growovo"><b>Growovo</b><span>Growth</span></button>
-                <button type="button" data-select="2" aria-pressed="false" aria-controls="preview-verovo"><b>Verovo</b><span>Audit</span></button>
+                <button type="button" data-select="0" aria-pressed="true" aria-controls="preview-verovo"><b>Verovo</b><span>Audit &amp; Route</span></button>
+                <button type="button" data-select="1" aria-pressed="false" aria-controls="preview-adovo"><b>Adovo</b><span>Paid</span></button>
+                <button type="button" data-select="2" aria-pressed="false" aria-controls="preview-growovo"><b>Growovo</b><span>Growth</span></button>
+                <button type="button" data-select="3" aria-pressed="false" aria-controls="preview-askovo"><b>Askovo</b><span>Research</span></button>
               </div>
               <div class="sheets">
-                <article class="sheet" id="preview-askovo" data-plate="0" aria-labelledby="q-askovo">
-                  <div class="sheet-head"><span>Evidence Docket</span><span>No. A-018 · Specimen</span></div>
-                  <h2 id="q-askovo">Should we rebuild export?</h2>
+                <article class="sheet" id="preview-verovo" data-plate="0" aria-labelledby="q-verovo">
+                  <div class="sheet-head"><span>Evidence Docket</span><span>No. V-200 · Billing &amp; Selection</span></div>
+                  <h2 id="q-verovo">Was the AI bill accurate — and did the tool earn its keep?</h2>
                   <dl class="fields">
-                    <div><dt>User feedback</dt><dd>“Every time I share a report, I edit the exported sheet first.”</dd></div>
-                    <div><dt>First decision</dt><dd>Find out what people edit before scoping a rebuild.</dd></div>
+                    <div><dt>Check the bill</dt><dd>One reply logged three times inflated usage 3× before deduplication.</dd></div>
+                    <div><dt>Pick better tools</dt><dd>Across 144 real tasks, agents picked the #1 listed tool 97.9% of the time.</dd></div>
                   </dl>
                   <details class="more">
-                    <summary>Add an interview</summary>
-                    <p>“I just need to remove the internal notes column.”</p>
-                    <p class="revised"><span>Revised decision</span>Test a field selector before rebuilding export.</p>
+                    <summary>Inspect side-by-side comparison</summary>
+                    <p>Paying for a second search page found 7 more leads, yet pushed 5 winning answers out of the top-5 summary.</p>
+                    <p class="revised"><span>Result</span>Keep raw logs offline, export an approved tool shortlist, and take zero pay-to-rank kickbacks.</p>
                   </details>
                   <div class="sheet-foot">
-                    <a href="en-cases.html#askovo-evidence">Explore the research case ↗</a>
-                    <span class="stamp">Specimen</span>
+                    <a href="verovo/en.html">Explore Verovo ↗</a>
+                    <span class="stamp">Open Source</span>
                   </div>
                 </article>
 
-                <article class="sheet" id="preview-growovo" data-plate="1" aria-labelledby="q-growovo">
+                <article class="sheet" id="preview-adovo" data-plate="1" aria-labelledby="q-adovo">
+                  <div class="sheet-head"><span>Evidence Docket</span><span>No. AD-201 · Preview</span></div>
+                  <h2 id="q-adovo">How do 11 ad channels stop leaking cash?</h2>
+                  <dl class="fields">
+                    <div><dt>Owner sets the rules</dt><dd>Lock goals, daily caps, and red lines in 5 steps; new campaigns stay paused until approved.</dd></div>
+                    <div><dt>Count real net profit</dt><dd>Subtract organic baselines and refunds; no-API channels run via 2-minute operator cards.</dd></div>
+                  </dl>
+                  <details class="more">
+                    <summary>Read the 10-line daily brief</summary>
+                    <p>One brief shows daily spend, net results, and what needs owner sign-off; stockouts trigger instant pause.</p>
+                    <p class="revised"><span>Stage</span>Open-source preview with full offline demos; external live client validation in progress.</p>
+                  </details>
+                  <div class="sheet-foot">
+                    <a href="adovo/en.html">Explore Adovo ↗</a>
+                    <span class="stamp">Preview</span>
+                  </div>
+                </article>
+
+                <article class="sheet" id="preview-growovo" data-plate="2" aria-labelledby="q-growovo">
                   <div class="sheet-head"><span>Evidence Docket</span><span>No. G-014 · Specimen</span></div>
                   <h2 id="q-growovo">Who needs a follow-up?</h2>
                   <dl class="fields">
-                    <div><dt>Delivery receipt</dt><dd>The mail server accepted the invitation. No reply yet.</dd></div>
-                    <div><dt>Next step</dt><dd>Record delivery and wait for a response.</dd></div>
+                    <div><dt>Delivery receipt</dt><dd>The mail server accepted the invitation; readback confirmed. No reply yet.</dd></div>
+                    <div><dt>Next step</dt><dd>Record delivery and wait for a response — send volume is never pipeline.</dd></div>
                   </dl>
                   <details class="more">
                     <summary>Read the reply</summary>
@@ -153,20 +172,20 @@
                   </div>
                 </article>
 
-                <article class="sheet" id="preview-verovo" data-plate="2" aria-labelledby="q-verovo">
-                  <div class="sheet-head"><span>Evidence Docket</span><span>No. V-009 · Specimen</span></div>
-                  <h2 id="q-verovo">How many responses are we counting?</h2>
+                <article class="sheet" id="preview-askovo" data-plate="3" aria-labelledby="q-askovo">
+                  <div class="sheet-head"><span>Evidence Docket</span><span>No. A-018 · Specimen</span></div>
+                  <h2 id="q-askovo">Should we rebuild export?</h2>
                   <dl class="fields">
-                    <div><dt>Usage record</dt><dd>Three rows share a message ID. Each reports 100 tokens.</dd></div>
-                    <div><dt>Initial count</dt><dd>The row sum is 300 tokens. Check for duplicates.</dd></div>
+                    <div><dt>User feedback</dt><dd>“Every time I share a report, I edit the exported sheet first.”</dd></div>
+                    <div><dt>First decision</dt><dd>Find out what people edit before scoping a rebuild.</dd></div>
                   </dl>
                   <details class="more">
-                    <summary>Reconcile by message</summary>
-                    <p>All three rows carry the same usage snapshot from one response.</p>
-                    <p class="revised"><span>Reconciled total</span>100 tokens. The invoice still has to confirm the charge.</p>
+                    <summary>Add an interview</summary>
+                    <p>“I just need to remove the internal notes column.”</p>
+                    <p class="revised"><span>Revised decision</span>Test a field selector before rebuilding export, and pin the pain hash upstream.</p>
                   </details>
                   <div class="sheet-foot">
-                    <a href="en-cases.html#verovo-evidence">Explore the billing case ↗</a>
+                    <a href="en-cases.html#askovo-evidence">Explore the research case ↗</a>
                     <span class="stamp">Specimen</span>
                   </div>
                 </article>
@@ -272,14 +291,14 @@
 
         <div class="register">
           <div class="register-head" aria-hidden="true"><span>Number</span><span>What we did</span><span>What actually happened</span><span>Link</span></div>
-          <a class="row" href="https://roy-tong.github.io/en/notes/five-token-accounting-bugs-110-trackers/">
-            <span class="fig fig-cmp">110+ / 5×</span>
-            <span class="job">Read the parsers of ~110 AI cost trackers<em>Verovo · billing</em></span>
-            <span class="got">35 tools shared five simple parser bugs — duplicate JSONL rows alone inflate usage 2×–5×. We filed 45+ reproducible bug reports and had 14+ upstream fixes merged (like tokendash #37).</span>
-            <span class="go">Read audit ↗</span>
+          <a class="row" href="verovo/en.html">
+            <span class="fig fig-cmp"><span data-count="401" data-suffix="★">401★</span> / 26</span>
+            <span class="job">Verovo v2.0.1 adoption + 97.9% slot-1 bias proof<em>Verovo · billing &amp; routing</em></span>
+            <span class="got">Audited 110+ AI cost trackers with 27 PRs merged across 26 external repos (71,541★ combined, incl. claude-hud 29.4k★, codeburn 12.2k★, openlit). Replayed 144 BEIR FiQA tasks proving 97.9% default slot-1 bias and shipped route-bench + Z_safe.</span>
+            <span class="go">See Verovo ↗</span>
           </a>
           <a class="row" href="en-cases.html#askovo-evidence">
-            <span class="fig">109,429</span>
+            <span class="fig" data-count="109429">109,429</span>
             <span class="job">Two years of comments changed a roadmap<em>Askovo · research</em></span>
             <span class="got">Across 8 communities, hardware monitors came up 1,300+ times while auto-clipping apps came up just 8 times, with export friction causing churn. The team shifted from dedicated hardware to validating software and export first.</span>
             <span class="go">Read case ↗</span>
@@ -291,7 +310,7 @@
             <span class="go">Read autopsy ↗</span>
           </a>
           <a class="row" href="en-cases.html#verovo-evidence">
-            <span class="fig">50,000</span>
+            <span class="fig" data-count="50000">50,000</span>
             <span class="job">66 billing complaints + a 50k stress test<em>OVO Lab · revision</em></span>
             <span class="got">In 66 billing complaints, 22 were angry about expiring credits vs. only 2 about price hikes. Scaling up to 50,000 public posts later flipped one of our own hypotheses — so we published the flip instead of hiding it.</span>
             <span class="go">See cases ↗</span>
@@ -320,30 +339,35 @@
       <div class="frame" id="ventures">
         <p class="chapter-tag">02 · OVO LAB VENTURES</p>
         <div class="section-head">
-          <h2>Open-source tools built for real work.</h2>
-          <p>We pick the headaches that get worse as models get cheaper: AI bills that don't add up (Verovo), outreach that goes nowhere (Growovo), and 40-page reports nobody trusts enough to ship on (Askovo) — plus Folovo (early preview) and Vidovo for 360° video.</p>
+          <h2>Seven open-source engines built for real outcomes.</h2>
+          <p>Free open-source CLIs underneath; AI systems paired with senior operators to deliver business outcomes: AI billing &amp; safe routing (Verovo v2.0.1), 11-channel paid acquisition (Adovo v2.1.0 preview), authorized growth (Growovo), primary research (Askovo), sourced content (Folovo), plus Vidovo and Resovo.</p>
         </div>
 
         <div class="folio" data-folios>
           <div class="folio-index" role="group" aria-label="Choose a service">
             <button type="button" data-folio="verovo" aria-pressed="true" aria-controls="folio-verovo">
               <span class="idx">01</span><span class="pname">Verovo</span>
-              <span class="role">AI economics &amp; financial verification · First validation</span>
+              <span class="role">AI billing audit &amp; Z_safe routing · v2.0.1</span>
               <span class="role-en">Know what your agents cost. Know what they deliver.</span>
             </button>
+            <button type="button" data-folio="adovo" aria-pressed="false" aria-controls="folio-adovo">
+              <span class="idx">02</span><span class="pname">Adovo</span>
+              <span class="role">11-channel paid growth &amp; net attribution · v2.1.0 Preview</span>
+              <span class="role-en">Stop the bleed first. Scale verified profit.</span>
+            </button>
             <button type="button" data-folio="growovo" aria-pressed="false" aria-controls="folio-growovo">
-              <span class="idx">02</span><span class="pname">Growovo</span>
+              <span class="idx">03</span><span class="pname">Growovo</span>
               <span class="role">Revenue growth &amp; B2B sales development · Challenge</span>
               <span class="role-en">Find users. Grow adoption.</span>
             </button>
             <button type="button" data-folio="askovo" aria-pressed="false" aria-controls="folio-askovo">
-              <span class="idx">03</span><span class="pname">Askovo</span>
+              <span class="idx">04</span><span class="pname">Askovo</span>
               <span class="role">Empirical research &amp; demand validation · Focused</span>
               <span class="role-en">Build what people actually need.</span>
             </button>
             <button type="button" data-folio="folovo" aria-pressed="false" aria-controls="folio-folovo">
-              <span class="idx">04</span><span class="pname">Folovo</span>
-              <span class="role">Professional content &amp; operations · Early preview</span>
+              <span class="idx">05</span><span class="pname">Folovo</span>
+              <span class="role">Professional content &amp; HTML decks · Early preview</span>
               <span class="role-en">From signal to folio.</span>
             </button>
             <p class="index-note">Every service returns the work with its evidence — not a promise that it was done.</p>
@@ -351,29 +375,50 @@
 
           <div class="folio-panels">
             <article class="folio-panel" id="folio-verovo" data-folio-panel="verovo" style="--accent:var(--verovo)">
-              <div class="folio-head"><span class="state">PROFESSIONAL SERVICES · FIRST VALIDATION</span><span>01 / 04</span></div>
-              <h3>Start by auditing one AI bill back to actual tasks.</h3>
-              <p>Verovo maps supplier charges, usage records and accepted outcomes back to actual tasks, then returns line-level differences, missing evidence and disposition. It is the engineering implementation of our economic measurement work — starting with one supplier and one billing period.</p>
+              <div class="folio-head"><span class="state">OPEN-SOURCE FLAGSHIP · 401★ · 26 MERGED REPOS</span><span>01 / 05</span></div>
+              <h3>Verify every AI bill, and surface the tools and content that actually deliver.</h3>
+              <p>When AI agents call paid tools and read reviews on your behalf, Verovo checks two things on the buyer's side: whether the bill was accurate, and which tools or sources actually earned their place — exporting approved shortlists with zero pay-to-rank kickbacks.</p>
               <div class="specimen-strip" aria-label="Verovo evidence profile">
-                <div><span>ACCOUNTING UNIT</span><strong>1 Supplier · 1 Period</strong></div>
-                <div><span>VERDICT ENGINE</span><strong>3-Object Reconciliation</strong></div>
-                <div><span>BOUNDARY</span><strong>Unverified ≠ Savings</strong></div>
+                <div><span>OPEN SOURCE</span><strong>401★ · 27 PR / 26 Repos</strong></div>
+                <div><span>144-TASK TEST</span><strong>97.9% Defaulted to Slot #1</strong></div>
+                <div><span>PRIVACY</span><strong>100% Local · Zero Upload</strong></div>
               </div>
-              <p class="diff">A general agent can read logs and produce analysis. Verovo returns the charge to the buyer's original record, so every difference can be checked line by line; potential savings are never reported as realized savings.</p>
+              <p class="diff">Gateways monetize traffic and cannot grade their own homework. Verovo keeps billing verification, tool selection, and 4-step content attribution strictly buyer-side.</p>
               <dl class="spec">
-                <div><dt>For</dt><dd>Software teams with recurring AI spend, finance and engineering owners</dd></div>
-                <div><dt>Bring</dt><dd>One supplier billing period + invoice + usage and task records</dd></div>
-                <div><dt>Take away</dt><dd>Line-level reconciliation, difference evidence and a missing-item list</dd></div>
+                <div><dt>For</dt><dd>Product, engineering, and finance teams with recurring AI and external tool spend</dd></div>
+                <div><dt>Bring</dt><dd>One monthly supplier bill and local logs, or a shortlist of candidate tools</dd></div>
+                <div><dt>Take away</dt><dd>Line-level reconciliation, missing-evidence list, and an approved tool shortlist</dd></div>
               </dl>
               <div class="folio-links">
-                <a href="en-cases.html#verovo-evidence">See duplicate usage get caught ↗</a>
                 <a href="verovo/en.html">Explore Verovo →</a>
+                <a href="en-cases.html#verovo-evidence">See duplicate usage get caught ↗</a>
                 <a href="verify/en.html">Browser verifier (WASM) ↗</a>
               </div>
             </article>
 
+            <article class="folio-panel" id="folio-adovo" data-folio-panel="adovo" style="--accent:var(--signal-ink)">
+              <div class="folio-head"><span class="state">PAID GROWTH CANDIDATE · v2.1.0 PREVIEW</span><span>02 / 05</span></div>
+              <h3>11 CN &amp; global channels: stop the bleed first, then scale verified profit.</h3>
+              <p>Adovo v2.1.0 ships 110 source-linked atomic strategies across 5 CN channels (WeChat Official Accounts, Xiaohongshu, Douyin, WeChat Channels, Bilibili) and 6 global channels (Meta, Instagram, Google, YouTube, TikTok, X), plus boss 5-step onboarding, 2-minute operator cards for no-API channels, 10-line daily briefs, and Verovo CPAO exports. Preview; external client L3 is pending and it is not a delegated service.</p>
+              <div class="specimen-strip" aria-label="Adovo evidence profile">
+                <div><span>PLAYBOOKS</span><strong>11 Channels · 110 Rules</strong></div>
+                <div><span>LOCAL QA EXAM</span><strong>100/100 · 0 Redline</strong></div>
+                <div><span>BOUNDARY</span><strong>Preview · L3 Pending</strong></div>
+              </div>
+              <p class="diff">Consumes Askovo pain hashes read-only, hands briefs to Folovo, and feeds net-cash receipts to Verovo; campaigns stage strictly PAUSED with stockout circuit breakers.</p>
+              <dl class="spec">
+                <div><dt>For</dt><dd>DTC, cross-border, and domestic growth teams with active paid budgets</dd></div>
+                <div><dt>Try locally</dt><dd>Run <code>adovo pilot demo</code> or launch <code>adovo serve</code> for the 5-step console</dd></div>
+                <div><dt>Guardrails</dt><dd>Budgets stay in client accounts; human CLI token sign-off; L3 commercial audit pending</dd></div>
+              </dl>
+              <div class="folio-links">
+                <a href="adovo/en.html">Explore Adovo v2.1.0 →</a>
+                <a href="https://github.com/roy-tong/Adovo">GitHub Release ↗</a>
+              </div>
+            </article>
+
             <article class="folio-panel" id="folio-growovo" data-folio-panel="growovo" style="--accent:var(--growovo)">
-              <div class="folio-head"><span class="state">PROFESSIONAL SERVICES · CHALLENGE EXPERIMENT</span><span>02 / 04</span></div>
+              <div class="folio-head"><span class="state">PROFESSIONAL SERVICES · CHALLENGE EXPERIMENT</span><span>03 / 05</span></div>
               <h3>Deliver qualified opportunities, not send volume.</h3>
               <p>Growovo researches the target market, finds qualified opportunities, and runs outreach and follow-up inside authorized channels. It delivers buyer-accepted qualified opportunities or attended meetings. Sends, replies and first use stay on separate records.</p>
               <div class="specimen-strip" aria-label="Growovo evidence profile">
@@ -394,7 +439,7 @@
             </article>
 
             <article class="folio-panel" id="folio-askovo" data-folio-panel="askovo" style="--accent:var(--askovo)">
-              <div class="folio-head"><span class="state">PROFESSIONAL SERVICES · FOCUSED RESEARCH</span><span>03 / 04</span></div>
+              <div class="folio-head"><span class="state">PROFESSIONAL SERVICES · FOCUSED RESEARCH</span><span>04 / 05</span></div>
               <h3>Validate a product decision with primary evidence.</h3>
               <p>Askovo does more than summarize public material. Within an authorized scope it organizes real user research, demand interviews, concept tests and counterevidence, then returns the evidence, unresolved risks and a reviewable decision basis.</p>
               <div class="specimen-strip" aria-label="Askovo evidence profile">
@@ -415,9 +460,9 @@
             </article>
 
             <article class="folio-panel" id="folio-folovo" data-folio-panel="folovo" style="--accent:var(--folovo)">
-              <div class="folio-head"><span class="state">CONTENT &amp; CREATIVE · EARLY PREVIEW</span><span>04 / 04</span></div>
+              <div class="folio-head"><span class="state">CONTENT &amp; CREATIVE · EARLY PREVIEW</span><span>05 / 05</span></div>
               <h3>Turn sustained information advantage into verifiable folios.</h3>
-              <p>Folovo works from industry signals, research output and creative direction to produce professional content and static HTML documents with explicit sources and judgement. It remains in early preview and is not a delegated service yet.</p>
+              <p>Folovo works from industry signals, research output and creative direction to produce professional content and static HTML decks with explicit sources and judgement. It remains in early preview and is not a delegated service yet.</p>
               <div class="specimen-strip" aria-label="Folovo evidence profile">
                 <div><span>METHOD</span><strong>Creative Direction First</strong></div>
                 <div><span>OUTPUT</span><strong>Brief / Draft / Static HTML</strong></div>
@@ -441,7 +486,7 @@
           <div>
             <p class="inc-tag">INCUBATION · SPATIAL CINEMATOGRAPHY · ENGINEERING CANDIDATE</p>
             <h3>Vidovo — Spatial Cinematography &amp; Panoramic Editing</h3>
-            <p>Understand → Plan → Render: deterministic spatial geometry (UEP) computes time, coordinates and camera trajectories while models handle directorial intent. Incubated separately as an engineering candidate; real VLM, two-person Gold Sets and NLE host gates remain open, so it is not part of the delegated service list.</p>
+            <p>Understand → Plan → Render: deterministic spatial geometry (UEP) computes time, coordinates and camera trajectories while models handle directorial intent. Real CapCut 9.9.0 &amp; 360° footage tested; VLM, two-person Gold Sets and Premiere/Resolve gates remain open, so it is not part of the delegated service list.</p>
           </div>
           <div class="folio-links" style="margin-top:0">
             <a href="vidovo/en.html">Explore Vidovo →</a>
@@ -449,15 +494,15 @@
           </div>
         </div>
 
-        <div class="incubation-card">
+        <div class="incubation-card" style="border-left-color:var(--verovo)">
           <div>
-            <p class="inc-tag">PREVIEW · PAID ACQUISITION · GROWTH CANDIDATE</p>
-            <h3>Adovo — Paid acquisition strategies &amp; verification</h3>
-            <p>11 CN and global channels with 110 source-linked strategies. The boss 5-step flow locks goals, budgets and red lines, and three-tier attribution feeds Verovo CPAO. Currently in preview: external client L3 validation is pending and it is not a delegated service.</p>
+            <p class="inc-tag" style="color:var(--verovo)">RESEARCH KERNEL · FOUNDER TRACK · v1.3.3</p>
+            <h3>Resovo — Deterministic Personal Research Lab Kernel</h3>
+            <p>Solves cross-session continuity in research papers: 7 deterministic primitives, checkpoints, execution receipts, and tiered gates ensure theorems, experiments, and manuscripts stay consistent whenever assumptions change.</p>
           </div>
           <div class="folio-links" style="margin-top:0">
-            <a href="adovo/en.html">Explore Adovo →</a>
-            <a href="https://github.com/roy-tong/Adovo">GitHub ↗</a>
+            <a href="https://github.com/roy-tong/Resovo">GitHub ↗</a>
+            <a href="https://roy-tong.github.io/en/academic/">Research Portal ↗</a>
           </div>
         </div>
       </div>

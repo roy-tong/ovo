@@ -24,7 +24,7 @@
         "research watches"
       ],
       "installation": {
-        "stable": "pipx install askovo==2.40.2"
+        "stable": "pipx install askovo==2.41.0"
       },
       "prerequisites": [
         "a consequential decision",
@@ -105,7 +105,7 @@
         "local task and billing registry resolution"
       ],
       "installation": {
-        "stable": "pipx install verovo==2.0.0"
+        "stable": "pipx install verovo==2.0.1"
       },
       "prerequisites": [
         "accessible local agent logs or supplier records",
@@ -470,8 +470,8 @@
         "public-redacted acceptance view"
       ],
       "installation": {
-        "stable": "pip install ovo-lab==1.9.0",
-        "preview": "pip install ovo-lab==1.9.0"
+        "stable": "pip install ovo-lab==1.9.1",
+        "preview": "pip install ovo-lab==1.9.1"
       },
       "prerequisites": [
         "one task with a completion claim",
@@ -627,7 +627,7 @@
         "Adovo Proof Bundle (ovo.proof/1) and Verovo ovo.execution-usage/1 export"
       ],
       "installation": {
-        "preview": "pip install git+https://github.com/roy-tong/Adovo.git@v2.0.1"
+        "preview": "pip install git+https://github.com/roy-tong/Adovo.git@v2.1.0"
       },
       "prerequisites": [
         "Python 3.9+",

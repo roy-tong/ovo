@@ -3,89 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verovo · AI economics and financial verification</title>
-  <meta name="description" content="Verify AI spend from the buyer’s side: map supplier charges, usage records and accepted outcomes to actual tasks, then return differences, missing evidence and disposition.">
+  <title>Verovo · Verify every AI bill and surface the tools &amp; content that actually deliver</title>
+  <meta name="description" content="Verovo audits AI bills on the buyer's side and benchmarks which external tools and content actually earn their keep. Free open source, zero upload, zero pay-to-rank kickbacks.">
   <link rel="canonical" href="https://roy-tong.github.io/ovo/verovo/en.html">
   <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/verovo/">
   <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/verovo/en.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Verovo · AI economics and financial verification">
-  <meta property="og:description" content="Audit one supplier billing period, trace charges to actual tasks and return reviewable differences. Open source, replayable and ready for one real task.">
+  <meta property="og:title" content="Verovo · Verify every AI bill and surface what actually delivers">
+  <meta property="og:description" content="Check whether every AI bill is accurate, benchmark which tools and sources actually help, with zero pay-to-rank kickbacks.">
   <meta property="og:url" content="https://roy-tong.github.io/ovo/verovo/en.html">
   <meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v2">
-  <script defer src="/ovo/assets/app.js"></script>
-<meta name="theme-color" content="#0c0e0d"><link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2"></head>
+  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v3">
+  <script defer src="/ovo/assets/app.js?v=delegate-v4"></script>
+  <meta name="theme-color" content="#0c0e0d">
+  <link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header><div class="frame nav"><a class="brand" href="/ovo/en.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/en.html">Overview</a><a href="https://roy-tong.github.io/en/academic/">Research</a><a href="/ovo/en-ventures.html" aria-current="page">Ventures</a><a href="/ovo/en-engineering.html">Engineering</a><a href="/ovo/en-journal.html">Journal</a><a href="/ovo/en-about.html">About</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/en/">Roy Tong ↗</a><a class="language" href="/ovo/verovo/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="pill" href="/ovo/en-start.html">Get started ↗</a></div></div></header>
 
   <main id="main"><div class="frame inner">
     <div class="page-title">
-      <div class="kicker">VEROVO · AI ECONOMICS &amp; FINANCIAL VERIFICATION</div>
-      <h1>Give every AI charge<br>a reviewable business basis.</h1>
-      <p>Verovo starts with the buyer’s task and connects supplier charges, usage records, execution attempts and independently accepted outcomes. The first engagement covers one supplier and one billing period: verify whether a charge should be paid, then decide which option deserves the next comparable task.</p>
-      <div class="links"><a class="line-link" href="/ovo/checkup/en.html">30s Bill Health Check (zero upload) ↗</a><a class="line-link" href="/ovo/benchmark/en.html">110+ Tool Accuracy Benchmark ↗</a><a class="line-link" href="#start">Run locally ↓</a><a class="line-link" href="/ovo/verify/en.html">Verify Proof Bundle (WASM) ↗</a><a class="line-link" href="https://github.com/roy-tong/Verovo">GitHub source ↗</a></div>
+      <div class="kicker">VEROVO · INDEPENDENT AI BILLING AUDIT &amp; TOOL DIRECTORY</div>
+      <h1>Verify every AI bill.<br>Surface the tools and content that actually deliver.</h1>
+      <p>When AI agents call external tools, read product reviews, and spend money on your behalf, buyers rarely know whether the invoice was right — or which tools actually helped. Verovo audits your AI spend offline first, then uses real task performance to shortlist the tools and sources worth paying for.</p>
+      <div class="links">
+        <a class="line-link" href="/ovo/checkup/en.html">30s Bill Health Check (zero upload) ↗</a>
+        <a class="line-link" href="/ovo/benchmark/en.html">110+ Cost Tracker Audit ↗</a>
+        <a class="line-link" href="#start">Try locally ↓</a>
+        <a class="line-link" href="/ovo/verify/en.html">Offline Browser Verifier ↗</a>
+        <a class="line-link" href="https://github.com/roy-tong/Verovo">GitHub source (401★) ↗</a>
+      </div>
     </div>
 
     <article class="quick tone-2" aria-labelledby="public-audit">
-      <div><h2 id="public-audit">Public proof: 110+ AI cost tools audited, 14+ upstream PRs merged.</h2><p>Our source-level audit of 110+ open-source Claude Code, Codex, gateway and observability tools found 65+ verified billing bugs across 5 systematic classes — including 3x multi-block counting, re-emitted Codex counters, 1h cache pricing mismatches, and price-table drift. Fixes landed upstream in <code>langfuse #17117</code> (34k★), <code>claude-hud #758</code> (27.9k★), <code>openlit #1543</code>, <code>codeburn #1264</code> and <code>tokendash #37</code>.</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/campaigns/audit-report-2026-09.md">Read the full Token-Accounting Bug Report ↗</a></div>
-      <div class="terminal"><div class="kicker">AUDIT YOUR OWN LOCAL LOGS IN 10 SECONDS</div><pre><code>pipx install verovo==2.0.0
-verovo sources --check --out-prefix /tmp/verovo-source</code></pre><p class="sample-output">Scans local Claude Code / Codex logs with zero upload; keeps unknown costs separate instead of inventing zero.</p></div>
+      <div>
+        <h2 id="public-audit">Public proof: 401★ and 27 PRs merged across 26 external open-source repos.</h2>
+        <p>We audited 110+ open-source AI cost trackers line by line and reproduced 45+ real billing bugs (inflating totals up to 8.5×). Maintainers have merged 27 of our fixes and listings across 26 external repos totaling 71,541★ — including 10 repos over 1k★ such as <code>claude-hud</code> (29.4k★), <code>codeburn</code> (12.2k★), <code>cost-xray</code> (4.3k★), <code>openlit</code> (3.2k★), and <code>claude-usage</code> (2.4k★). Public issue discussions in <code>langfuse</code> (38.9k★) and <code>litellm</code> are tracked separately.</p>
+        <a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/campaigns/audit-report-2026-09.md">Read the full audit report ↗</a>
+      </div>
+      <div class="terminal">
+        <div class="kicker">SCAN YOUR LOCAL LOGS IN 10 SECONDS (ZERO UPLOAD)</div>
+        <pre><code>pipx install verovo==2.0.1
+verovo sources --check --out-prefix /tmp/verovo-source</code></pre>
+        <p class="sample-output">Scans local Claude Code and Codex logs offline; missing prices stay explicitly unknown instead of zero.</p>
+      </div>
     </article>
 
-    <article class="quick tone-2" aria-labelledby="first-offering">
-      <div><h2 id="first-offering">First engagement: one supplier, one billing period.</h2><p>The client provides an authorized invoice, the applicable pricing terms, usage and task records. Verovo maps each charge to execution records, lists differences, missing evidence and disposition, then the client decides whether to pay, request evidence or dispute the supplier.</p><p class="sample-output">First deliverable: a line-level reconciliation, difference evidence and a missing-item list. Pricing, minimum spend and savings claims still need customer validation.</p></div>
-      <div class="terminal"><div class="kicker">FIRST OFFERING · ONE SUPPLIER / ONE PERIOD</div><pre><code>Authorized invoice and usage
-  → line-level reconciliation
-  → differences and missing evidence
-  → buyer disposition</code></pre><p class="sample-output">No promise that every period contains an error or a fixed savings rate; potential savings are not realized savings.</p></div>
+    <article class="quick tone-2" aria-labelledby="fiqa-proof">
+      <div>
+        <h2 id="fiqa-proof">What our tests showed: AI picks slot #1 by default, and extra searches can lose the answer.</h2>
+        <p>Why isn't a gateway dashboard enough? Across 144 real financial lookup tasks, agents defaulted straight to the first listed tool <strong>97.9% (141/144)</strong> of the time; paying for a second search page found 7 more hits yet pushed 5 winning answers out of the top-5 summary (net negative). Across <strong>3,120 ordering &amp; wording trials</strong>, rank order and authoritative phrasing alone raised wrong picks by <strong>+45 percentage points</strong>.</p>
+        <p class="sample-output">Gateways monetize traffic and cannot grade their own homework. Verovo accepts zero pay-to-rank kickbacks.</p>
+      </div>
+      <div class="demo">
+        <span class="kicker">INTERACTIVE LAB · FOUR WAYS AI SPEND GOES WRONG</span>
+        <h3>Click through the four failure modes Verovo catches</h3>
+        <div class="simulation">
+          <div class="sim-controls">
+            <span>Choose a real scenario:</span>
+            <div>
+              <button type="button" aria-pressed="true" data-meter="98" data-result="144-task test: 141 times (97.9%) agents picked whichever tool sat in slot #1. Without real testing, list order dictates spend.">Slot #1 Blindness (97.9%)</button>
+              <button type="button" aria-pressed="false" data-meter="66" data-result="One reply wrote 3 log lines; naive totals turned 100 tokens into 300 (3× inflation). Verovo deduplicates against original records.">3× Duplicate Billing</button>
+              <button type="button" aria-pressed="false" data-meter="45" data-result="3,120 trials: reordering options and adding authoritative wording pushed wrong-choice rates up by +45 percentage points.">Hype Bias (+45%)</button>
+              <button type="button" aria-pressed="false" data-meter="25" data-result="Separates Read, Cited, Influenced Judgment, and Drove Purchase so real reviewers — not keyword spam — get rewarded.">4-Step Content</button>
+            </div>
+          </div>
+          <output aria-live="polite">144-task test: 141 times (97.9%) agents picked whichever tool sat in slot #1. Without real testing, list order dictates spend.</output>
+          <div class="sim-meter" aria-hidden="true"><div class="sim-meter-bar"></div></div>
+        </div>
+      </div>
     </article>
 
     <section class="section" aria-labelledby="layers">
-      <div class="section-title"><h2 id="layers">One task. Three economic questions.</h2></div>
+      <div class="section-title">
+        <div class="kicker">HOW VEROVO WORKS · FROM PAST BILLS TO NEXT TOOL CHOICES</div>
+        <h2 id="layers">Check the bill first, then build a conflict-free AI tool directory.</h2>
+      </div>
       <article class="product tone-2">
-        <div class="product-name"><span class="dot"></span>Audit the money<small>FINANCIAL VERIFICATION</small></div>
-        <div><h3>Should this charge be paid, held or sent back for evidence?</h3><p>Recalculate supported charges under the supplier’s own rules. Surface duplicates, anomalies and unauthorized spend while preserving the source, evidence status and next action for every line. A correct bill and a sensible purchase remain separate questions.</p></div>
-        <dl><dt>What you get</dt><dd>Line-level charges and differences, evidence requests, spend dispositions, and budget or stop-receipt checks</dd></dl>
+        <div class="product-name"><span class="dot"></span>Book 1 · Check the Bill<small>WAS IT OVERCHARGED?</small></div>
+        <div><h3>Recalculate against original contracts and keep unknowns visible.</h3><p>Cross-check invoices, pricing terms, and local logs line by line. Confirmed charges, estimates, and missing-evidence items stay strictly separate — never guessed by an LLM or silently zeroed out.</p></div>
+        <dl><dt>What you get</dt><dd>Line-level reconciliation, difference evidence, missing-item list, and an offline proof bundle</dd></dl>
       </article>
       <article class="product tone-2">
-        <div class="product-name"><span class="dot"></span>Measure the behavior<small>BEHAVIORAL MEASUREMENT</small></div>
-        <div><h3>What happened between the task and the charge?</h3><p>Today, Verovo connects tasks, runs, tool decisions, attempts and business operations, while keeping participation, final-step position, response errors and accepted outcomes separate. Next, it will add eligibility, retrieval, actual presentation and selection source to locate breaks in the discovery chain.</p></div>
-        <dl><dt>Available now</dt><dd>Task cost and coverage, retry and operation attribution, anomaly records, and cost per verified success</dd><dt>Next to build</dt><dd>Discovery, presentation and selection diagnostics; invisible fields stay unobservable</dd></dl>
+        <div class="product-name"><span class="dot"></span>Book 2 · Pick What Works<small>WHICH TOOLS EARN THEIR SLOT?</small></div>
+        <div><h3>Humans browse app stores; agents only see the top 5 menu options.</h3><p>Compare candidate external tools on the same accepted tasks to see which one causes rework or loses answers during merging — then export an owner-approved shortlist directly into OpenAI, Anthropic, or LiteLLM.</p></div>
+        <dl><dt>What you get</dt><dd>Side-by-side task cost &amp; pass-rate report, anti-gaming spot checks, and an exportable shortlist</dd></dl>
       </article>
       <article class="product tone-2">
-        <div class="product-name"><span class="dot"></span>Attribute the value<small>TASK-LEVEL VALUE</small></div>
-        <div><h3>Which option deserves the next comparable task?</h3><p>Compare cost, acceptance, quality and rework on the same task set and rubric. When the question is incremental value, use a controlled intervention to separate selection from effect; when the evidence cannot decide, say so.</p></div>
-        <dl><dt>What you get</dt><dd>Comparable task analysis, controlled local experiments, statistical intervals, and evidence for keeping or replacing an option</dd></dl>
+        <div class="product-name"><span class="dot"></span>Long-Term · Zero Kickbacks<small>WHY GATEWAYS CAN'T ABSORB THIS</small></div>
+        <div><h3>Zero pay-to-rank supplier commissions, ever.</h3><p>Separates content contribution into Read → Cited → Influenced Judgment → Purchase. Revenue comes strictly from buyer subscriptions, blind diagnostic reports for tool makers (never changing rankings), and neutral clearing fees.</p></div>
+        <dl><dt>Core promise</dt><dd>Buyer-side independence, local-first data, and strict separation between rankings and revenue</dd></dl>
       </article>
     </section>
 
     <article class="quick tone-2" aria-labelledby="chain">
-      <div><h2 id="chain">Not a bigger dashboard.<br>A replayable evidence chain.</h2><p>When software makes economic decisions on someone’s behalf, platform usage and invoices need an independent, buyer-reviewable task record. One task connects execution, finance and acceptance. Estimates, platform usage, actual bills and accepted outcomes retain their own basis; missing records never become zero.</p><p>The final artifact is a real buyer decision: pay, hold, request evidence, replace a tool or keep the current setup.</p></div>
-      <div class="terminal"><div class="kicker">ONE TASK / ONE EVIDENCE CHAIN</div><pre><code>Task
-  → Decision / Candidate Set
-  → Selection
-  → Operation → Attempt → Result
-  → Charge
-  → Accepted Outcome
-  → Next Decision</code></pre><p class="sample-output">Financial correctness, control effectiveness, delivery and economic value remain separate conclusions.</p></div>
-    </article>
-
-    <article class="quick tone-2" aria-labelledby="status">
-      <div><h2 id="status">Run it today.</h2><p>Local runtime discovery, persistent spend monitoring, anomaly records, independent buyer review, line-level spend actions, task economics, controlled local experiments and proof replay are open source.</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/docs/feature-status.md">Inspect feature status ↗</a></div>
-      <div><h2>Prove the next step on real work.</h2><p>Record eligibility, retrieval, presentation and selection in one harness, complete one real supplier period with an actual buyer disposition, then test whether a controlled tool intervention changes the next choice. Over time, connect periods into a portfolio view of reuse, replacement, task expansion and supplier concentration; reuse alone does not establish loyalty.</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/docs/development-plan.md">Read the R&amp;D plan ↗</a></div>
+      <div>
+        <h2 id="chain">Not another gateway.<br>The independent buyer's ledger sitting above them.</h2>
+        <p>Gateways are like highway tollbooths: they move traffic and log passes. Verovo reads those logs alongside real invoices and accepted results so owners can decide what to pay and which tools deserve the next task.</p>
+        <p><strong>Current status:</strong> Local offline auditing and tool benchmarking are MIT open source today; we are onboarding our first cohort of design partners for live monthly billing audits.</p>
+      </div>
+      <div class="terminal">
+        <div class="kicker">BENCHMARK TOOLS &amp; EXPORT AN APPROVED SHORTLIST</div>
+        <pre><code>verovo route-bench --case route-bench.json --html bench.html
+verovo route-compile --case route-bench.json --policy routing-policy.json --out profile.json</code></pre>
+        <p class="sample-output">Exports clean tool-selection configs compatible with OpenAI, Anthropic, and LiteLLM.</p>
+      </div>
     </article>
 
     <article class="quick tone-2" id="start" aria-labelledby="first-task">
-      <div><h2 id="first-task">Run the sample.<br>Then bring one real task.</h2><p>The offline sample needs no data upload. Start with a spend healthcheck when local agent records are available; compare tools once the same tasks have complete costs and buyer acceptance.</p><a class="line-link" href="https://roy-tong.github.io/Verovo/first-look.html#contact">Describe your task ↗</a></div>
-      <div class="terminal"><div class="kicker">FIRST REAL TASK</div><pre><code>verovo check --days 7
-verovo tool-value --economics-case task-case.json --json</code></pre><div class="kicker">STABLE</div><!--VERSION:verovo-stable--><pre><code>pipx install verovo==2.0.0
-verovo review --sample</code></pre><!--/VERSION:verovo-stable--><p class="sample-output">Offline samples use synthetic data. Real control and incremental value require appropriate authorization, intervention and independent acceptance evidence.</p></div>
+      <div>
+        <h2 id="first-task">Try it offline in 30 seconds.<br>Your bills never leave your machine.</h2>
+        <p>No account or cloud upload required. Run the sample reconciliation or scan your own local logs right away.</p>
+        <a class="line-link" href="https://roy-tong.github.io/Verovo/first-look.html#contact">Join our first live audit cohort ↗</a>
+      </div>
+      <div class="terminal">
+        <div class="kicker">CHECK YOUR LAST 7 DAYS LOCALLY</div>
+        <pre><code>verovo check --days 7
+verovo tool-value --economics-case task-case.json --json</code></pre>
+        <div class="kicker">STABLE</div><!--VERSION:verovo-stable--><pre><code>pipx install verovo==2.0.1
+verovo review --sample</code></pre><!--/VERSION:verovo-stable-->
+        <p class="sample-output">The offline sample uses synthetic data so you can inspect the full audit workflow safely.</p>
+      </div>
     </article>
   </div></main>
 
-  <footer><div class="frame foot"><a class="brand" href="/ovo/en.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/en/academic/">Research ↗</a> <a href="/ovo/askovo/en.html">Askovo</a> <a href="/ovo/growovo/en.html">Growovo</a> <a href="/ovo/verovo/en.html">Verovo</a> <a href="/ovo/folovo/en.html">Folovo</a> <a href="/ovo/vidovo/en.html">Vidovo</a> <a href="/ovo/ovo-lab/en.html">ovo-lab</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
+  <footer><div class="frame foot"><a class="brand" href="/ovo/en.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/en/academic/">Research ↗</a> <a href="/ovo/askovo/en.html">Askovo</a> <a href="/ovo/growovo/en.html">Growovo</a> <a href="/ovo/verovo/en.html">Verovo</a> <a href="/ovo/folovo/en.html">Folovo</a> <a href="/ovo/vidovo/en.html">Vidovo</a> <a href="/ovo/adovo/en.html">Adovo</a> <a href="/ovo/ovo-lab/en.html">ovo-lab</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
 </body>
 </html>
