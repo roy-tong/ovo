@@ -34,7 +34,7 @@ Precision scientific instrumentation meets architectural typography and verifiab
 
 ## Rules & Guards
 
-- Keep `OVO Lab` and verbatim brand/product slogans synced with `01-族级文档/族级治理/OVO品牌术语表-v1-20261129.json` (`test_brand_glossary_consistency.py`).
+- Keep `OVO Lab` and verbatim brand/product slogans synced with `01-AI资料/族级文档/族级治理/OVO品牌术语表-v1-20261129.json` (`test_brand_glossary_consistency.py`).
 - Preserve Folovo early-preview and Vidovo engineering-candidate boundaries (`assets/check_public.py`).
 - Preserve explicit independence between OVO Lab Research standards and Verovo.
 - Keep X (`@elliwoodtong`) and Discord (`https://discord.gg/UqrM8MCXb`) across all footers.

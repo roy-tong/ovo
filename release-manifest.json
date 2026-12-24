@@ -74,18 +74,18 @@
         {
           "kind": "github_release",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://github.com/roy-tong/Adovo/releases/tag/v2.0.1",
+          "url": "https://github.com/roy-tong/Adovo/releases/tag/v2.1.0",
           "verified": false,
-          "version": "2.0.1"
+          "version": "2.1.0"
         }
       ],
       "runtime_min_version": "1.4.0",
       "skill": {
         "path": "Adovo/skills/adovo/SKILL.md",
-        "sha256": "52541305f4ae2f7c8f481ffe5f6d8ae5af6936faaeaae030342c5c3ad85536dd",
-        "version": "2.0.1"
+        "sha256": "35f8cc5eb3d4923c177b37c2c062b2314c6f55106d1e5fb9c2087313e5e893d4",
+        "version": "2.1.0"
       },
-      "skill_version": "2.0.1",
+      "skill_version": "2.1.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -176,7 +176,7 @@
         "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "2.0.1"
+      "version": "2.1.0"
     },
     "askovo": {
       "capability_status": "stable",
@@ -250,18 +250,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/askovo/2.40.2/json",
+          "url": "https://pypi.org/pypi/askovo/2.41.0/json",
           "verified": false,
-          "version": "2.40.2"
+          "version": "2.41.0"
         }
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Askovo/skills/askovo/SKILL.md",
-        "sha256": "5a03fe59a3b3347434b91f8ef27d4a7f43388d1a1d19dfbab839d475a24af504",
-        "version": "2.40.2"
+        "sha256": "18ca6632b35cb0c8a65b65beccb2d538027f12942133e77ad0f140e3d3046901",
+        "version": "2.41.0"
       },
-      "skill_version": "2.40.2",
+      "skill_version": "2.41.0",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -352,7 +352,7 @@
         "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "2.40.2"
+      "version": "2.41.0"
     },
     "folovo": {
       "capability_status": "preview",
@@ -963,18 +963,18 @@
         {
           "kind": "pypi",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://pypi.org/pypi/verovo/2.0.0/json",
+          "url": "https://pypi.org/pypi/verovo/2.0.1/json",
           "verified": false,
-          "version": "2.0.0"
+          "version": "2.0.1"
         }
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
         "path": "Verovo/代码仓库/skills/verovo/SKILL.md",
         "sha256": "c5019c7004a6a5197d265d8b47683b690fb5e6385dd7b45b990e2cdf8f9eabad",
-        "version": "2.0.0"
+        "version": "2.0.1"
       },
-      "skill_version": "2.0.0",
+      "skill_version": "2.0.1",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -1065,7 +1065,7 @@
         "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "2.0.0"
+      "version": "2.0.1"
     },
     "vidovo": {
       "capability_status": "preview",
@@ -1256,7 +1256,7 @@
   "schema_version": "1",
   "shared_runtime": {
     "package": "ovo-lab",
-    "source_version": "1.9.0"
+    "source_version": "1.9.1"
   },
   "source_versions": "website/versions.json"
 }

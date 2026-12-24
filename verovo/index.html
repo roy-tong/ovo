@@ -3,89 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verovo · AI 经济核验与财务运营</title>
-  <meta name="description" content="从买方视角核验 AI 支出：把供应商账单、用量记录和验收结果对应到实际任务，列出差异、待补证据和处置建议。">
+  <title>Verovo · 核清 AI 的每笔账单，筛出真正值钱的工具与内容</title>
+  <meta name="description" content="Verovo 站在买方一侧核清 AI 账单有没有多收、钱花得值不值，并基于真实任务表现帮企业筛出靠谱工具与内容。开源免费、零数据上传、绝不收工具商买榜费。">
   <link rel="canonical" href="https://roy-tong.github.io/ovo/verovo/">
   <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/verovo/">
   <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/verovo/en.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Verovo · 让每一项 Agent 任务都有可复核的经济记录">
-  <meta property="og:description" content="核清费用，度量行为，判断价值。开源、可重放、从一项真实任务开始。">
+  <meta property="og:title" content="Verovo · 核清 AI 的每笔账单，筛出真正值钱的工具与内容">
+  <meta property="og:description" content="核清费用有没有多收，看清工具与内容值不值，绝不收供应商买榜费。">
   <meta property="og:url" content="https://roy-tong.github.io/ovo/verovo/">
   <meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v2">
-  <script defer src="/ovo/assets/app.js"></script>
-<meta name="theme-color" content="#0c0e0d"><link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2"></head>
+  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v3">
+  <script defer src="/ovo/assets/app.js?v=delegate-v4"></script>
+  <meta name="theme-color" content="#0c0e0d">
+  <link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header><div class="frame nav"><a class="brand" href="/ovo/index.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/index.html">概览</a><a href="https://roy-tong.github.io/academic/">研究</a><a href="/ovo/ventures.html" aria-current="page">产品与服务</a><a href="/ovo/engineering.html">开源工程</a><a href="/ovo/journal.html">手记</a><a href="/ovo/about.html">关于</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/">Roy Tong ↗</a><a class="language" href="/ovo/verovo/en.html" hreflang="en" lang="en">EN</a><a class="pill" href="/ovo/start.html">开始使用 ↗</a></div></div></header>
 
   <main id="main"><div class="frame inner">
     <div class="page-title">
-      <div class="kicker">VEROVO · AI ECONOMICS &amp; FINANCIAL VERIFICATION</div>
-      <h1>让每一项 AI 支出，<br>都有可复核的业务依据。</h1>
-      <p>Verovo 从买方任务出发，连接供应商账单、用量记录、执行尝试和独立验收结果。第一项委托只做一个供应商、一个账期：核清这笔钱该不该付，再判断下一项同类任务交给谁。</p>
-      <div class="links"><a class="line-link" href="/ovo/checkup/">30 秒账单体检卡（零上传）↗</a><a class="line-link" href="/ovo/benchmark/">110+ 工具准确度基准榜 ↗</a><a class="line-link" href="#start">本地运行 ↓</a><a class="line-link" href="/ovo/verify/">浏览器 WASM 校验 ↗</a><a class="line-link" href="https://github.com/roy-tong/Verovo">GitHub 源码 ↗</a></div>
+      <div class="kicker">VEROVO · AI 账单核验与独立工具推荐目录</div>
+      <h1>核清 AI 的每笔账单，<br>筛出真正值钱的工具与内容。</h1>
+      <p>当 AI 开始替人调外部工具、读产品评测并直接花钱，付钱的人既不知道账单有没有多收，也不知道哪些工具和内容真帮到了忙。Verovo 先用纯本地免费工具帮你核明白每笔账，再基于真实任务表现，帮你挑出值得用、值得分钱的好工具与好内容。</p>
+      <div class="links">
+        <a class="line-link" href="/ovo/checkup/">30 秒账单体检卡（零上传）↗</a>
+        <a class="line-link" href="/ovo/benchmark/">110+ 计费工具拆解榜 ↗</a>
+        <a class="line-link" href="#start">本地免费试用 ↓</a>
+        <a class="line-link" href="/ovo/verify/">浏览器离线核验 ↗</a>
+        <a class="line-link" href="https://github.com/roy-tong/Verovo">GitHub 源码 (401★) ↗</a>
+      </div>
     </div>
 
     <article class="quick tone-2" aria-labelledby="public-audit">
-      <div><h2 id="public-audit">公开审计实绩：110+ 个 AI 计费工具核查，14+ 个上游 PR 已合并。</h2><p>我们对 110+ 个开源 Claude Code、Codex、网关与可观测工具做了源码级核查，提交 65+ 项有代码证据的计费缺陷（覆盖 5 类系统性算错钱问题），已有 14+ 个修复合并进上游，包括 <code>langfuse #17117</code>（34k★）、<code>claude-hud #758</code>（27.9k★）、<code>openlit #1543</code>、<code>codeburn #1264</code> 与 <code>tokendash #37</code>。</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/campaigns/audit-report-2026-09.md">阅读完整 Token 计量缺陷报告 ↗</a></div>
-      <div class="terminal"><div class="kicker">10 秒扫描本机真实日志（零上传）</div><pre><code>pipx install verovo==2.0.0
-verovo sources --check --out-prefix /tmp/verovo-source</code></pre><p class="sample-output">直接扫描本机 Claude Code / Codex 日志；缺失单价保持未知，不臆造数字。</p></div>
+      <div>
+        <h2 id="public-audit">公开实绩：401★，27 个修复与收录合入 26 个外部开源仓。</h2>
+        <p>我们逐行拆了 110 多个开源 AI 计费与监控软件，抓出 45+ 个算错钱的真实漏洞（最高把账单放大 8.5 倍）。27 个补丁与收录已被原作者正式合并到 26 个外部项目（合计覆盖 71,541★，含 <code>claude-hud</code> 29.4k★、<code>codeburn</code> 12.2k★、<code>cost-xray</code> 4.3k★、<code>openlit</code> 3.2k★、<code>claude-usage</code> 2.4k★ 等 10 个千星仓）。另在 <code>langfuse</code>（38.9k★）与 <code>litellm</code> 留有公开议题讨论，单独统计。</p>
+        <a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/campaigns/audit-report-2026-09.md">阅读完整拆解报告 ↗</a>
+      </div>
+      <div class="terminal">
+        <div class="kicker">10 秒扫描本机真实日志（数据不出电脑）</div>
+        <pre><code>pipx install verovo==2.0.1
+verovo sources --check --out-prefix /tmp/verovo-source</code></pre>
+        <p class="sample-output">离线扫描本机 Claude Code / Codex 日志；查不到单价就明确标未知，绝不胡乱填 0。</p>
+      </div>
     </article>
 
-    <article class="quick tone-2" aria-labelledby="first-offering">
-      <div><h2 id="first-offering">第一项委托：一个供应商，一个账期。</h2><p>客户提供已授权的账单、当期计价条款、用量和任务记录；Verovo 把费用逐项匹配到执行记录，列出差异、待补证据和处置建议；客户验收后决定付款、补证或向供应商提出异议。</p><p class="sample-output">首单交付物：逐项复算表 + 差异证据 + 待补材料清单。报价、月支出门槛与节省承诺均待客户验证。</p></div>
-      <div class="terminal"><div class="kicker">FIRST OFFERING · ONE SUPPLIER / ONE PERIOD</div><pre><code>授权账单与用量
-  → 逐项复算
-  → 差异与待补证据
-  → 客户处置</code></pre><p class="sample-output">不承诺每个账期都存在错账或固定比例节省；潜在节省不写成已实现节省。</p></div>
+    <article class="quick tone-2" aria-labelledby="fiqa-proof">
+      <div>
+        <h2 id="fiqa-proof">动手实测发现：AI 挑工具几乎只认第一个，多花钱反而丢答案。</h2>
+        <p>为什么只装一个监控网关不够？我们在 144 道公开金融检索题里实测发现：<strong>97.9%（141/144）</strong>情况下 AI 默认只点排第一的工具；多花钱翻第二页确实多找到 7 条信息，但在整理前 5 条结果时挤掉了 5 条原本对的答案，越花钱效果越差。另一组 <strong>3,120 次排序与话术测试</strong>证实，只改位置和加权威口吻，就能把 AI 选错率拉高 <strong>45 个百分点</strong>。</p>
+        <p class="sample-output">网关靠流量赚钱，很难既当运动员又当裁判。Verovo 绝不收工具商的买榜费。</p>
+      </div>
+      <div class="demo">
+        <span class="kicker">INTERACTIVE LAB · 点一下看四种真实踩坑</span>
+        <h3>AI 替人花钱时，最容易在哪里悄悄亏钱？</h3>
+        <div class="simulation">
+          <div class="sim-controls">
+            <span>选择一个真实场景：</span>
+            <div>
+              <button type="button" aria-pressed="true" data-meter="98" data-result="144 题真实测试：141 次（97.9%）AI 直接点了菜单里排第一的工具。不做实测对比，谁排第一谁通吃。">只认第 1 个 (97.9%)</button>
+              <button type="button" aria-pressed="false" data-meter="66" data-result="同一条回复在日志里写了 3 行，简单相加会把 100 tokens 算成 300（虚高 3 倍）。Verovo 按原单去重重算。">同条记 3 遍 (3×)</button>
+              <button type="button" aria-pressed="false" data-meter="45" data-result="3,120 次对照实验：把错误内容换个顺序、加上权威语气，就能让 AI 答错率直接上涨 45 个百分点。">话术带偏 (+45%)</button>
+              <button type="button" aria-pressed="false" data-meter="25" data-result="买骑行相机时，AI 看过评测、提到观点、采纳判断、促成下单是四件事——分开记账才能把钱分给一手作者。">内容分四步</button>
+            </div>
+          </div>
+          <output aria-live="polite">144 题真实测试：141 次（97.9%）AI 直接点了菜单里排第一的工具。不做实测对比，谁排第一谁通吃。</output>
+          <div class="sim-meter" aria-hidden="true"><div class="sim-meter-bar"></div></div>
+        </div>
+      </div>
     </article>
 
     <section class="section" aria-labelledby="layers">
-      <div class="section-title"><h2 id="layers">一项任务，回答三个经济问题。</h2></div>
+      <div class="section-title">
+        <div class="kicker">HOW VEROVO WORKS · 从核清过去那张账单，到挑好下次用的工具</div>
+        <h2 id="layers">先算清两笔账，再做不收买榜费的 AI 工具推荐目录。</h2>
+      </div>
       <article class="product tone-2">
-        <div class="product-name"><span class="dot"></span>核清费用<small>AUDIT THE MONEY</small></div>
-        <div><h3>这笔钱该付、该挂起，还是该补证？</h3><p>按供应商自己的计费规则重算支持范围内的收费，找出重复、异常和越权支出。每一行都保留来源、证据状态和下一步，不把账单正确与业务合理混为一谈。</p></div>
-        <dl><dt>你会得到</dt><dd>逐行应付与差额、待补证项、处置建议、预算与停止回执核验</dd></dl>
+        <div class="product-name"><span class="dot"></span>第一笔账 · 核清费用<small>有没有多收钱？</small></div>
+        <div><h3>对照原单重算，揪出重复扣费和错算单价。</h3><p>把平台账单、合同单价和本地日志摆到一起逐行重算。确认无误的、估算的、缺凭证的分开列清楚，绝不把不知道的填成零，也不让大模型瞎猜应付金额。</p></div>
+        <dl><dt>你会拿到</dt><dd>逐行应付核对表、差额证据、待补凭证清单与离线核验包</dd></dl>
       </article>
       <article class="product tone-2">
-        <div class="product-name"><span class="dot"></span>度量行为<small>MEASURE THE BEHAVIOR</small></div>
-        <div><h3>从任务到账单，中间到底发生了什么？</h3><p>当前先把任务、运行、工具决策、尝试和业务操作连起来，分别报告参与次数、末轮位置、响应错误和任务验收。下一步再接通适用、召回、实际呈现和选择来源，定位发现链在哪里断开。</p></div>
-        <dl><dt>当前可交付</dt><dd>任务成本与覆盖、重试和操作归属、异常记录、每个已验收成功任务的成本</dd><dt>下一步建设</dt><dd>发现—呈现—选择诊断；不可见字段保持不可观察</dd></dl>
+        <div class="product-name"><span class="dot"></span>第二笔账 · 看清价值<small>工具花得值不值？</small></div>
+        <div><h3>人逛应用商店，AI 只看菜单前 5 个选项。</h3><p>在同一批真实业务任务上对比不同外部工具的真实成本和通过率，看清谁总返工、谁的结果在汇总时被挤掉；直接导出老板提前批过的白名单和备用切换规则，插进现有 OpenAI / Anthropic / LiteLLM 框架即可生效。</p></div>
+        <dl><dt>你会拿到</dt><dd>工具实测对比报告、防刷榜抽查结论，以及可直接加载的安全推荐清单</dd></dl>
       </article>
       <article class="product tone-2">
-        <div class="product-name"><span class="dot"></span>判断价值<small>ATTRIBUTE THE VALUE</small></div>
-        <div><h3>下一项同类任务，还值得选它吗？</h3><p>在同一任务集和验收标准下比较成本、通过率、质量与返工。需要判断增量时，用受控干预把「被选择」和「有效果」分开；证据不足时保留无法判断。</p></div>
-        <dl><dt>你会得到</dt><dd>可比任务分析、受控本地实验、统计区间、保留或替换的复核依据</dd></dl>
+        <div class="product-name"><span class="dot"></span>长期立场 · 零买榜费<small>为什么网关吃不掉？</small></div>
+        <div><h3>绝不收供应商买榜返佣，把回报分给真干活的人。</h3><p>把内容贡献拆成“看过 → 提到 → 采纳 → 下单”四步分别记账，防止洗稿套利。收入只来自买方企业订阅、工具商盲测诊断报告（花钱不改自然排名）以及未来多方对账分润手续费。</p></div>
+        <dl><dt>核心底线</dt><dd>站在买方一侧、数据留在客户本地、排名与商业收入完全隔离</dd></dl>
       </article>
     </section>
 
     <article class="quick tone-2" aria-labelledby="chain">
-      <div><h2 id="chain">不是一张更大的看板，<br>是一条可以重放的证据链。</h2><p>当软件开始代表人做经济决策，平台提供的用量和账单之外，还需要一份买方可以独立复核的任务记录。同一项任务贯穿执行、财务和验收。估算费用、平台用量、实际账单和已验收结果各自保留口径；缺少的记录不会被补成零。</p><p>买方最后留下的不是一份孤立的分析，而是一项真实决定：付款、挂起、补证、换工具，或维持现状。</p></div>
-      <div class="terminal"><div class="kicker">ONE TASK / ONE EVIDENCE CHAIN</div><pre><code>Task
-  → Decision / Candidate Set
-  → Selection
-  → Operation → Attempt → Result
-  → Charge
-  → Accepted Outcome
-  → Next Decision</code></pre><p class="sample-output">财务正确性、控制有效性、交付验收和经济价值分别得出结论。</p></div>
-    </article>
-
-    <article class="quick tone-2" aria-labelledby="status">
-      <div><h2 id="status">今天就能运行。</h2><p>本机 Runtime 发现、持续费用监测、异常记录、独立买方复核、逐行处置、任务经济性、受控本地实验和 Proof 重放已经开源。</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/docs/feature-status.md">查看功能状态 ↗</a></div>
-      <div><h2>下一步用真实任务验证。</h2><p>接入一个 Harness 的适用、召回、呈现和选择记录，完成一个真实供应商账期和实际买方处置，再检验受控工具干预能否改变下一次选择。长期再把多个账期连成工具组合视图，观察复用、替换、任务扩张和供应商集中度；复用本身不解释为忠诚。</p><a class="line-link" href="https://github.com/roy-tong/Verovo/blob/main/docs/development-plan.zh-CN.md">阅读研发计划 ↗</a></div>
+      <div>
+        <h2 id="chain">不和监控网关抢饭吃，<br>站在买方这边把账和结果对起来。</h2>
+        <p>网关像高速公路收费站，管的是请求怎么跑、记一笔过路费；Verovo 接过这些日志，结合真实发票和业务验收结果，帮老板决定这笔钱该不该付、下一次该用哪家工具。</p>
+        <p><strong>当前进度：</strong>本地零上传核账工具与工具对比命令已全部开源免费可用；真实企业付费账期合作正在招募首批种子团队。</p>
+      </div>
+      <div class="terminal">
+        <div class="kicker">本地实测工具对比并导出白名单</div>
+        <pre><code>verovo route-bench --case route-bench.json --html bench.html
+verovo route-compile --case route-bench.json --policy routing-policy.json --out profile.json</code></pre>
+        <p class="sample-output">支持导出到 OpenAI、Anthropic 与 LiteLLM 工具检索接口。</p>
+      </div>
     </article>
 
     <article class="quick tone-2" id="start" aria-labelledby="first-task">
-      <div><h2 id="first-task">先跑一个样例，<br>再带来一项真实任务。</h2><p>离线样例不需要上传数据。准备好本机 Agent 记录后，可以从一次费用检查开始；有同一批任务的成本和验收记录后，再比较工具。</p><a class="line-link" href="https://roy-tong.github.io/Verovo/first-look.html#contact">描述你的任务 ↗</a></div>
-      <div class="terminal"><div class="kicker">FIRST REAL TASK</div><pre><code>verovo check --days 7
-verovo tool-value --economics-case task-case.json --json</code></pre><div class="kicker">STABLE</div><!--VERSION:verovo-stable--><pre><code>pipx install verovo==2.0.0
-verovo review --sample</code></pre><!--/VERSION:verovo-stable--><p class="sample-output">离线样例使用合成数据。真实控制与增量价值需要相应的授权、干预和独立验收证据。</p></div>
+      <div>
+        <h2 id="first-task">30 秒离线试跑，<br>数据全程留在你自己电脑里。</h2>
+        <p>不用注册、不用传账单到云端。先跑一个离线样例看看怎么核账，或者直接扫描你本机的真实日志。</p>
+        <a class="line-link" href="https://roy-tong.github.io/Verovo/first-look.html#contact">预约首批企业免费联合核账 ↗</a>
+      </div>
+      <div class="terminal">
+        <div class="kicker">扫描本机最近 7 天日志</div>
+        <pre><code>verovo check --days 7
+verovo tool-value --economics-case task-case.json --json</code></pre>
+        <div class="kicker">STABLE</div><!--VERSION:verovo-stable--><pre><code>pipx install verovo==2.0.1
+verovo review --sample</code></pre><!--/VERSION:verovo-stable-->
+        <p class="sample-output">离线样例为合成演示数据，用于体验本地对账与工具对比流程。</p>
+      </div>
     </article>
   </div></main>
 
-  <footer><div class="frame foot"><a class="brand" href="/ovo/index.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/academic/">Research ↗</a> <a href="/ovo/askovo/">Askovo</a> <a href="/ovo/growovo/">Growovo</a> <a href="/ovo/verovo/">Verovo</a> <a href="/ovo/folovo/">Folovo</a> <a href="/ovo/vidovo/">Vidovo</a> <a href="/ovo/ovo-lab/">ovo-lab</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
+  <footer><div class="frame foot"><a class="brand" href="/ovo/index.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/academic/">Research ↗</a> <a href="/ovo/askovo/">Askovo</a> <a href="/ovo/growovo/">Growovo</a> <a href="/ovo/verovo/">Verovo</a> <a href="/ovo/folovo/">Folovo</a> <a href="/ovo/vidovo/">Vidovo</a> <a href="/ovo/adovo/">Adovo</a> <a href="/ovo/ovo-lab/">ovo-lab</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
 </body>
 </html>

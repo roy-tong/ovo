@@ -576,3 +576,127 @@ html[lang="zh-CN"] .folio-panel h3,html[lang="zh-CN"] .steps h3,html[lang="zh-CN
   .nav-end{grid-column:2;grid-row:1}
   .nav nav{grid-column:1/-1;grid-row:2;gap:16px;padding:11px 0 12px;font-size:13px;overflow-x:auto}
 }
+
+/* ==========================================================================
+   INSTRUMENTAL KINETIC ENGINE v3 (Folovo Keynote × Stripe × Linear Motion)
+   GPU-composited, progressive, zero-layout-shift, full reduced-motion safety.
+   ========================================================================== */
+
+/* 1. Top Phosphor Scroll Progress Rail */
+.ovo-progress-rail{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:100;pointer-events:none;background:transparent}
+.ovo-progress-fill{height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--phosphor) 0%,#e2faad 70%,var(--signal) 100%);box-shadow:0 0 12px rgba(197,237,112,.75);will-change:transform}
+
+/* 2. Hero Live Optical Telemetry Canvas & Cursor Spotlight */
+.hero{--mx:78%;--my:26%;isolation:isolate}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.88}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(640px circle at var(--mx) var(--my),rgba(197,237,112,.14),rgba(197,237,112,.04) 36%,transparent 68%);transition:opacity .35s ease}
+.hero .dot-live{position:relative}
+.hero .dot-live::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--phosphor);opacity:0;animation:ovo-ping 2.4s cubic-bezier(0,0,.2,1) infinite}
+
+/* Gyroscope continuous precision rotation + pointer parallax */
+.hero-orbital{will-change:transform;transition:transform .28s var(--ease)}
+.hero-orbital .orbital-ring-dash{transform-origin:80px 80px;animation:ovo-orbit-spin 42s linear infinite}
+.hero-orbital .orbital-ticks{transform-origin:80px 80px;animation:ovo-orbit-spin-rev 68s linear infinite}
+.hero-orbital .orbital-core-pulse{transform-origin:80px 80px;animation:ovo-core-breathe 3.2s ease-in-out infinite}
+.seal{animation:ovo-orbit-spin 56s linear infinite;will-change:transform}
+.seal:hover{animation-play-state:paused}
+
+/* 3. Keynote Headline Shimmer & Instant-LCP Spring Entry (zero blank flash) */
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 .soft{display:block;animation:ovo-lcp-rise .55s var(--ease) both}
+  .hero h1 .hard{display:block;background:linear-gradient(100deg,var(--phosphor) 0%,#e9fca8 45%,var(--phosphor) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ovo-lcp-rise .6s .06s var(--ease) both,ovo-shimmer-text 6.5s 1s ease-in-out infinite}
+  .hero-kicker{animation:ovo-lcp-rise .45s var(--ease) both}
+  .hero-pillars{animation:ovo-lcp-rise .55s .08s var(--ease) both}
+  .hero-copy{animation:ovo-lcp-rise .6s .1s var(--ease) both}
+  .docket-wrap{animation:ovo-lcp-rise .65s .12s var(--ease) both}
+}
+
+/* 4. 3D Magnetic Tilt & Specular Sheen on Hero Docket */
+.task-preview{perspective:1200px}
+.sheets{transform-style:preserve-3d;transition:transform .22s var(--ease),box-shadow .32s var(--ease);will-change:transform;overflow:visible}
+.sheets:hover{box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 44px 86px -30px rgba(0,0,0,.95),0 0 42px -12px rgba(197,237,112,.22)}
+.sheet{overflow:hidden}
+.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--cx,50%) var(--cy,30%),rgba(197,237,112,.16),transparent 62%);opacity:0;transition:opacity .3s ease}
+.sheets:hover .sheet::after{opacity:1}
+.tabs button{position:relative;overflow:hidden;transition:background .22s var(--ease),color .22s var(--ease),transform .22s var(--ease)}
+.tabs button::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--phosphor);transform:scaleX(0);transform-origin:left;transition:transform .32s var(--ease)}
+.tabs button[aria-pressed=true]::after{transform:scaleX(1)}
+.tabs button:hover:not([aria-pressed=true]){transform:translateY(-2px)}
+
+/* 5. Traveling Phosphor Signal Pulse on 5-Stage Evidence Pipeline */
+.evidence-chain{position:relative;overflow:hidden}
+.evidence-chain::before{content:"";position:absolute;top:0;left:-28%;width:28%;height:2.5px;background:linear-gradient(90deg,transparent,var(--phosphor),var(--signal),transparent);z-index:3;pointer-events:none;animation:ovo-signal-sweep 4.4s cubic-bezier(.4,0,.2,1) infinite}
+.evidence-node{transition:background .26s var(--ease),transform .26s var(--ease)}
+.evidence-node:hover{background:#fbfcf7;transform:translateY(-2px)}
+.evidence-node:hover .step-code{color:var(--signal-ink)}
+
+/* 6. Linear-Style Pointer-Tracked Radial Spotlight Cards */
+.research-card,.eng-card,.folio-panel,.incubation-card,.founder-card{position:relative;overflow:hidden;transition:transform .3s var(--ease),border-color .3s var(--ease),box-shadow .32s var(--ease),background .3s var(--ease)}
+.research-card::before,.eng-card::before,.founder-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(360px circle at var(--cx,50%) var(--cy,0%),rgba(197,237,112,.13),transparent 65%);opacity:0;transition:opacity .32s ease;z-index:0}
+.research-card>*,.eng-card>*,.founder-card>*{position:relative;z-index:1}
+.research-card:hover::before,.eng-card:hover::before,.founder-card:hover::before{opacity:1}
+.research-card:hover,.eng-card:hover{background:#19201c}
+.folio-panel::before,.incubation-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(460px circle at var(--cx,50%) var(--cy,0%),rgba(197,237,112,.14),transparent 62%);opacity:0;transition:opacity .32s ease}
+.folio-panel:hover::before,.incubation-card:hover::before{opacity:1}
+.incubation-card:hover{transform:translateY(-2px);box-shadow:0 22px 44px -32px rgba(12,14,13,.55);border-color:var(--ink)}
+
+/* 7. Magnetic Primary CTA Buttons with Sheen Sweep */
+.btn,.pill{position:relative;overflow:hidden;will-change:transform}
+.btn-phosphor::after,.btn-signal::after,.pill::after{content:"";position:absolute;inset:-40% auto -40% -70%;width:45%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transition:left .6s var(--ease);pointer-events:none}
+.btn-phosphor:hover::after,.btn-signal:hover::after,.pill:hover::after{left:130%}
+.btn-phosphor:hover{box-shadow:0 10px 28px -10px rgba(197,237,112,.58)}
+.btn-outline-dark:hover{box-shadow:0 0 24px -8px rgba(197,237,112,.38)}
+
+/* 8. Register Rows, Folio Tabs & Journal Tactile Motion */
+.row{transition:background .28s var(--ease),box-shadow .28s var(--ease),transform .28s var(--ease)}
+.row:hover{transform:translateX(6px)}
+.row .go{transition:transform .24s var(--ease),color .2s,border-color .2s}
+.row:hover .go{transform:translateX(4px)}
+.journal-row{transition:transform .26s var(--ease),padding-left .26s var(--ease),background .26s var(--ease)}
+.journal-row:hover{transform:translateX(6px)}
+.folio-index button{position:relative;transition:background .28s var(--ease),color .25s var(--ease),padding .28s var(--ease),margin .28s var(--ease),transform .28s var(--ease)}
+.folio-index button::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;background:var(--phosphor-ink);transform:scaleY(0);transform-origin:center;transition:transform .3s var(--ease)}
+.folio-index button[aria-pressed=true]::before{transform:scaleY(1)}
+.hero-pillar{position:relative;overflow:hidden;transition:background .28s var(--ease),color .25s var(--ease)}
+.hero-pillar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--phosphor);transform:scaleX(0);transform-origin:left;transition:transform .34s var(--ease)}
+.hero-pillar:hover::after{transform:scaleX(1)}
+
+/* 9. Terminal Auto-Copy Pill */
+.terminal{position:relative}
+.term-copy-btn{position:absolute;top:14px;right:14px;font-family:Mono,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--titanium);border:1px solid var(--rule-dark);background:rgba(12,14,13,.85);padding:4px 9px;border-radius:2px;transition:color .2s,border-color .2s,background .2s}
+.term-copy-btn:hover{color:var(--phosphor);border-color:var(--phosphor)}
+.term-copy-btn.is-copied{color:var(--ink);background:var(--phosphor);border-color:var(--phosphor)}
+
+/* 10. Interactive Simulation Kinetic Bar & Channel Filter Pills */
+.sim-meter{margin-top:12px;height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.sim-meter-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--phosphor),var(--signal));border-radius:3px;transition:width .55s var(--ease)}
+.channel-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.channel-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--rule);border-radius:3px;background:var(--sheet);font-family:Mono,monospace;font-size:11.5px;color:var(--ink);transition:transform .22s var(--ease),border-color .22s,background .22s}
+.channel-chip:hover{transform:translateY(-2px);border-color:var(--ink);background:#fff}
+.channel-chip b{color:var(--signal-ink);font-weight:700}
+
+/* 11. Progressive Scroll Reveal (never hides content without JS) */
+@media (prefers-reduced-motion:no-preference){
+  html.k-ready .k-reveal{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--k-delay,0ms);will-change:opacity,transform}
+  html.k-ready .k-reveal.is-in{opacity:1;transform:none}
+  .folio-panel.is-switching{animation:ovo-panel-enter .42s var(--ease) both}
+  .sheet.is-switching{animation:ovo-sheet-enter .38s var(--ease) both}
+}
+
+/* Keyframes */
+@keyframes ovo-ping{0%{transform:scale(1);opacity:.75}75%,100%{transform:scale(2.5);opacity:0}}
+@keyframes ovo-orbit-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes ovo-orbit-spin-rev{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes ovo-core-breathe{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.18);opacity:1}}
+@keyframes ovo-lcp-rise{from{opacity:.94;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ovo-shimmer-text{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes ovo-signal-sweep{0%{left:-30%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:105%;opacity:0}}
+@keyframes ovo-panel-enter{from{opacity:.15;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes ovo-sheet-enter{from{opacity:.18;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .ovo-progress-rail,.hero-canvas,.evidence-chain::before{display:none!important}
+  .hero-orbital .orbital-ring-dash,.hero-orbital .orbital-ticks,.hero-orbital .orbital-core-pulse,.seal,.hero .dot-live::after{animation:none!important}
+  .hero h1 .hard{color:var(--phosphor)!important;-webkit-text-fill-color:var(--phosphor)!important;background:none!important;animation:none!important}
+  .k-reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
