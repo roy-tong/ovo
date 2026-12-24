@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 
 root = Path(sys.argv[1]).resolve()
 folovo_root = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else root.parent / "Folovo"
-products = ("askovo", "growovo", "verovo", "folovo", "vidovo", "ovo-lab", "verify", "benchmark", "checkup", "vidovo-check", "verovo-check")
+products = ("askovo", "growovo", "verovo", "folovo", "vidovo", "adovo", "ovo-lab", "verify", "benchmark", "checkup", "vidovo-check", "verovo-check")
 pages = (
     {"index.html", "en.html"}
     | {p + n + ".html" for p in ("", "en-") for n in ("cases", "journal", "start", "about", "ventures", "engineering")}
@@ -303,10 +303,18 @@ validate_website_surfaces(manifest)
 validate_folovo_surfaces(manifest)
 validate_workflow()
 releases = json.loads((root / "versions.json").read_text(encoding="utf-8"))
-for preview_only in ("folovo", "vidovo"):
+for preview_only in ("folovo", "vidovo", "adovo"):
     block = releases["products"].get(preview_only) or {}
     assert "stable" not in block, "%s must not claim a stable channel" % preview_only
     assert block.get("preview"), "%s must declare a preview channel" % preview_only
+for adovo_page in ("adovo/index.html", "adovo/en.html"):
+    text = (root / adovo_page).read_text(encoding="utf-8")
+    lowered = text.lower()
+    for marker in ("adovo pilot demo", "<!--VERSION:adovo-ver-->", "<!--VERSION:adovo-preview-->",
+                   "github.com/roy-tong/adovo", "l3", "l2/l3" if "l2/l3" in lowered else "l3",
+                   "https://x.com/elliwoodtong", "https://discord.gg/uqrm8mcxb"):
+        assert marker.lower() in lowered, (adovo_page, marker)
+    assert any(m in lowered for m in ("not a delegated service", "不宣称可委托")), adovo_page
 negative_checks = run_negative_self_checks(manifest)
 
 
