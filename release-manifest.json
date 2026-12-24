@@ -81,7 +81,7 @@
       ],
       "runtime_min_version": "1.4.0",
       "skill": {
-        "path": "SKILL.md",
+        "path": "Adovo/skills/adovo/SKILL.md",
         "sha256": "52541305f4ae2f7c8f481ffe5f6d8ae5af6936faaeaae030342c5c3ad85536dd",
         "version": "2.0.1"
       },
@@ -257,7 +257,7 @@
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
-        "path": "SKILL.md",
+        "path": "Askovo/skills/askovo/SKILL.md",
         "sha256": "5a03fe59a3b3347434b91f8ef27d4a7f43388d1a1d19dfbab839d475a24af504",
         "version": "2.40.2"
       },
@@ -443,7 +443,7 @@
       ],
       "runtime_min_version": "1.8.4",
       "skill": {
-        "path": "SKILL.md",
+        "path": "Folovo/skills/folovo/SKILL.md",
         "sha256": "7c36c9660994952a3c0f6901f6f2ec5da1535b7e7dd3c15c8411ba92103e6944",
         "version": "1.6.4"
       },
@@ -620,7 +620,7 @@
       ],
       "runtime_min_version": "1.1.6",
       "skill": {
-        "path": "SKILL.md",
+        "path": "Growovo/代码仓库/Growovo/skills/growovo-gtm/SKILL.md",
         "sha256": "356d8346f196826d7cfd7a2fd59d24287aeb3ed1542aab5d0efede9f61f7f881",
         "version": "1.20.2"
       },
@@ -798,7 +798,7 @@
       ],
       "runtime_min_version": "1.4.0",
       "skill": {
-        "path": "SKILL.md",
+        "path": "Resovo/skills/resovo/SKILL.md",
         "sha256": "8a61e5a89850e272c983daaea0e99e232ad0aa94cc106e4bfb2c7c32637aff34",
         "version": "1.3.3"
       },
@@ -970,7 +970,7 @@
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
-        "path": "SKILL.md",
+        "path": "Verovo/代码仓库/skills/verovo/SKILL.md",
         "sha256": "c5019c7004a6a5197d265d8b47683b690fb5e6385dd7b45b990e2cdf8f9eabad",
         "version": "2.0.0"
       },
@@ -1155,7 +1155,7 @@
       ],
       "runtime_min_version": "1.8.0",
       "skill": {
-        "path": "SKILL.md",
+        "path": "Vidovo/360-agent/src/agent360/resources/360-editing/SKILL.md",
         "sha256": "58fd8a657e0f680e01be8f2e257156020922f6f5d2d0639752152524c90f0c7c",
         "version": "1.25.1"
       },
