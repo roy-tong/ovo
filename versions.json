@@ -27,7 +27,7 @@
       "demo": "folovo --version"
     },
     "vidovo": {
-      "preview": "1.25.3",
+      "preview": "1.25.4",
       "package": "vidovo",
       "command": "vidovo",
       "demo": "vidovo version"
