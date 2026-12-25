@@ -584,7 +584,7 @@
         "scientific fact pack export for downstream tools"
       ],
       "installation": {
-        "preview": "pip install git+https://github.com/roy-tong/Resovo.git@v1.3.4"
+        "preview": "pip install git+https://github.com/roy-tong/Resovo.git@v1.3.5"
       },
       "prerequisites": [
         "Python 3.9+",

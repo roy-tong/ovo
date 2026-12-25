@@ -33,7 +33,7 @@
       "demo": "vidovo version"
     },
     "resovo": {
-      "preview": "1.3.4",
+      "preview": "1.3.5",
       "package": "resovo",
       "command": "resovo",
       "demo": "resovo --version",
