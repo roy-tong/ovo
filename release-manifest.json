@@ -791,18 +791,18 @@
         {
           "kind": "github_release",
           "note": "URL 是待核验入口；本地构建通过不等于 PyPI/线上已发布或可用。",
-          "url": "https://github.com/roy-tong/Resovo/releases/tag/v1.3.4",
+          "url": "https://github.com/roy-tong/Resovo/releases/tag/v1.3.5",
           "verified": false,
-          "version": "1.3.4"
+          "version": "1.3.5"
         }
       ],
       "runtime_min_version": "1.4.0",
       "skill": {
         "path": "Resovo/skills/resovo/SKILL.md",
         "sha256": "8a61e5a89850e272c983daaea0e99e232ad0aa94cc106e4bfb2c7c32637aff34",
-        "version": "1.3.4"
+        "version": "1.3.5"
       },
-      "skill_version": "1.3.4",
+      "skill_version": "1.3.5",
       "supported_hosts": {
         "adapters": {
           "claude_code": {
@@ -893,7 +893,7 @@
         "boundary": "适配器配置不是实测证据；declared 只表示已声明，smoke_tested 需要本地运行记录，workflow_verified 需要具名真实任务，release_verified 需要发布版本回执；not_supported 表示该宿主不在适用范围。",
         "verified": false
       },
-      "version": "1.3.4"
+      "version": "1.3.5"
     },
     "verovo": {
       "capability_status": "stable",
