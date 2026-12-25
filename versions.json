@@ -1,6 +1,6 @@
 {
   "schema": "ovo.release-channels/1",
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "products": {
     "askovo": {
       "stable": "2.41.0",
@@ -9,31 +9,31 @@
       "demo": "askovo demo"
     },
     "growovo": {
-      "stable": "1.20.2",
+      "stable": "1.20.3",
       "package": "growovo",
       "command": "mkt",
       "demo": "mkt demo"
     },
     "verovo": {
-      "stable": "2.0.1",
+      "stable": "2.0.2",
       "package": "verovo",
       "command": "verovo",
       "demo": "verovo review --sample"
     },
     "folovo": {
-      "preview": "1.6.4",
+      "preview": "1.6.5",
       "package": "folovo",
       "command": "folovo",
       "demo": "folovo --version"
     },
     "vidovo": {
-      "preview": "1.25.1",
+      "preview": "1.25.2",
       "package": "vidovo",
       "command": "vidovo",
       "demo": "vidovo version"
     },
     "resovo": {
-      "preview": "1.3.3",
+      "preview": "1.3.4",
       "package": "resovo",
       "command": "resovo",
       "demo": "resovo --version",
@@ -41,7 +41,7 @@
       "distribution": "github_release"
     },
     "adovo": {
-      "preview": "2.1.0",
+      "preview": "2.1.1",
       "package": "adovo",
       "command": "adovo",
       "demo": "adovo pilot demo",
@@ -50,7 +50,7 @@
     }
   },
   "shared_runtime": {
-    "stable": "1.9.1",
+    "stable": "1.9.2",
     "package": "ovo-lab",
     "command": "ovo-lab"
   }
