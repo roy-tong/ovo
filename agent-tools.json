@@ -509,7 +509,7 @@
         "job runtime, MCP and project-local Skill"
       ],
       "installation": {
-        "preview": "pipx install vidovo==1.25.3"
+        "preview": "pipx install vidovo==1.25.4"
       },
       "prerequisites": [
         "Python 3.10+",
