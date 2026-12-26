@@ -105,7 +105,7 @@
         "local task and billing registry resolution"
       ],
       "installation": {
-        "stable": "pipx install verovo==2.1.1"
+        "stable": "pipx install verovo==2.1.2"
       },
       "prerequisites": [
         "accessible local agent logs or supplier records",
@@ -627,7 +627,7 @@
         "Adovo Proof Bundle (ovo.proof/1) and Verovo ovo.execution-usage/1 export"
       ],
       "installation": {
-        "preview": "pip install git+https://github.com/roy-tong/Adovo.git@v2.1.4"
+        "preview": "pip install git+https://github.com/roy-tong/Adovo.git@v2.1.5"
       },
       "prerequisites": [
         "Python 3.9+",
