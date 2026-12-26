@@ -15,7 +15,7 @@
       "demo": "mkt demo"
     },
     "verovo": {
-      "stable": "2.0.3",
+      "stable": "2.1.1",
       "package": "verovo",
       "command": "verovo",
       "demo": "verovo review --sample"
@@ -27,7 +27,7 @@
       "demo": "folovo --version"
     },
     "vidovo": {
-      "preview": "1.25.4",
+      "preview": "1.25.6",
       "package": "vidovo",
       "command": "vidovo",
       "demo": "vidovo version"
@@ -41,7 +41,7 @@
       "distribution": "github_release"
     },
     "adovo": {
-      "preview": "2.1.2",
+      "preview": "2.1.4",
       "package": "adovo",
       "command": "adovo",
       "demo": "adovo pilot demo",
@@ -50,7 +50,7 @@
     }
   },
   "shared_runtime": {
-    "stable": "1.10.0",
+    "stable": "1.10.1",
     "package": "ovo-lab",
     "command": "ovo-lab"
   }

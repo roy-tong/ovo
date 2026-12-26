@@ -105,7 +105,7 @@
         "local task and billing registry resolution"
       ],
       "installation": {
-        "stable": "pipx install verovo==2.0.3"
+        "stable": "pipx install verovo==2.1.1"
       },
       "prerequisites": [
         "accessible local agent logs or supplier records",
@@ -470,8 +470,8 @@
         "public-redacted acceptance view"
       ],
       "installation": {
-        "stable": "pip install ovo-lab==1.10.0",
-        "preview": "pip install ovo-lab==1.10.0"
+        "stable": "pip install ovo-lab==1.10.1",
+        "preview": "pip install ovo-lab==1.10.1"
       },
       "prerequisites": [
         "one task with a completion claim",
@@ -509,7 +509,7 @@
         "job runtime, MCP and project-local Skill"
       ],
       "installation": {
-        "preview": "pipx install vidovo==1.25.4"
+        "preview": "pipx install vidovo==1.25.6"
       },
       "prerequisites": [
         "Python 3.10+",
@@ -627,7 +627,7 @@
         "Adovo Proof Bundle (ovo.proof/1) and Verovo ovo.execution-usage/1 export"
       ],
       "installation": {
-        "preview": "pip install git+https://github.com/roy-tong/Adovo.git@v2.1.2"
+        "preview": "pip install git+https://github.com/roy-tong/Adovo.git@v2.1.4"
       },
       "prerequisites": [
         "Python 3.9+",
