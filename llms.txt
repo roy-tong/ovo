@@ -18,7 +18,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Product entry: https://roy-tong.github.io/ovo/growovo/ and https://roy-tong.github.io/ovo/growovo/en.html
   Repository: https://github.com/roy-tong/Growovo
 
-- **Verovo**：从买方视角核验 AI 支出，把供应商账单、用量记录和验收结果对应到实际任务；第一项委托只做一个供应商、一个账期。Stable `<!--OVO:verovo-ver-->2.1.1<!--/OVO:verovo-ver-->`。
+- **Verovo**：从买方视角核验 AI 支出，把供应商账单、用量记录和验收结果对应到实际任务；第一项委托只做一个供应商、一个账期。Stable `<!--OVO:verovo-ver-->2.1.2<!--/OVO:verovo-ver-->`。
   Verify AI spend from the buyer side: map supplier charges, usage records and accepted outcomes to actual tasks, then audit the money, measure the behavior and compare tool value. Start with one supplier and one billing period.
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html
   Repository: https://github.com/roy-tong/Verovo
@@ -60,7 +60,7 @@ askovo demo<!--/OVO:askovo-stable-->
 <!--OVO:growovo-stable-->pipx install growovo==1.20.4
 mkt demo<!--/OVO:growovo-stable-->
 
-<!--OVO:verovo-stable-->pipx install verovo==2.1.1
+<!--OVO:verovo-stable-->pipx install verovo==2.1.2
 verovo review --sample<!--/OVO:verovo-stable-->
 
 
