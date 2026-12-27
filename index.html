@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OVO Lab · Research. Build. Prove. — 独立研究与产品实验室</title>
-  <meta name="description" content="OVO Lab 是由 Roy Tong 创立的独立研究与产品实验室：不卖软件工具，直接交付增长结果（RaaS）与中立 Agent 经济度量。涵盖 Verovo v2.0.2、Adovo v2.1.1（preview）、Growovo、Askovo、Folovo、Vidovo 与 Resovo。">
+  <meta name="description" content="OVO Lab 是由 Roy Tong 创立的独立研究与产品实验室：不卖软件工具，直接交付增长结果（RaaS）与中立 Agent 经济度量。聚焦三大主线 Verovo（AI 账单与交付核验）、Adovo（全渠道买量与社媒外联增长）、Resovo（实证用研、科研内核与报告 Deck），以及独立影像支线 Vidovo。">
   <link rel="canonical" href="https://roy-tong.github.io/ovo/">
   <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/">
   <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/en.html">
@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="assets/ovo.css?v=if-v3">
   <script defer src="assets/app.js?v=delegate-v4"></script>
   <script defer src="assets/home.js?v=home-v2"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchOrganization","name":"OVO Lab","alternateName":"OVO Lab — Independent Research & Product Lab","url":"https://roy-tong.github.io/ovo/","founder":{"@type":"Person","name":"Roy Tong","url":"https://roy-tong.github.io/","sameAs":["https://github.com/roy-tong","https://x.com/elliwoodtong"]},"sameAs":["https://roy-tong.github.io/academic/","https://github.com/roy-tong/ovo-lab","https://github.com/roy-tong/Askovo","https://github.com/roy-tong/Growovo","https://github.com/roy-tong/Verovo","https://github.com/roy-tong/Folovo","https://github.com/roy-tong/Vidovo","https://x.com/elliwoodtong"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchOrganization","name":"OVO Lab","alternateName":"OVO Lab — Independent Research & Product Lab","url":"https://roy-tong.github.io/ovo/","founder":{"@type":"Person","name":"Roy Tong","url":"https://roy-tong.github.io/","sameAs":["https://github.com/roy-tong","https://x.com/elliwoodtong"]},"sameAs":["https://roy-tong.github.io/academic/","https://github.com/roy-tong/Verovo","https://github.com/roy-tong/Adovo","https://github.com/roy-tong/Resovo","https://github.com/roy-tong/Vidovo","https://x.com/elliwoodtong"]}</script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -112,17 +112,16 @@
           <div class="docket-wrap">
             <div class="task-preview">
               <div class="tabs" role="group" aria-label="样例交付物">
-                <button type="button" data-select="0" aria-pressed="true" aria-controls="preview-verovo"><b>Verovo</b><span>对账与路由</span></button>
-                <button type="button" data-select="1" aria-pressed="false" aria-controls="preview-adovo"><b>Adovo</b><span>买量</span></button>
-                <button type="button" data-select="2" aria-pressed="false" aria-controls="preview-growovo"><b>Growovo</b><span>增长</span></button>
-                <button type="button" data-select="3" aria-pressed="false" aria-controls="preview-askovo"><b>Askovo</b><span>研究</span></button>
+                <button type="button" data-select="0" aria-pressed="true" aria-controls="preview-verovo"><b>Verovo</b><span>核账与路由</span></button>
+                <button type="button" data-select="1" aria-pressed="false" aria-controls="preview-adovo"><b>Adovo</b><span>全渠道增长</span></button>
+                <button type="button" data-select="2" aria-pressed="false" aria-controls="preview-resovo"><b>Resovo</b><span>实证与科研</span></button>
               </div>
               <div class="sheets">
                 <article class="sheet" id="preview-verovo" data-plate="0" aria-labelledby="q-verovo">
-                  <div class="sheet-head"><span>交付工单 · EVIDENCE DOCKET</span><span>V-200 · 账单与工具核验</span></div>
-                  <h2 id="q-verovo">这笔 AI 账单有没有多收？选的工具值不值？</h2>
+                  <div class="sheet-head"><span>交付工单 · EVIDENCE DOCKET</span><span>V-200 · 账单、交付与工具核验</span></div>
+                  <h2 id="q-verovo">这笔 AI 账单有没有多收？任务真做完了吗？</h2>
                   <dl class="fields">
-                    <div><dt>核清费用</dt><dd>同条回复在日志里记了 3 遍，按原单去重后才能核清真实金额。</dd></div>
+                    <div><dt>核清费用与交付</dt><dd>同条回复在日志里记了 3 遍，按原单去重并校验 Proof Bundle 后才能核清真实交付。</dd></div>
                     <div><dt>挑出好工具</dt><dd>144 题实测发现：AI 有 97.9% 情况下默认只点排第一的工具。</dd></div>
                   </dl>
                   <details class="more">
@@ -132,61 +131,43 @@
                   </details>
                   <div class="sheet-foot">
                     <a href="verovo/">进入 Verovo ↗</a>
-                    <span class="stamp">已开源</span>
+                    <span class="stamp">466★ 开源旗舰</span>
                   </div>
                 </article>
 
                 <article class="sheet" id="preview-adovo" data-plate="1" aria-labelledby="q-adovo">
-                  <div class="sheet-head"><span>交付工单 · EVIDENCE DOCKET</span><span>AD-201 · PREVIEW</span></div>
-                  <h2 id="q-adovo">国内外 11 个渠道买量，怎么先止损再放量？</h2>
+                  <div class="sheet-head"><span>交付工单 · EVIDENCE DOCKET</span><span>AD-300 · 买量 + 社媒外联 + 承接页</span></div>
+                  <h2 id="q-adovo">国内外买量与日常社媒外联，怎么先止损再拿真净利？</h2>
                   <dl class="fields">
-                    <div><dt>老板定红线</dt><dd>5 步定好目标、预算和单价上限；新计划默认暂停，审核通过再放行。</dd></div>
-                    <div><dt>按净利算账</dt><dd>扣掉自然增长与退款，只算真新客和真净利；没有接口的渠道配 2 分钟操作卡。</dd></div>
+                    <div><dt>付费与有机一体</dt><dd>覆盖 11 渠道买量策略与授权社媒/B2B 触达（已并入原 Growovo 独立回读与跟进账本）。</dd></div>
+                    <div><dt>按净利与商机算账</dt><dd>内置创意与商品页库存门禁，扣掉自然基线与退款，只算真新客净利与合格商机。</dd></div>
                   </dl>
                   <details class="more">
                     <summary>每天只看 10 行简报</summary>
-                    <p>每天汇总花了多少、净增多少、哪条该停，遇到商品断货或超止损线自动暂停。</p>
-                    <p class="revised"><span>当前阶段</span>开源预览，支持离线跑通全部演示；外部客户真实账期验证推进中。</p>
+                    <p>每天汇总花了多少、净增多少、哪条该停，外发必做独立回读，商品断货或超止损线自动暂停。</p>
+                    <p class="revised"><span>当前阶段</span>开源预览，支持离线跑通演示；外部客户真实账期验证推进中。</p>
                   </details>
                   <div class="sheet-foot">
                     <a href="adovo/">查看 Adovo ↗</a>
-                    <span class="stamp">PREVIEW</span>
+                    <span class="stamp">商业主线</span>
                   </div>
                 </article>
 
-                <article class="sheet" id="preview-growovo" data-plate="2" aria-labelledby="q-growovo">
-                  <div class="sheet-head"><span>交付工单 · EVIDENCE DOCKET</span><span>G-014 · SPECIMEN</span></div>
-                  <h2 id="q-growovo">试用邀请发出后，该跟进谁？</h2>
+                <article class="sheet" id="preview-resovo" data-plate="2" aria-labelledby="q-resovo">
+                  <div class="sheet-head"><span>交付工单 · EVIDENCE DOCKET</span><span>R-200 · 用研 + 科研 + 深度报告</span></div>
+                  <h2 id="q-resovo">这项产品投入或研究假设，真有一手证据支撑吗？</h2>
                   <dl class="fields">
-                    <div><dt>投递回执</dt><dd>邮件服务已接受邀请，外发后独立回读确认送达，尚未收到回复。</dd></div>
-                    <div><dt>下一步</dt><dd>记下投递回执，等待回复；绝不把发送量充作商机。</dd></div>
+                    <div><dt>一手证据与反例</dt><dd>整合原 Askovo 商业用研与 Folovo 信号简报：10.9 万条真实评论直接把硬件立项改为先验证导出。</dd></div>
+                    <div><dt>上游改动自动告警</dt><dd>改一条假设或新添反例，下游定理、未投买量卖点与报告 Deck 自动标记过期重审。</dd></div>
                   </dl>
                   <details class="more">
-                    <summary>查看用户回复</summary>
-                    <p>“装好了，第一份报告在哪里看？”</p>
-                    <p class="revised"><span>下一步</span>发给对方上手指引，等首份报告生成后再记录首次使用。</p>
+                    <summary>查看复审与交付出口</summary>
+                    <p>同一套证据账本既能导出给 Adovo 的买手痛点正本，也能守护跨会话学术论文并编译静态 HTML Deck。</p>
+                    <p class="revised"><span>底线</span>合成用户绝不充当需求证据，未经核对的数字不进成稿。</p>
                   </details>
                   <div class="sheet-foot">
-                    <a href="cases.html#growovo-evidence">看持续运营案例 ↗</a>
-                    <span class="stamp">样例</span>
-                  </div>
-                </article>
-
-                <article class="sheet" id="preview-askovo" data-plate="3" aria-labelledby="q-askovo">
-                  <div class="sheet-head"><span>交付工单 · EVIDENCE DOCKET</span><span>A-018 · SPECIMEN</span></div>
-                  <h2 id="q-askovo">导出功能值得重做吗？</h2>
-                  <dl class="fields">
-                    <div><dt>用户反馈</dt><dd>“每次分享报告，我都得先改一遍导出的表格。”</dd></div>
-                    <div><dt>初步建议</dt><dd>先弄清用户在改哪些内容，再定开发范围。</dd></div>
-                  </dl>
-                  <details class="more">
-                    <summary>加入一条访谈</summary>
-                    <p>“我只想把内部备注这一列去掉。”</p>
-                    <p class="revised"><span>复审建议</span>先测试能否在导出时选择字段，并将痛点哈希同步给上游。</p>
-                  </details>
-                  <div class="sheet-foot">
-                    <a href="cases.html#askovo-evidence">看研究案例 ↗</a>
-                    <span class="stamp">样例</span>
+                    <a href="resovo/">进入 Resovo ↗</a>
+                    <span class="stamp">研究主线</span>
                   </div>
                 </article>
               </div>
@@ -292,20 +273,20 @@
         <div class="register">
           <div class="register-head" aria-hidden="true"><span>数字</span><span>干了什么</span><span>结果与教训</span><span>看原文</span></div>
           <a class="row" href="verovo/">
-            <span class="fig fig-cmp"><span data-count="401" data-suffix="★">401★</span> / 26仓</span>
+            <span class="fig fig-cmp"><span data-count="466" data-suffix="★">466★</span> / 26仓</span>
             <span class="job">拆了 110+ 个 AI 计费软件，27 个修复合入 26 个外部开源仓<em>Verovo · 核清账单与选工具</em></span>
             <span class="got">抓出 45+ 个算错钱漏洞（最高虚高 8.5 倍），补丁被 claude-hud（29.4k★）、codeburn（12.2k★）、openlit 等 26 个项目正式合并（合计 71,541★）；另在 144 题实测中证实 AI 有 97.9% 情况只选第一个工具。</span>
             <span class="go">看详情 ↗</span>
           </a>
           <a class="row" href="https://roy-tong.github.io/notes/askovo-from-information-to-product-decisions/">
             <span class="fig" data-count="109429">109,429</span>
-            <span class="job">十万条社区评论改了研发顺序<em>Askovo · 做调研</em></span>
+            <span class="job">十万条社区评论改了研发顺序<em>Resovo（原 Askovo）· 实证用研</em></span>
             <span class="got">拉了 8 个社区两年十万条真实评论：大家聊发球监测仪超过 1,300 次，聊挥杆切片 App 只有 8 次，流失全卡在导出摩擦。团队据此先做软件和导出，再决定要不要碰专用硬件。</span>
             <span class="go">读案例 ↗</span>
           </a>
           <a class="row" href="https://roy-tong.github.io/notes/growovo-why-growth-is-the-bottleneck/">
             <span class="fig">73 → 0</span>
-            <span class="job">一夜发 73 条推文，0 个新 Star<em>Growovo · 翻车复盘</em></span>
+            <span class="job">一夜发 73 条推文，0 个新 Star<em>Adovo（原 Growovo）· 翻车复盘</em></span>
             <span class="got">一次公开的发布夜翻车，顺手抓出平台静默吞帖——接口返回 200，帖子压根没发出去。这直接逼出了 Growovo 的核心规矩：外发后必须独立回读，查不到就标成「未定」。</span>
             <span class="go">看复盘 ↗</span>
           </a>
@@ -339,144 +320,94 @@
       <div class="frame" id="ventures">
         <p class="chapter-tag">02 · OVO LAB VENTURES</p>
         <div class="section-head">
-          <h2>不卖软件工具，用开源系统配合专家交付结果。</h2>
-          <p>挑的都是 AI 越强、老板反而越头疼的真生意：AI 账单核不清、好工具挑不准（Verovo），国内外 11 渠道买量止损难（Adovo），日常社媒运营没人盯（Growovo），报告写了一堆不敢拍板（Askovo），外加证据内容创作（Folovo）、全景剪辑（Vidovo）与科研内核（Resovo）。</p>
+          <h2>聚焦三大核心主线，外加一条独立影像支线。</h2>
+          <p>砍掉冗余工具名，把能力收敛到真能解决经营痛点的三套核心系统：<strong>Verovo</strong>（核清 AI 账单与任务交付、筛选好工具与好内容）、<strong>Adovo</strong>（整合国内外 11 渠道付费买量、日常社媒/B2B 外联与创意承接页）、<strong>Resovo</strong>（整合一手买手用研、科研防漂移内核与深度报告/Deck）；同时保留独立创作者开源支线 <strong>Vidovo</strong>（空间摄影与全景智能剪辑）。</p>
         </div>
 
         <div class="folio" data-folios>
-          <div class="folio-index" role="group" aria-label="选择一项产品或服务">
+          <div class="folio-index" role="group" aria-label="选择一项核心产品">
             <button type="button" data-folio="verovo" aria-pressed="true" aria-controls="folio-verovo">
               <span class="idx">01</span><span class="pname">Verovo</span>
-              <span class="role">AI 账单核验与独立工具推荐 · 开源旗舰</span>
+              <span class="role">AI 账单/交付核验与工具推荐目录 · 466★ 开源旗舰</span>
               <span class="role-en">Know what your agents cost. Know what they deliver.</span>
             </button>
             <button type="button" data-folio="adovo" aria-pressed="false" aria-controls="folio-adovo">
               <span class="idx">02</span><span class="pname">Adovo</span>
-              <span class="role">国内外 11 渠道买量与净利对账 · Preview</span>
-              <span class="role-en">Stop the bleed first. Scale verified profit.</span>
+              <span class="role">全渠道商业增长（买量 + 社媒外联 + 创意改页）· 商业主线</span>
+              <span class="role-en">Test what converts. Scale what pays back. · Find users. Grow adoption.</span>
             </button>
-            <button type="button" data-folio="growovo" aria-pressed="false" aria-controls="folio-growovo">
-              <span class="idx">03</span><span class="pname">Growovo</span>
-              <span class="role">收入增长与 B2B 销售开发 · 挑战实验</span>
-              <span class="role-en">Find users. Grow adoption.</span>
+            <button type="button" data-folio="resovo" aria-pressed="false" aria-controls="folio-resovo">
+              <span class="idx">03</span><span class="pname">Resovo</span>
+              <span class="role">实证用研、科研连续性内核与报告/Deck · 研究主线</span>
+              <span class="role-en">Build what people actually need. · From signal to folio.</span>
             </button>
-            <button type="button" data-folio="askovo" aria-pressed="false" aria-controls="folio-askovo">
-              <span class="idx">04</span><span class="pname">Askovo</span>
-              <span class="role">实证研究与需求验证 · 专项研究</span>
-              <span class="role-en">Build what people actually need.</span>
-            </button>
-            <button type="button" data-folio="folovo" aria-pressed="false" aria-controls="folio-folovo">
-              <span class="idx">05</span><span class="pname">Folovo</span>
-              <span class="role">专业内容生产与创意 HTML Deck · Early Preview</span>
-              <span class="role-en">From signal to folio.</span>
-            </button>
-            <p class="index-note">每项服务交回工作本身，也交回它的证据——不是一句“已完成”。</p>
+            <p class="index-note">原 Growovo 已整体并入 Adovo；原 Askovo 与 Folovo（情报/报告/Deck）已整体并入 Resovo。</p>
           </div>
 
           <div class="folio-panels">
             <article class="folio-panel" id="folio-verovo" data-folio-panel="verovo" style="--accent:var(--verovo)">
-              <div class="folio-head"><span class="state">开源旗舰 · 401★ · 26 个外部开源仓合入</span><span>01 / 05</span></div>
-              <h3>核清 AI 的每笔账单，筛出真正值钱的工具与内容。</h3>
-              <p>当 AI 开始替人调外部工具、读评测并直接花钱，Verovo 站在买方这边帮你算清两笔账：先对照原单核清有没有多收钱，再结合真实任务表现筛出靠谱的工具与内容，直接生成可插进现有 AI 系统的推荐配置，绝不收工具商买榜费。</p>
+              <div class="folio-head"><span class="state">开源第一旗舰 · 466★ · 26 个外部开源仓合入</span><span>01 / 03</span></div>
+              <h3>核清 AI 的每笔账单与交付证据，筛出真正值钱的工具与内容。</h3>
+              <p>当 AI 开始替人调外部工具、读评测并直接花钱，Verovo 站在买方这边帮你算清两笔账：先对照原单与五态 Proof Bundle 核清有没有多收钱、活干没干完，再结合真实任务表现筛出靠谱的工具与内容，直接生成推荐配置，绝不收工具商买榜费。</p>
               <div class="specimen-strip" aria-label="Verovo 核心实绩">
-                <div><span>开源口碑</span><strong>401★ · 27 PR 合入 26 仓</strong></div>
+                <div><span>开源口碑</span><strong>466★ · 27 PR 合入 26 仓</strong></div>
                 <div><span>144 题实测</span><strong>97.9% 默认只看第 1 位</strong></div>
-                <div><span>数据隐私</span><strong>纯本地离线 · 零上传</strong></div>
+                <div><span>数据隐私</span><strong>纯本地 CLI + 浏览器 WASM</strong></div>
               </div>
-              <p class="diff">模型网关靠流量赚钱，既当运动员又当裁判没法自证中立；Verovo 把账单核验、工具优选与“看过 / 提到 / 采纳 / 下单”内容归因分开算明白。</p>
+              <p class="diff">模型网关靠流量赚钱，既当运动员又当裁判没法自证中立；Verovo 把账单核验、离线交付校验与“看过 / 提到 / 采纳 / 下单”内容归因分开算明白。</p>
               <dl class="spec">
-                <div><dt>适合谁</dt><dd>每月 AI 与外部工具开销较大、想核清账单和挑好工具的企业与产品团队</dd></div>
-                <div><dt>带什么</dt><dd>一个月的供应商账单和本地日志，或一组准备对比的外部工具</dd></div>
+                <div><dt>适合谁</dt><dd>每月 AI 与外部工具开销较大、想核清账单与任务交付并挑好工具的企业与开发者</dd></div>
+                <div><dt>带什么</dt><dd>一个月的供应商账单和本地日志、一份任务 Proof Bundle，或一组候选工具</dd></div>
                 <div><dt>带走什么</dt><dd>逐项差异核对表、缺失凭证清单，以及可直接落地的工具推荐白名单</dd></div>
               </dl>
               <div class="folio-links">
                 <a href="verovo/">进入 Verovo →</a>
+                <a href="verify/">浏览器离线核验 (WASM) ↗</a>
                 <a href="cases.html#verovo-evidence">看重复费用如何被发现 ↗</a>
-                <a href="verify/">浏览器离线核验 ↗</a>
               </div>
             </article>
 
             <article class="folio-panel" id="folio-adovo" data-folio-panel="adovo" style="--accent:var(--signal-ink)">
-              <div class="folio-head"><span class="state">买量增长 · 国内外 11 渠道 · PREVIEW</span><span>02 / 05</span></div>
-              <h3>买量先止损，再放大经得起对账的真净利。</h3>
-              <p>覆盖国内（公众号、小红书、抖音、视频号、B 站）与海外（Meta、Instagram、Google、YouTube、TikTok、X）共 11 个渠道、110 条实盘策略。老板 5 步定好预算与红线，没有写接口的渠道配 2 分钟操作卡，每天只看 10 行决策简报。当前为开源预览，暂不宣称可委托。</p>
+              <div class="folio-head"><span class="state">全渠道商业增长 · 买量 + 社媒外联 + 承接页 · PREVIEW</span><span>02 / 03</span></div>
+              <h3>买量拿当期订单，社媒外联降综合成本，按真净利与合格商机算账。</h3>
+              <p>整合原 Adovo（国内外 11 渠道 110 条买量策略）、原 Growovo（授权社媒运营、社区互动、红人/B2B 外联与 SEO/GEO）及原 Folovo 营销侧（多平台广告脚本与商品承接页改稿）。老板 5 步锁死预算红线，新计划默认暂停，外发强制独立回读，商品断货自动熔断。当前处于工程预览，外部客户真实账期验证推进中，暂不宣称可委托。</p>
               <div class="specimen-strip" aria-label="Adovo 核心特点">
-                <div><span>渠道覆盖</span><strong>国内 5 渠道 + 海外 6 渠道</strong></div>
-                <div><span>预算安全</span><strong>默认暂停 · 断货自动熔断</strong></div>
-                <div><span>当前阶段</span><strong>Preview · 真实账期推进中</strong></div>
+                <div><span>全栈获客</span><strong>11 渠道买量 + 社媒/B2B 外联</strong></div>
+                <div><span>执行风控</span><strong>默认暂停 · 断货熔断 · 独立回读</strong></div>
+                <div><span>对账口径</span><strong>实收新客净利 &amp; 合格商机</strong></div>
               </div>
-              <p class="diff">直接承接 Askovo 找到的真实买手痛点、联动 Folovo 改写创意与页面，再由 Verovo 扣掉自然基线与退款算清真净利。</p>
+              <p class="diff">上游只读绑定 Resovo 买手痛点正本，内部打通“48 小时付费快测胜出卖点 → 日常社媒与 SEO/GEO 放大”，下游交 Verovo 核算全成本 CPAO。</p>
               <dl class="spec">
-                <div><dt>适合谁</dt><dd>有线上买量预算、想先停掉无效消耗的出海独立站与国内内容获客品牌</dd></div>
-                <div><dt>怎么上手</dt><dd>本地运行 <code>adovo pilot demo</code> 或打开中文可视化工作台体验 5 步流程</dd></div>
-                <div><dt>资金边界</dt><dd>广告费始终留在客户自己账户，预算上限由老板亲自确认，不碰资金池</dd></div>
+                <div><dt>适合谁</dt><dd>有线上获客预算、希望先停掉无效损耗并压低综合获客成本（MER）的品牌、独立站与 B2B 团队</dd></div>
+                <div><dt>怎么上手</dt><dd>本地运行 <code>adovo pilot demo</code> 或启动可视化工作台体验付费与有机一体流程</dd></div>
+                <div><dt>资金边界</dt><dd>广告费始终留在客户自己账户，预算与账号配额由负责人亲自确认，绝不碰资金池</dd></div>
               </dl>
               <div class="folio-links">
                 <a href="adovo/">进入 Adovo →</a>
-                <a href="https://github.com/roy-tong/Adovo">GitHub Release ↗</a>
+                <a href="cases.html#growovo-evidence">看外发独立回读案例 ↗</a>
+                <a href="https://github.com/roy-tong/Adovo">GitHub 仓库 ↗</a>
               </div>
             </article>
 
-            <article class="folio-panel" id="folio-growovo" data-folio-panel="growovo" style="--accent:var(--growovo)">
-              <div class="folio-head"><span class="state">PROFESSIONAL SERVICES · 挑战实验</span><span>03 / 05</span></div>
-              <h3>交付合格商机，而不是发送量。</h3>
-              <p>Growovo 研究目标市场、发现合格机会、在授权渠道内触达和跟进，交付买家认可的合格商机或实际到会的会议。发送、回复和首用分别记账，与 Adovo 并联拉低综合获客成本。</p>
-              <div class="specimen-strip" aria-label="Growovo 证据剖面">
-                <div><span>AUTHORIZATION</span><strong>Quota &amp; Scope Gated</strong></div>
-                <div><span>RUNTIME CHECK</span><strong>Independent Readback</strong></div>
-                <div><span>BOUNDARY</span><strong>Send Volume ≠ Pipeline</strong></div>
+            <article class="folio-panel" id="folio-resovo" data-folio-panel="resovo" style="--accent:var(--askovo)">
+              <div class="folio-head"><span class="state">实证与科研引擎 · 合并原 Askovo &amp; Folovo 研究侧</span><span>03 / 03</span></div>
+              <h3>从一手买手反馈、行业信号到学术论文，共用一套防漂移证据账本。</h3>
+              <p>整合原 Askovo（24 源评论采集、七节点商业推理主链、需求验证与 IPD 组合分析）、Resovo 确定性科研内核（7 类原子原语、代码运行回执与 L1–L4 投稿门禁）以及原 Folovo 研究交付线（AIHOT/RSS/arXiv 信号追踪、深度长文与静态 HTML Deck 编译）。上游假设或用户数据一变，下游定理、未投买量卖点与报告自动标红重审。</p>
+              <div class="specimen-strip" aria-label="Resovo 核心剖面">
+                <div><span>商业用研模式</span><strong>场景 → 痛点 → 商业主链</strong></div>
+                <div><span>科研防漂移模式</span><strong>7 类原语 · 级联失效传播</strong></div>
+                <div><span>交付出口</span><strong>痛点正本 / 论文门禁 / HTML Deck</strong></div>
               </div>
-              <p class="diff">通用 Agent 能写销售邮件。Growovo 把目标市场、渠道授权、真实反馈和商机质量放在同一条履约链上。</p>
+              <p class="diff">通用大模型两分钟能编一份漂亮报告；Resovo 保留全部反例与脚本运行哈希，合成用户不冒充真实需求，证据不足时直接停下。</p>
               <dl class="spec">
-                <div><dt>适合谁</dt><dd>已有可销售产品、缺少完整销售开发团队的 B2B 软件与科技企业</dd></div>
-                <div><dt>带什么</dt><dd>产品事实 + 目标市场 + 渠道与账号授权 + 预算</dd></div>
-                <div><dt>带走什么</dt><dd>合格商机、实际到会、跟进记录与完整成本</dd></div>
+                <div><dt>适合谁</dt><dd>需要做重大产品与选品决策的创始人、长周期学术研究者与深度行业分析师</dd></div>
+                <div><dt>带什么</dt><dd>一项有投入代价的产品决定、一个论文仓库，或一个需要实证核查的研究选题</dd></div>
+                <div><dt>带走什么</dt><dd>哈希锁定的痛点正本、决策简报、投稿级一致性报告或静态 HTML 演示稿</dd></div>
               </dl>
               <div class="folio-links">
-                <a href="cases.html#growovo-evidence">看执行如何留下回执 ↗</a>
-                <a href="growovo/">进入 Growovo →</a>
-              </div>
-            </article>
-
-            <article class="folio-panel" id="folio-askovo" data-folio-panel="askovo" style="--accent:var(--askovo)">
-              <div class="folio-head"><span class="state">PROFESSIONAL SERVICES · 专项研究</span><span>04 / 05</span></div>
-              <h3>用一手证据，验证一项产品决定。</h3>
-              <p>Askovo 不只整理公开资料。它在约定范围内组织真实用户研究、需求访谈、概念测试和反证收集，把证据、未决风险和可复审的决定依据一起交回，同时作为全家族唯一痛点正本。</p>
-              <div class="specimen-strip" aria-label="Askovo 证据剖面">
-                <div><span>REASONING CHAIN</span><strong>Scene → Need → Business</strong></div>
-                <div><span>AUDIT RULE</span><strong>Counterexamples Kept</strong></div>
-                <div><span>BOUNDARY</span><strong>Synthetic ≠ Demand</strong></div>
-              </div>
-              <p class="diff">通用 Agent 能写研究计划。Askovo 把真实样本、反例和覆盖缺口带回来；合成用户不冒充实证。</p>
-              <dl class="spec">
-                <div><dt>适合谁</dt><dd>创始人、产品经理和用户研究员</dd></div>
-                <div><dt>带什么</dt><dd>一项有投入代价的产品决定 + 现有材料 + 研究授权</dd></div>
-                <div><dt>带走什么</dt><dd>一手证据、反例、决策简报与复审入口</dd></div>
-              </dl>
-              <div class="folio-links">
-                <a href="cases.html#askovo-evidence">看证据如何改变研发顺序 ↗</a>
-                <a href="askovo/">进入 Askovo →</a>
-              </div>
-            </article>
-
-            <article class="folio-panel" id="folio-folovo" data-folio-panel="folovo" style="--accent:var(--folovo)">
-              <div class="folio-head"><span class="state">CONTENT &amp; CREATIVE · EARLY PREVIEW</span><span>05 / 05</span></div>
-              <h3>把持续信息优势，做成经得起核对的作品。</h3>
-              <p>Folovo 围绕行业信号、研究成果与创意方向，先建证据账本与叙事架构，再产出有来源、有判断的专业内容与静态 HTML Deck。当前处于 Early Preview，暂不宣称可委托。</p>
-              <div class="specimen-strip" aria-label="Folovo 证据剖面">
-                <div><span>METHOD</span><strong>Creative Direction First</strong></div>
-                <div><span>OUTPUT</span><strong>Brief / Draft / Static HTML</strong></div>
-                <div><span>BOUNDARY</span><strong>L2/L3 Pending · No PPTX</strong></div>
-              </div>
-              <p class="diff">通用模型能按 prompt 写两千字。Folovo 把来源、反证和平台限制放进生产线；证据不够时停下。</p>
-              <dl class="spec">
-                <div><dt>适合谁</dt><dd>内容创作者、编辑、独立开发者与研究者</dd></div>
-                <div><dt>从什么开始</dt><dd>一个真想写的题 + 你的 Agent</dd></div>
-                <div><dt>你会得到</dt><dd>选题、证据简报、大纲与平台成稿</dd></div>
-              </dl>
-              <div class="folio-links">
-                <a href="folovo/">进入 Folovo →</a>
-                <a href="https://github.com/roy-tong/Folovo">看源码 ↗</a>
+                <a href="resovo/">进入 Resovo →</a>
+                <a href="cases.html#askovo-evidence">看十万条评论改变研发顺序 ↗</a>
+                <a href="https://github.com/roy-tong/Resovo">GitHub 仓库 ↗</a>
               </div>
             </article>
           </div>
@@ -484,25 +415,14 @@
 
         <div class="incubation-card">
           <div>
-            <p class="inc-tag">INCUBATION · SPATIAL CINEMATOGRAPHY · 工程候选</p>
+            <p class="inc-tag">INDEPENDENT CREATOR TRACK · 独立创作者开源支线 · v1.25.6</p>
             <h3>Vidovo — 空间摄影与全景智能剪辑</h3>
-            <p>Understand → Plan → Render：用确定性空间引擎 UEP 计算时间、坐标与相机轨迹，让模型负责镜头语言判断。已通 CapCut 9.9.0 真机闭环与 360 原片实测；真实 VLM、双人 Gold Set 与 Premiere/Resolve 宿主验收仍在进行，尚未进入专业服务委托列表。</p>
+            <p>独立于企业增长主线之外的开源影像产品：面向 Insta360 / DJI Osmo 360 玩家与专业视频剪辑师，用内置确定性空间与时间线引擎计算坐标、地平线校平与运镜轨迹，直接输出成片 MP4 或可导入 CapCut（已通 9.9.0 真机 7/7 验证）、Premiere、DaVinci Resolve 继续精剪的工程文件。</p>
           </div>
           <div class="folio-links" style="margin-top:0">
-            <a href="vidovo/">进入 Vidovo →</a>
+            <a href="vidovo/">进入 Vidovo 独立支线 →</a>
+            <a href="vidovo-check/">剪辑工程离线体检 ↗</a>
             <a href="https://github.com/roy-tong/Vidovo">GitHub ↗</a>
-          </div>
-        </div>
-
-        <div class="incubation-card" style="border-left-color:var(--verovo)">
-          <div>
-            <p class="inc-tag" style="color:var(--verovo)">RESEARCH KERNEL · FOUNDER TRACK · v1.3.3</p>
-            <h3>Resovo — 确定性个人科研实验室内核</h3>
-            <p>解决跨会话论文写作中假设变更、定理断裂与回执漂移问题：以 7 类确定性科研原语、检查点与分级 Gate 保障每条引理、实验回执与手稿的一致性（创始人自用与实验室内部研究底座）。</p>
-          </div>
-          <div class="folio-links" style="margin-top:0">
-            <a href="https://github.com/roy-tong/Resovo">GitHub ↗</a>
-            <a href="https://roy-tong.github.io/academic/">研究门户 ↗</a>
           </div>
         </div>
       </div>
@@ -551,8 +471,8 @@
         </div>
 
         <div class="eng-actions">
-          <a class="btn btn-phosphor btn-sm" href="ovo-lab/">查看 ovo-lab 共享层 →</a>
-          <a class="btn btn-outline-dark btn-sm" href="verify/">打开浏览器在线校验 (WASM)</a>
+          <a class="btn btn-phosphor btn-sm" href="verify/">打开浏览器离线核验 (WASM) →</a>
+          <a class="btn btn-outline-dark btn-sm" href="engineering.html">查看开源工程与架构</a>
           <a class="link" style="color:var(--paper)" href="https://github.com/roy-tong">GitHub 公共工程档案 ↗</a>
           <a class="link" style="color:var(--paper)" href="llms.txt">llms.txt ↗</a>
         </div>
@@ -572,15 +492,15 @@
             <div class="svc-group" role="group" aria-label="选择一项服务">
               <button type="button" data-delegate-service="verovo" aria-pressed="true">
                 <span class="svc-name"><span class="svc-tick" aria-hidden="true">✓</span>Verovo</span>
-                <span class="svc-role">AI 经济核验与财务运营</span>
+                <span class="svc-role">AI 账单/交付核验与工具优选</span>
               </button>
-              <button type="button" data-delegate-service="growovo" aria-pressed="false">
-                <span class="svc-name"><span class="svc-tick" aria-hidden="true">✓</span>Growovo</span>
-                <span class="svc-role">收入增长与销售开发</span>
+              <button type="button" data-delegate-service="adovo" aria-pressed="false">
+                <span class="svc-name"><span class="svc-tick" aria-hidden="true">✓</span>Adovo</span>
+                <span class="svc-role">全渠道买量、社媒外联与净利对账</span>
               </button>
-              <button type="button" data-delegate-service="askovo" aria-pressed="false">
-                <span class="svc-name"><span class="svc-tick" aria-hidden="true">✓</span>Askovo</span>
-                <span class="svc-role">实证研究与需求验证</span>
+              <button type="button" data-delegate-service="resovo" aria-pressed="false">
+                <span class="svc-name"><span class="svc-tick" aria-hidden="true">✓</span>Resovo</span>
+                <span class="svc-role">商业实证用研、科研内核与报告 Deck</span>
               </button>
             </div>
 
@@ -708,17 +628,16 @@
           </a>
           <p>OVO Lab 是由 Roy Tong 创立的独立研究与产品实验室。研究与商业双支柱，开源工程验证交付。MIT 许可，公开构建。</p>
         </div>
-        <div class="foot-links" aria-label="生态入口">
+        <div class="foot-links" aria-label="核心入口">
           <a href="https://roy-tong.github.io/">Roy Tong ↗</a>
           <a href="https://roy-tong.github.io/academic/">Research ↗</a>
           <a href="ventures.html">Ventures</a>
           <a href="engineering.html">Engineering</a>
-          <a href="ovo-lab/">ovo-lab</a>
-          <a href="https://github.com/roy-tong/Askovo">Askovo ↗</a>
-          <a href="https://github.com/roy-tong/Growovo">Growovo ↗</a>
-          <a href="https://github.com/roy-tong/Verovo">Verovo ↗</a>
-          <a href="https://github.com/roy-tong/Folovo">Folovo ↗</a>
-          <a href="https://github.com/roy-tong/Vidovo">Vidovo ↗</a>
+          <a href="verovo/">Verovo</a>
+          <a href="adovo/">Adovo</a>
+          <a href="resovo/">Resovo</a>
+          <a href="vidovo/">Vidovo</a>
+          <a href="verify/">Verify (WASM)</a>
           <a href="https://github.com/roy-tong">GitHub ↗</a>
           <a href="https://x.com/elliwoodtong">X ↗</a>
           <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a>

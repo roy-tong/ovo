@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Resovo · 实证研究、科研内核与深度报告工作台</title>
+  <meta name="description" content="OVO Lab 统一实证研究与知识工作台：整合商业用户研究与需求验证（原 Askovo）、7 原语确定性科研连续性内核，以及多源信号简报与静态 HTML Deck 编译（原 Folovo 研究侧）。">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/resovo/">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/resovo/">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/resovo/en.html">
+  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v3">
+  <script defer src="/ovo/assets/app.js?v=delegate-v4"></script>
+  <meta name="theme-color" content="#0c0e0d">
+  <link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header><div class="frame nav"><a class="brand" href="/ovo/index.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/index.html">概览</a><a href="https://roy-tong.github.io/academic/">研究</a><a href="/ovo/ventures.html" aria-current="page">产品与服务</a><a href="/ovo/engineering.html">开源工程</a><a href="/ovo/journal.html">手记</a><a href="/ovo/about.html">关于</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/">Roy Tong ↗</a><a class="language" href="/ovo/resovo/en.html" hreflang="en" lang="en">EN</a><a class="pill" href="/ovo/start.html">开始使用 ↗</a></div></div></header>
+
+  <main id="main"><div class="frame inner">
+    <div class="page-title">
+      <div class="kicker">RESOVO · EMPIRICAL &amp; SCIENTIFIC RESEARCH ENGINE</div>
+      <h1>把市场研究、学术论证与深度交付，<br>锁在同一套证据账本上。</h1>
+      <p>Resovo 是 OVO Lab 三大主线产品中的统一研究与知识工作台（已整合原 <strong>Askovo</strong> 商业用研与需求验证主链，以及原 <strong>Folovo</strong> 多源信号追踪、报告润色与静态 HTML Deck 编译能力）。从一手用户反馈、行业信号到长周期学术论文，任何上游假设或证据发生变化，系统都会自动标出受影响的下游结论、未投买量卖点或文稿章节。</p>
+      <div class="links">
+        <a class="line-link" href="https://github.com/roy-tong/Resovo">GitHub 源码与完整文档 ↗</a>
+        <a class="line-link" href="/ovo/cases.html#askovo-evidence">看 10.9 万条评论如何改写研发顺序 →</a>
+        <a class="line-link" href="https://roy-tong.github.io/academic/">OVO Lab 学术研究门户 ↗</a>
+      </div>
+    </div>
+
+    <article class="quick tone-0">
+      <div>
+        <h2>一套确定性研究内核，三种专业工作模式。</h2>
+        <p>本地优先运行，不强制迁移原有文档目录。商业模式下产出唯一买手痛点正本直供 <a class="line-link" href="/ovo/adovo/">Adovo</a> 买量与社媒实验；科研模式下以 7 类原子原语与代码执行回执守护跨会话论文写作。</p>
+        <a class="line-link" href="https://github.com/roy-tong/Resovo">查看 Resovo 仓库 ↗</a>
+      </div>
+      <div class="terminal">
+        <div class="kicker">QUICKSTART · 科研与实证工作台</div>
+        <pre><code>git clone https://github.com/roy-tong/Resovo.git &amp;&amp; cd Resovo
+pip install -e .
+resovo import ./my-study --project study-1 --title "Demand &amp; Paper Study"
+resovo sync --project study-1
+resovo gate --project study-1 --scope review_ready</code></pre>
+        <p class="sample-output">本地门禁只校验采集边界内的证据一致性与回执哈希，不替代人类专家决策或外部同行评审。</p>
+      </div>
+    </article>
+
+    <section class="frame section">
+      <div class="section-title">
+        <div class="kicker">THREE UNIFIED MODES</div>
+        <h2>砍掉分散工具，打通从信号采集到决策与成稿的完整研究链。</h2>
+      </div>
+
+      <article class="product tone-0">
+        <div class="product-name"><span class="dot"></span>01 · 商业实证与用研<br><small>合并自 Askovo</small></div>
+        <div>
+          <h3>发现真实买手痛点，验证有投入代价的产品决定。</h3>
+          <p>覆盖 24 个社区与评论来源采集、需求验证实验设计、动态市场追踪与 IPD 产品组合评估。沿「场景 → 用户 → 痛点 → 需求 → 功能 → 产品 → 商业」七节点主链保留一手原话与反例；合成用户绝不冒充真实需求，产出的哈希锁定痛点正本直接供 Adovo 投流与改页调用。</p>
+        </div>
+        <dl><dt>代表实测</dt><dd>跨 8 个社区分析 109,429 条去重评论，将硬件立项调整为先验证软件与导出体验。</dd></dl>
+      </article>
+
+      <article class="product tone-0">
+        <div class="product-name"><span class="dot"></span>02 · 科研连续性内核<br><small>Resovo Core</small></div>
+        <div>
+          <h3>跨会话写论文改假设，下游定理与复算回执自动同步。</h3>
+          <p>内置 <code>Constitution / Artifact / Claim / Evidence / Link / Issue / Judgment</code> 七类原语、被动扫盘（<code>resovo sync</code>）、6 维原创性对抗挑战（<code>Challenge</code>）、真实脚本运行回执（<code>RunReceipt</code>）与 L1–L4 投稿门禁，防止多轮改稿后正文主张与实验数据脱节。</p>
+        </div>
+        <dl><dt>工程验证</dt><dd>60 项内核契约集 60/60 通过，支持 Linux / macOS / Windows 离线复算。</dd></dl>
+      </article>
+
+      <article class="product tone-0">
+        <div class="product-name"><span class="dot"></span>03 · 信号简报与 Deck<br><small>合并自 Folovo 研究侧</small></div>
+        <div>
+          <h3>多源行业信号追踪，直接编译有出处的研究长文与静态 HTML Deck。</h3>
+          <p>接入 AIHOT、AI News Radar、中英文 RSS、arXiv 与 Hacker News 信号流；证据不足时自动停在补证阶段，核对全文数字与平台规范后再导出研究简报、深度文章与静态 HTML 演示稿。</p>
+        </div>
+        <dl><dt>交付边界</dt><dd>任务卡与最终成稿必须由具名人类在终端确认，MCP 接口不能自批放行。</dd></dl>
+      </article>
+    </section>
+
+    <section class="frame section">
+      <div class="section-title">
+        <div class="kicker">STATUS &amp; COMPATIBILITY</div>
+        <h2>历史兼容与当前验证边界</h2>
+      </div>
+      <p>原独立研究工具 <a class="line-link" href="/ovo/askovo/">Askovo</a> 与内容工具 <a class="line-link" href="/ovo/folovo/">Folovo</a>（研究简报与 Deck 部分）已正式并入 Resovo 统一演进；原生 Rust 装配命令 <code>ovo</code> 继续保留 <code>askovo</code> 与 <code>folovo</code> 命令行兼容别名。外部招募、公开实验部署与客户付费研究采用仍按真实案例逐单核验。</p>
+      <div class="links">
+        <a class="line-link" href="https://github.com/roy-tong/Resovo">Resovo GitHub 仓库 ↗</a>
+        <a class="line-link" href="/ovo/adovo/">下游衔接：Adovo 全渠道增长 →</a>
+        <a class="line-link" href="/ovo/verovo/">核验衔接：Verovo 账单与证据核验 →</a>
+      </div>
+    </section>
+  </div></main>
+
+  <footer><div class="frame foot"><a class="brand" href="/ovo/index.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/academic/">Research ↗</a> <a href="/ovo/verovo/">Verovo</a> <a href="/ovo/adovo/">Adovo</a> <a href="/ovo/resovo/">Resovo</a> <a href="/ovo/vidovo/">Vidovo</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
+</body>
+</html>

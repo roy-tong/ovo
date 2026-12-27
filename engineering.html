@@ -28,7 +28,7 @@
         <p class="chapter-tag">OPEN SYSTEMS &amp; ENGINEERING · MIT 开源</p>
         <div class="section-head">
           <h2>所有代码、契约和校验器，都在明面上。</h2>
-          <p>我们不想让你先「信我」，而是让你随时「能查我」。五款产品共用一套开源契约、本地优先命令行、MCP 接口和浏览器离线校验器，不绑死在任何闭源平台里。</p>
+          <p>我们不想让你先「信我」，而是让你随时「能查我」。三大核心主线（Verovo、Adovo、Resovo）与独立影像支线（Vidovo）共用同一套开源契约、本地优先命令行、MCP 接口和浏览器离线校验器，不绑死在任何闭源平台里。</p>
         </div>
 
         <div class="eng-grid">
@@ -66,7 +66,7 @@
 
         <div class="eng-actions">
           <a class="btn btn-phosphor btn-sm" href="verify/">打开浏览器在线校验 (WASM) →</a>
-          <a class="btn btn-outline-dark btn-sm" href="ovo-lab/">查看 ovo-lab 共享层详情</a>
+          <a class="btn btn-outline-dark btn-sm" href="verovo/">进入 Verovo 核验旗舰</a>
           <a class="link" style="color:var(--paper)" href="start.html">安装与快速上手 →</a>
           <a class="link" style="color:var(--paper)" href="https://github.com/roy-tong">GitHub 全部仓库 ↗</a>
         </div>
@@ -85,8 +85,8 @@
             <h2>核心工程入口</h2>
             <p>想查单个工具的源码、跑 Proof Bundle 校验，或者让你的 Agent 读取机器可读目录，从下面直接进。</p>
             <p>
-              <a class="line-link" href="ovo-lab/">ovo-lab 验收层文档 →</a> ·
               <a class="line-link" href="verify/">浏览器 WASM 校验器 →</a> ·
+              <a class="line-link" href="vidovo/">Vidovo 空间影像独立支线 →</a> ·
               <a class="line-link" href="start.html">完整安装与版本页 →</a> ·
               <a class="line-link" href="llms.txt">llms.txt ↗</a> ·
               <a class="line-link" href="agent-tools.json">agent-tools.json ↗</a>
@@ -97,11 +97,11 @@
             <pre><code># 1. Verovo — 跑一遍样例 AI 账期核验
 pipx install verovo &amp;&amp; verovo review --sample
 
-# 2. Askovo — 跑一遍产品决策演示
-pipx install askovo &amp;&amp; askovo demo
+# 2. Adovo — 跑一遍多渠道买量与 5 步通关演示
+adovo pilot demo
 
-# 3. Growovo — 零账号跑一遍计划与账本
-pipx install growovo &amp;&amp; mkt demo</code></pre>
+# 3. Resovo — 跑一遍研究账本与门禁自检
+resovo --help</code></pre>
             <p class="sample-output">全部为本地合成样例，无需账号、不发外部请求。</p>
           </div>
         </article>
@@ -109,6 +109,6 @@ pipx install growovo &amp;&amp; mkt demo</code></pre>
     </section>
   </main>
 
-  <footer><div class="frame foot"><a class="brand" href="index.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/academic/">Research ↗</a> <a href="ventures.html">Ventures</a> <a href="engineering.html">Engineering</a> <a href="askovo/">Askovo</a> <a href="growovo/">Growovo</a> <a href="verovo/">Verovo</a> <a href="folovo/">Folovo</a> <a href="vidovo/">Vidovo</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
+  <footer><div class="frame foot"><a class="brand" href="index.html">ovo lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="https://roy-tong.github.io/academic/">Research ↗</a> <a href="ventures.html">Ventures</a> <a href="engineering.html">Engineering</a> <a href="verovo/">Verovo</a> <a href="adovo/">Adovo</a> <a href="resovo/">Resovo</a> <a href="vidovo/">Vidovo</a> <a href="https://github.com/roy-tong">GitHub ↗</a> <a href="https://x.com/elliwoodtong">X ↗</a> <a href="https://discord.gg/UqrM8MCXb">Discord ↗</a></div></div></footer>
 </body>
 </html>

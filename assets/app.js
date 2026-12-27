@@ -62,36 +62,56 @@
   const delegation = document.querySelector('.delegation-builder');
   if (delegation) {
     const services = english ? {
+      verovo: {
+        name: 'Verovo',
+        goal: 'Audit one supplier billing period and task proof bundles: map charges to actual tasks, run route-bench if tool selection is in scope, and return differences, missing evidence and disposition.',
+        acceptance: 'Line-level reconciliation, delivery proof check, missing-item list and open items.'
+      },
+      adovo: {
+        name: 'Adovo',
+        goal: 'Audit paid tracking waste and landing-page match across CN & global channels, pair creative experiments with authorized organic/B2B outreach, and reconcile net new-customer profit or qualified pipeline.',
+        acceptance: 'Tracking & stockout audit, paused-first campaign pack, post-send readback receipts, and verified NC-CAC / POAS / pipeline report.'
+      },
+      resovo: {
+        name: 'Resovo',
+        goal: 'Validate a consequential product or research question with primary user evidence, counterevidence and dependency-tracked claims, returning a reviewable decision brief or deck.',
+        acceptance: 'Primary evidence ledger, counterevidence, invalidation links and a reviewable decision brief.'
+      },
       askovo: {
-        name: 'Askovo',
+        name: 'Resovo (Market Mode)',
         goal: 'Validate a product assumption that changes R&D investment with primary evidence, and return a reviewable decision basis.',
         acceptance: 'Primary evidence, counterevidence, coverage gaps and a product decision recommendation.'
       },
       growovo: {
-        name: 'Growovo',
+        name: 'Adovo (Organic & B2B)',
         goal: 'Run a small B2B acquisition and follow-up batch, and deliver buyer-accepted qualified opportunities or attended meetings.',
         acceptance: 'Qualified opportunities, attended meetings, follow-up records and full cost.'
-      },
-      verovo: {
-        name: 'Verovo',
-        goal: 'Audit one supplier billing period: map charges to actual tasks, run route-bench if tool selection is in scope, and return differences, missing evidence and disposition.',
-        acceptance: 'Line-level reconciliation, difference evidence, missing-item list and open items.'
       }
     } : {
+      verovo: {
+        name: 'Verovo',
+        goal: '核验一个供应商账期的 AI 支出与任务交付证据包：把费用对应到实际任务，必要时用 route-bench 复测工具路由，列出差异、待补证据和处置建议。',
+        acceptance: '逐项费用复核表、交付证据核对结论、待补材料清单，以及仍未核清的事项。'
+      },
+      adovo: {
+        name: 'Adovo',
+        goal: '排查国内外投放账户的追踪损耗与承接页断层，联动实证痛点创意测试与授权社媒/B2B 触达跟进，按实收新客净利或合格商机对账。',
+        acceptance: '止损与承接体检单、默认暂停测试计划包、外发独立回读回执，以及新客净利（NC-CAC / POAS）或合格商机账单。'
+      },
+      resovo: {
+        name: 'Resovo',
+        goal: '用一手用户反馈、反证与依赖追踪账本验证一项影响投入的商业决定或研究命题，交回可复审的决策简报或研究报告。',
+        acceptance: '一手证据账本、反例清单、上下游依赖关联和产品/研究决策建议。'
+      },
       askovo: {
-        name: 'Askovo',
+        name: 'Resovo（商业用研模式）',
         goal: '用一手证据验证一项会影响研发投入的产品假设，并交回可复审的决定依据。',
         acceptance: '一手证据、反例、覆盖缺口和产品决定建议。'
       },
       growovo: {
-        name: 'Growovo',
+        name: 'Adovo（社媒与 B2B 外联）',
         goal: '代 B2B 团队执行一小批获客与跟进，交付买家认可的合格商机或实际到会的会议。',
         acceptance: '合格商机、实际到会、跟进记录和完整成本。'
-      },
-      verovo: {
-        name: 'Verovo',
-        goal: '核验一个供应商账期的 AI 支出：把费用对应到实际任务，必要时用 route-bench 复测工具路由，列出差异、待补证据和处置建议。',
-        acceptance: '逐项复核表、差异证据、待补材料清单，以及仍未核清的事项。'
       }
     };
     const modes = english ? {
@@ -131,13 +151,17 @@ Constraints: Use existing authorized material first; resolve ordinary problems y
       serviceButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.delegateService === service)));
       modeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.delegateMode === mode)));
       hint.textContent = (english ? {
+        verovo: 'For teams with recurring AI spend that need to audit one supplier billing period, verify task proof bundles, or benchmark tool routing.',
+        adovo: 'For brands and B2B teams that want paid waste stopped first, paired with creative/landing fixes and authorized social or outbound outreach.',
+        resovo: 'For consequential product decisions, long-horizon papers, or evidence briefs that need primary sources, counterevidence, and invalidation tracking.',
         askovo: 'For a consequential product decision that needs primary evidence and counterevidence.',
-        growovo: 'For B2B teams with a sellable product but no full sales development function.',
-        verovo: 'For teams with recurring AI spend that need to audit one supplier billing period or benchmark tool routing first.'
+        growovo: 'For B2B teams with a sellable product but no full sales development function.'
       } : {
+        verovo: '适合有持续 AI 支出、希望先核清一个供应商账期、复核交付证据包或验证工具路由的团队。',
+        adovo: '适合有线上买量或获客预算、希望先止损并联动创意改页与社媒/B2B 触达的品牌与科技企业。',
+        resovo: '适合需要一手买手证据、反证与依赖追踪的重大产品决定、长周期科研课题或深度行业报告。',
         askovo: '适合已经有一项有投入代价的产品决定、需要一手证据和反例的团队。',
-        growovo: '适合已有可销售产品、缺少完整销售开发团队的 B2B 科技企业。',
-        verovo: '适合有持续 AI 支出、希望先核清一个供应商账期或验证工具路由的团队。'
+        growovo: '适合已有可销售产品、缺少完整销售开发团队的 B2B 科技企业。'
       })[service];
     }
     serviceButtons.forEach((button) => button.addEventListener('click', () => {
