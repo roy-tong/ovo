@@ -36,11 +36,11 @@
           "name": "adovo_next"
         },
         {
-          "description": "Draft a capital & storefront Mandate and submit a PENDING independent approval request (MCP cannot self-sign).",
+          "description": "Draft a capital & storefront Mandate only; approval requests and signing are explicit separate operations.",
           "name": "adovo_draft_mandate"
         },
         {
-          "description": "Run 4-dimension cross-border tracking & storefront bleed audit or live storefront URL probe.",
+          "description": "Run 4-dimension cross-border tracking & storefront bleed audit, zero-login 8-check readiness audit (5 presets or live URL), or live storefront URL probe.",
           "name": "adovo_audit_signals"
         },
         {
@@ -81,8 +81,8 @@
       ],
       "runtime_min_version": "1.4.0",
       "skill": {
-        "path": "Adovo/skills/adovo/SKILL.md",
-        "sha256": "afd19f2ceddafe509c52186aab927adf889f8e9a1cc293c7e93c184d9296e0e2",
+        "path": "SKILL.md",
+        "sha256": "1c2917999a80941674eea3ccca23696870503b5d067bb99e239bae08486704e8",
         "version": "2.1.5"
       },
       "skill_version": "2.1.5",
@@ -257,8 +257,8 @@
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
-        "path": "Askovo/skills/askovo/SKILL.md",
-        "sha256": "18ca6632b35cb0c8a65b65beccb2d538027f12942133e77ad0f140e3d3046901",
+        "path": "SKILL.md",
+        "sha256": "c65c74db8f62d3c62fc0c024e73ce0ea4e4c10ea9e7d39d9d64d32447239474d",
         "version": "2.41.1"
       },
       "skill_version": "2.41.1",
@@ -443,8 +443,8 @@
       ],
       "runtime_min_version": "1.8.4",
       "skill": {
-        "path": "Folovo/skills/folovo/SKILL.md",
-        "sha256": "7c36c9660994952a3c0f6901f6f2ec5da1535b7e7dd3c15c8411ba92103e6944",
+        "path": "SKILL.md",
+        "sha256": "f992a6a0c9572ecb4f2029a384fd62de0c50c6b31dee4690426792e605cae0c7",
         "version": "1.6.6"
       },
       "skill_version": "1.6.6",
@@ -620,8 +620,8 @@
       ],
       "runtime_min_version": "1.1.6",
       "skill": {
-        "path": "Growovo/代码仓库/Growovo/skills/growovo-gtm/SKILL.md",
-        "sha256": "461476c4ebab171e40a8bb1b16561bef34305b683bb003d9552302af2e5e9290",
+        "path": "SKILL.md",
+        "sha256": "6ed26169f3d5b0aee44924d87930565598bb9f9d93b86a194e5780f6bb5a3598",
         "version": "1.20.4"
       },
       "skill_version": "1.20.4",
@@ -745,7 +745,7 @@
           "name": "resovo_status"
         },
         {
-          "description": "Passively sync tracked workspace files on disk (triggering typed dependency invalidation & discovering new assets) or diff two versions with checkpoint deltas.",
+          "description": "Sync workspace files, diff two versions, or apply a versioned Adovo/Verovo period document to registered dependencies.",
           "name": "resovo_sync_diff"
         },
         {
@@ -798,8 +798,8 @@
       ],
       "runtime_min_version": "1.4.0",
       "skill": {
-        "path": "Resovo/skills/resovo/SKILL.md",
-        "sha256": "8a61e5a89850e272c983daaea0e99e232ad0aa94cc106e4bfb2c7c32637aff34",
+        "path": "SKILL.md",
+        "sha256": "52348a4870f3960d530a0f19821fd9ebea61d94cb963d546ce562208486ae242",
         "version": "1.3.6"
       },
       "skill_version": "1.3.6",
@@ -970,8 +970,8 @@
       ],
       "runtime_min_version": "1.1.1",
       "skill": {
-        "path": "Verovo/代码仓库/skills/verovo/SKILL.md",
-        "sha256": "c5019c7004a6a5197d265d8b47683b690fb5e6385dd7b45b990e2cdf8f9eabad",
+        "path": "SKILL.md",
+        "sha256": "2caa3fdb6132ce03d3b1903c1d42ec2a9b0e662750ed6d54e0d68f370bc4c9d7",
         "version": "2.1.2"
       },
       "skill_version": "2.1.2",
@@ -1155,8 +1155,8 @@
       ],
       "runtime_min_version": "1.8.0",
       "skill": {
-        "path": "Vidovo/360-agent/src/agent360/resources/360-editing/SKILL.md",
-        "sha256": "58fd8a657e0f680e01be8f2e257156020922f6f5d2d0639752152524c90f0c7c",
+        "path": "SKILL.md",
+        "sha256": "8e7c1d1875fb9d743a06a4e90c4f08f74c4b44eaf11da9d6e990bd5729e57bbe",
         "version": "1.25.6"
       },
       "skill_version": "1.25.6",

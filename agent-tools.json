@@ -1,11 +1,37 @@
 {
   "schema": "ovo.capability-manifest/1",
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-28",
   "release_source": "https://roy-tong.github.io/ovo/versions.json",
   "positioning": "AI-native professional services. Beyond Assistance. Deliver Outcomes.",
   "about": {
     "zh": "https://roy-tong.github.io/ovo/about.html",
     "en": "https://roy-tong.github.io/ovo/en-about.html"
+  },
+  "product_family": {
+    "structure": "3 core mainlines + 1 independent creator track",
+    "core_products": [
+      "adovo",
+      "verovo",
+      "resovo"
+    ],
+    "independent_products": [
+      "vidovo"
+    ],
+    "compatibility_aliases": {
+      "askovo": "resovo",
+      "growovo": "adovo",
+      "folovo": "resovo research workflows / adovo marketing workflows"
+    },
+    "runtimes": {
+      "python": "canonical product CLIs and MCP",
+      "rust": "ovo unified launcher; unsupported native actions explicitly delegate to the canonical product CLI or fail"
+    },
+    "external_actions": {
+      "default": "local read-only analysis and draft generation",
+      "live_ad_writes": "independent signed mandate, paused-first staging and readback required",
+      "outbound_messages": "named account authorization and platform policy required",
+      "payments_refunds_budget_changes": "not executed by the reconciliation workflows"
+    }
   },
   "products": {
     "askovo": {

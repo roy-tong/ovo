@@ -40,8 +40,8 @@
         <div class="kicker">QUICKSTART · 科研与实证工作台</div>
         <pre><code>git clone https://github.com/roy-tong/Resovo.git &amp;&amp; cd Resovo
 pip install -e .
-resovo import ./my-study --project study-1 --title "Demand &amp; Paper Study"
-resovo sync --project study-1
+resovo audit --preset market-synthetic-trap
+resovo serve   # 打开本地严格 CSP /audit 与 /studies/new 沙盘
 resovo gate --project study-1 --scope review_ready</code></pre>
         <p class="sample-output">本地门禁只校验采集边界内的证据一致性与回执哈希，不替代人类专家决策或外部同行评审。</p>
       </div>
