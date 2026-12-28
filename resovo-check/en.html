@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>30-Second Evidence &amp; Claim Hygiene Check · Zero Upload · Resovo</title>
+  <meta name="description" content="Zero-upload browser evidence checkup for product research briefs, decks, and academic manuscripts: catch synthetic LLM personas, unbound metrics without denominator N, stale upstream theorems, and DOI-only citations.">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/resovo-check/en.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/resovo-check/">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/resovo-check/en.html">
+  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v3">
+  <link rel="stylesheet" href="/ovo/assets/adovo-audit.css">
+  <script defer src="/ovo/assets/resovo-checkup.js"></script>
+  <meta name="theme-color" content="#0c0e0d">
+  <link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="frame nav"><a class="brand" href="/ovo/en.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/en.html">Overview</a><a href="https://roy-tong.github.io/en/academic/">Research</a><a href="/ovo/en-ventures.html" aria-current="page">Ventures</a><a href="/ovo/en-engineering.html">Engineering</a><a href="/ovo/en-journal.html">Journal</a><a href="/ovo/en-about.html">About</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/en/">Roy Tong ↗</a><a class="language" href="/ovo/resovo-check/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="pill" href="/ovo/resovo/en.html">Resovo overview →</a></div></div></header>
+
+  <main id="main">
+    <div id="resovoCheckApp" class="aud-wrap" data-lang="en">
+      <div class="kicker">RESOVO · 30-SECOND EVIDENCE &amp; CLAIM HYGIENE CHECK · 100% LOCAL · STRICT CSP</div>
+      <h1>Verify whether your product decision or manuscript rests on primary evidence before you commit.</h1>
+      <p class="aud-lede">Zero upload, zero login, strict CSP (<code>script-src 'self'</code>). Run 5 real-world research &amp; deck failure presets in one click or drop a local brief, claim JSON, or deck draft: terminal line-by-line replay auto-expands <code>BAD</code> evidence gaps, warns below <code>75/100</code>, and composes a co-author / product gate review memo.</p>
+
+      <section class="aud-card">
+        <h2>1. Run 5 One-Click Evidence Presets or Drop Local Study / Deck Drafts</h2>
+        <div id="rsPresets" class="aud-presets" role="group" aria-label="One-click evidence hygiene presets"></div>
+
+        <div id="drop" class="aud-deep">
+          <strong>Drop local <code>.md</code> / <code>.json</code> / <code>.txt</code> briefs or manuscript claims (zero upload)</strong>
+          <div class="aud-row">
+            <label class="aud-btn" for="files">Choose local file</label>
+            <input id="files" class="aud-hidden" type="file" accept=".md,.json,.txt,.tex">
+            <button type="button" class="aud-btn secondary" id="paste-toggle">Edit / paste claim text</button>
+          </div>
+          <div id="paste-box" class="aud-hidden">
+            <textarea id="raw-input" class="aud-textarea" placeholder="Paste user research brief, deck metrics slide, manuscript claims, or Resovo/Askovo JSON"></textarea>
+            <button type="button" class="aud-btn signal" id="run-paste">Run offline evidence check</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="rsResult" class="aud-hidden" aria-live="polite">
+        <div id="rsBanner" class="aud-alert bad"></div>
+        <div id="rsKpis" class="aud-kpis"></div>
+
+        <div class="aud-term" aria-label="Deterministic evidence gate replay">
+          <div class="aud-term-head">
+            <span id="rsTermMeta">$ resovo gate --offline</span>
+            <button type="button" id="rsSkipBtn" class="aud-btn secondary">Show all immediately</button>
+          </div>
+          <div id="rsTermRows"></div>
+        </div>
+
+        <section class="aud-card">
+          <h2>2. Co-Author / Product Gate Review Memo Composer (Draft-Only)</h2>
+          <p class="aud-sub">Auto-compiles synthetic persona flags, unbound metrics, stale upstream digests, and unchecked citations into a clear remediation memo.</p>
+          <div class="aud-field">
+            <div class="aud-field-head"><label for="rsMemoSubj">Subject</label></div>
+            <input id="rsMemoSubj" class="aud-input aud-full" type="text">
+          </div>
+          <div class="aud-field">
+            <div class="aud-field-head"><label for="rsMemoBody">Editable Review Memo</label></div>
+            <textarea id="rsMemoBody" class="aud-textarea"></textarea>
+          </div>
+          <div class="aud-row">
+            <button type="button" class="aud-btn signal" id="rsCopyMemo">Copy review memo</button>
+            <span id="rsMemoHint" class="aud-sub"></span>
+          </div>
+        </section>
+
+        <section class="aud-card">
+          <h2>3. Redacted Evidence Gate Docket Card (1200×630 PNG · Zero Draft Leakage)</h2>
+          <canvas id="share-canvas" width="1200" height="630" class="aud-full" aria-label="Resovo Evidence Hygiene Docket Card"></canvas>
+          <div class="aud-row">
+            <button type="button" class="aud-btn" id="dl-card">Download PNG Card</button>
+            <a class="aud-btn secondary" href="/ovo/resovo/en.html">Explore Resovo →</a>
+            <a class="aud-btn secondary" href="/ovo/adovo-audit/en.html">Downstream: Adovo Pre-Spend Audit →</a>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="frame foot"><a class="brand" href="/ovo/resovo/en.html">Resovo · OVO Lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a></span><div><a href="/ovo/verovo/en.html">Verovo</a> <a href="/ovo/adovo/en.html">Adovo</a> <a href="/ovo/resovo/en.html">Resovo</a> <a href="/ovo/vidovo/en.html">Vidovo</a> <a href="https://github.com/roy-tong/Resovo">GitHub ↗</a></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Adovo 免费工具 · POAS 真实保本 ROAS 与防碎片预算节奏计算器</title>
+  <meta name="description" content="免登录跨境独立站与 SaaS 投流计算器：算清扣除货品成本、运费、手续费与退款后的真实保本 ROAS、POAS 与最高新客成本，并用 Hamilton 最大余数法生成零漂移每日预算曲线。">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/adovo/calculators-zh.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/adovo/calculators-zh.html">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/adovo/calculators.html">
+  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v3">
+  <link rel="stylesheet" href="/ovo/assets/adovo-audit.css">
+  <script defer src="/ovo/assets/app.js?v=delegate-v4"></script>
+  <script defer src="/ovo/assets/adovo-calculators.js"></script>
+  <meta name="theme-color" content="#0c0e0d">
+  <link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header><div class="frame nav"><a class="brand" href="/ovo/index.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/index.html">概览</a><a href="https://roy-tong.github.io/academic/">研究</a><a href="/ovo/ventures.html" aria-current="page">产品与服务</a><a href="/ovo/engineering.html">开源工程</a><a href="/ovo/journal.html">手记</a><a href="/ovo/about.html">关于</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/">Roy Tong ↗</a><a class="language" href="/ovo/adovo/calculators.html" hreflang="en" lang="en">EN</a><a class="pill" href="/ovo/adovo/">Adovo 详情 →</a></div></div></header>
+
+  <main id="main">
+    <div id="adovoCalcApp" class="aud-wrap" data-lang="zh">
+      <div class="kicker">ADOVO · 免登录单位经济模型与预算节奏工具 · STRICT CSP</div>
+      <h1>一眼看清 2.5x ROAS 为什么还在亏钱，<br>不把测试预算拆成无效碎片。</h1>
+      <p class="aud-lede">基于 Adovo PACE 内核同源整数算法打造的纯浏览器双计算器。所有参数自动编码进 URL，一键复制即可发给老板、财务或投手对齐口径——零注册、零追踪像素、0% 广告费抽成。</p>
+      <div class="aud-row">
+        <a class="aud-btn secondary" href="/ovo/adovo-audit/">跑 30 秒零登录投放前体检 →</a>
+        <a class="aud-btn secondary" href="/ovo/adovo/ads-mcp-zh.html">接入 Adovo Ads MCP →</a>
+        <a class="aud-btn secondary" href="https://github.com/roy-tong/Adovo">GitHub MIT 源码 ↗</a>
+      </div>
+
+      <div class="calc-grid">
+        <section class="aud-card" aria-labelledby="c1-h">
+          <div class="kicker">CALCULATOR 01 · 三层净毛利归因</div>
+          <h2 id="c1-h">POAS &amp; 真实保本 ROAS 计算器</h2>
+          <p class="aud-sub">广告后台只报账面 GMV。填入你的真实货品成本、履约运费、支付费率与退货率，秒算真实保本 ROAS 与最高可承受新客成本（NC-CAC）。</p>
+          <div class="calc-row">
+            <div><label class="aud-field-head" for="aov">客单价 AOV ($)</label><input id="aov" class="aud-input aud-full" type="number" min="1" value="180"></div>
+            <div><label class="aud-field-head" for="cogs">货品成本 COGS (%)</label><input id="cogs" class="aud-input aud-full" type="number" min="0" max="95" step="0.5" value="32"></div>
+          </div>
+          <div class="calc-row">
+            <div><label class="aud-field-head" for="ship">单均运费与履约 ($)</label><input id="ship" class="aud-input aud-full" type="number" min="0" step="0.5" value="14"></div>
+            <div><label class="aud-field-head" for="fee">支付网关手续费 (%)</label><input id="fee" class="aud-input aud-full" type="number" min="0" max="15" step="0.1" value="3.2"></div>
+          </div>
+          <div class="calc-row">
+            <div><label class="aud-field-head" for="refund">退款与拒付率 (%)</label><input id="refund" class="aud-input aud-full" type="number" min="0" max="60" step="0.5" value="8"></div>
+            <div><label class="aud-field-head" for="roas">平台后台显示 ROAS (x)</label><input id="roas" class="aud-input aud-full" type="number" min="0.5" max="20" step="0.1" value="2.5"></div>
+          </div>
+
+          <div class="aud-kpis mt-16">
+            <div class="aud-kpi"><div class="k">单笔净贡献毛利</div><div class="v" id="outProfit">$—</div></div>
+            <div class="aud-kpi"><div class="k">真实保本 ROAS</div><div class="v" id="outBeRoas">—x</div></div>
+            <div class="aud-kpi"><div class="k">最高盈利新客成本</div><div class="v" id="outMaxCac">$—</div></div>
+            <div class="aud-kpi"><div class="k">折算真实 POAS</div><div class="v" id="outPoas">—x</div></div>
+          </div>
+          <div id="poasVerdict" class="aud-alert bad"></div>
+        </section>
+
+        <section class="aud-card" aria-labelledby="c2-h">
+          <div class="kicker">CALCULATOR 02 · HAMILTON 零漂移节奏</div>
+          <h2 id="c2-h">防预算碎片化 &amp; 每日投放节奏规划器</h2>
+          <p class="aud-sub">采用 Hamilton 最大余数法做精确整数分摊。按最小有效样本门槛封顶渠道数，并自动标出超过 20% 学习期护栏的单日跳变。</p>
+          <div class="calc-row">
+            <div><label class="aud-field-head" for="pBudget">本轮测试总预算 ($)</label><input id="pBudget" class="aud-input aud-full" type="number" min="50" step="50" value="1500"></div>
+            <div><label class="aud-field-head" for="pDays">测试天数 (3–30 天)</label><input id="pDays" class="aud-input aud-full" type="number" min="3" max="30" value="14"></div>
+          </div>
+          <div class="calc-row">
+            <div><label class="aud-field-head" for="pCac">目标新客成本 NC-CAC ($)</label><input id="pCac" class="aud-input aud-full" type="number" min="1" value="55"></div>
+            <div>
+              <label class="aud-field-head" for="pShape">节奏曲线</label>
+              <select id="pShape" class="aud-select aud-full">
+                <option value="ramp">Ramp（冷启动爬坡）</option>
+                <option value="flat">Flat（匀速测基线）</option>
+                <option value="bell">Bell（首发/大促脉冲）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="aud-kpis mt-16">
+            <div class="aud-kpi"><div class="k">建议最多开渠道数</div><div class="v" id="outMaxCh">—</div></div>
+            <div class="aud-kpi"><div class="k">规划预期区间（非承诺）</div><div class="v" id="outRough">≈ —</div></div>
+            <div class="aud-kpi"><div class="k">日均确定支出</div><div class="v" id="outDailyAvg">$—</div></div>
+            <div class="aud-kpi"><div class="k">最大单日增幅</div><div class="v" id="outMaxJump">—%</div></div>
+          </div>
+          <svg id="calcSvg" class="aud-chart" viewBox="0 0 520 150" role="img" aria-label="每日精确整数预算分布柱状图"></svg>
+          <div id="paceVerdict" class="aud-alert ok mt-16"></div>
+        </section>
+      </div>
+
+      <div class="aud-row mt-16">
+        <button type="button" class="aud-btn signal" id="copyShare">复制可分享计算器链接</button>
+        <span id="shareNote" class="calc-note">所有输入参数保存在 URL 查询串中，零服务端存储。</span>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="frame foot"><a class="brand" href="/ovo/adovo/">Adovo · OVO Lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="/ovo/verovo/">Verovo</a> <a href="/ovo/adovo/">Adovo</a> <a href="/ovo/resovo/">Resovo</a> <a href="/ovo/vidovo/">Vidovo</a> <a href="https://github.com/roy-tong/Adovo">GitHub ↗</a></div></div></footer>
+</body>
+</html>

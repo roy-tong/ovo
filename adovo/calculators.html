@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Adovo Free Tools · POAS Break-Even ROAS &amp; Anti-Fragmentation Pacing Calculators</title>
+  <meta name="description" content="Zero-login interactive calculators for e-commerce and SaaS growth teams: compute true break-even ROAS, POAS, max profitable NC-CAC, and exact-integer Hamilton daily pacing curves.">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/adovo/calculators.html">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/adovo/calculators.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/adovo/calculators-zh.html">
+  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v3">
+  <link rel="stylesheet" href="/ovo/assets/adovo-audit.css">
+  <script defer src="/ovo/assets/app.js?v=delegate-v4"></script>
+  <script defer src="/ovo/assets/adovo-calculators.js"></script>
+  <meta name="theme-color" content="#0c0e0d">
+  <link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="frame nav"><a class="brand" href="/ovo/en.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/en.html">Overview</a><a href="https://roy-tong.github.io/en/academic/">Research</a><a href="/ovo/en-ventures.html" aria-current="page">Ventures</a><a href="/ovo/en-engineering.html">Engineering</a><a href="/ovo/en-journal.html">Journal</a><a href="/ovo/en-about.html">About</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/en/">Roy Tong ↗</a><a class="language" href="/ovo/adovo/calculators-zh.html" hreflang="zh-CN" lang="zh-CN">中文</a><a class="pill" href="/ovo/adovo/en.html">Adovo ↗</a></div></div></header>
+
+  <main id="main">
+    <div id="adovoCalcApp" class="aud-wrap" data-lang="en">
+      <div class="kicker">ADOVO · ZERO-LOGIN UNIT ECONOMICS &amp; PACING TOOLS · STRICT CSP</div>
+      <h1>See when 2.5x ROAS still loses money.<br>Pace test budgets without fragmentation.</h1>
+      <p class="aud-lede">Two browser-local calculators built on the exact integer math inside Adovo's PACE engine. Every input stays in the URL query string for one-click team sharing—zero signup, zero tracking pixel, zero ad-spend tax.</p>
+      <div class="aud-row">
+        <a class="aud-btn secondary" href="/ovo/adovo-audit/en.html">Run 30s Pre-Spend Readiness Audit →</a>
+        <a class="aud-btn secondary" href="/ovo/adovo/ads-mcp.html">Connect Adovo Ads MCP →</a>
+        <a class="aud-btn secondary" href="https://github.com/roy-tong/Adovo">GitHub MIT Source ↗</a>
+      </div>
+
+      <div class="calc-grid">
+        <section class="aud-card" aria-labelledby="c1-h">
+          <div class="kicker">CALCULATOR 01 · NET PROFIT ATTRIBUTION</div>
+          <h2 id="c1-h">POAS &amp; True Break-Even ROAS Calculator</h2>
+          <p class="aud-sub">Ad dashboards celebrate top-line revenue. Enter your real unit costs and refund rate to find your true break-even ROAS and maximum profitable NC-CAC.</p>
+          <div class="calc-row">
+            <div><label class="aud-field-head" for="aov">Average Order Value ($)</label><input id="aov" class="aud-input aud-full" type="number" min="1" value="180"></div>
+            <div><label class="aud-field-head" for="cogs">COGS (% of AOV)</label><input id="cogs" class="aud-input aud-full" type="number" min="0" max="95" step="0.5" value="32"></div>
+          </div>
+          <div class="calc-row">
+            <div><label class="aud-field-head" for="ship">Shipping &amp; Fulfillment ($)</label><input id="ship" class="aud-input aud-full" type="number" min="0" step="0.5" value="14"></div>
+            <div><label class="aud-field-head" for="fee">Payment Gateway Fee (%)</label><input id="fee" class="aud-input aud-full" type="number" min="0" max="15" step="0.1" value="3.2"></div>
+          </div>
+          <div class="calc-row">
+            <div><label class="aud-field-head" for="refund">Refund &amp; Chargeback Rate (%)</label><input id="refund" class="aud-input aud-full" type="number" min="0" max="60" step="0.5" value="8"></div>
+            <div><label class="aud-field-head" for="roas">Platform Claimed ROAS (x)</label><input id="roas" class="aud-input aud-full" type="number" min="0.5" max="20" step="0.1" value="2.5"></div>
+          </div>
+
+          <div class="aud-kpis mt-16">
+            <div class="aud-kpi"><div class="k">Net Margin / Order</div><div class="v" id="outProfit">$—</div></div>
+            <div class="aud-kpi"><div class="k">Break-Even ROAS</div><div class="v" id="outBeRoas">—x</div></div>
+            <div class="aud-kpi"><div class="k">Max Profitable NC-CAC</div><div class="v" id="outMaxCac">$—</div></div>
+            <div class="aud-kpi"><div class="k">Implied True POAS</div><div class="v" id="outPoas">—x</div></div>
+          </div>
+          <div id="poasVerdict" class="aud-alert bad"></div>
+        </section>
+
+        <section class="aud-card" aria-labelledby="c2-h">
+          <div class="kicker">CALCULATOR 02 · EXACT HAMILTON PACING</div>
+          <h2 id="c2-h">Anti-Fragmentation &amp; Pacing Curve Planner</h2>
+          <p class="aud-sub">Zero-drift Hamilton integer daily allocation. Caps channel count so tests reach minimum sample size and flags &gt;20% learning-phase jumps.</p>
+          <div class="calc-row">
+            <div><label class="aud-field-head" for="pBudget">Total Test Budget ($)</label><input id="pBudget" class="aud-input aud-full" type="number" min="50" step="50" value="1500"></div>
+            <div><label class="aud-field-head" for="pDays">Duration (3–30 days)</label><input id="pDays" class="aud-input aud-full" type="number" min="3" max="30" value="14"></div>
+          </div>
+          <div class="calc-row">
+            <div><label class="aud-field-head" for="pCac">Target NC-CAC ($)</label><input id="pCac" class="aud-input aud-full" type="number" min="1" value="55"></div>
+            <div>
+              <label class="aud-field-head" for="pShape">Pacing Curve</label>
+              <select id="pShape" class="aud-select aud-full">
+                <option value="ramp">Ramp (Progressive Scale)</option>
+                <option value="flat">Flat (Even Baseline)</option>
+                <option value="bell">Bell (Launch Peak)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="aud-kpis mt-16">
+            <div class="aud-kpi"><div class="k">Max Active Channels</div><div class="v" id="outMaxCh">—</div></div>
+            <div class="aud-kpi"><div class="k">Planning Range (Not Promised)</div><div class="v" id="outRough">≈ —</div></div>
+            <div class="aud-kpi"><div class="k">Daily Average Spend</div><div class="v" id="outDailyAvg">$—</div></div>
+            <div class="aud-kpi"><div class="k">Max Daily Jump</div><div class="v" id="outMaxJump">—%</div></div>
+          </div>
+          <svg id="calcSvg" class="aud-chart" viewBox="0 0 520 150" role="img" aria-label="Exact integer daily budget distribution"></svg>
+          <div id="paceVerdict" class="aud-alert ok mt-16"></div>
+        </section>
+      </div>
+
+      <div class="aud-row mt-16">
+        <button type="button" class="aud-btn signal" id="copyShare">Copy shareable calculator URL</button>
+        <span id="shareNote" class="calc-note">All parameters stay in the URL query string—zero server storage.</span>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="frame foot"><a class="brand" href="/ovo/adovo/en.html">Adovo · OVO Lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a></span><div><a href="/ovo/verovo/en.html">Verovo</a> <a href="/ovo/adovo/en.html">Adovo</a> <a href="/ovo/resovo/en.html">Resovo</a> <a href="/ovo/vidovo/en.html">Vidovo</a> <a href="https://github.com/roy-tong/Adovo">GitHub ↗</a></div></div></footer>
+</body>
+</html>

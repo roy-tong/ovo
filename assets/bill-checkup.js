@@ -375,6 +375,18 @@
       { span: { name: "chat gpt-5", status: "ERROR", attributes: { "gen_ai.request.model": "gpt-5", "gen_ai.usage.input_tokens": null, "gen_ai.usage.output_tokens": null } } }
     ].map(function (r) { return JSON.stringify(r); }).join("\n"),
 
+    openaiCache: [
+      { model: "gpt-4o", usage: { prompt_tokens: 48000, completion_tokens: 3400, prompt_tokens_details: { cached_tokens: 41000 } } },
+      { model: "gpt-4.1", usage: { prompt_tokens: 62000, completion_tokens: 4100, prompt_tokens_details: { cached_tokens: 55000 } } },
+      { model: "o3", usage: { prompt_tokens: 28000, completion_tokens: 2200, prompt_tokens_details: { cached_tokens: 22000 } } }
+    ].map(function (r) { return JSON.stringify(r); }).join("\n"),
+
+    otelUnproven: [
+      { span: { name: "chat claude-sonnet-4-5", status: "ERROR", attributes: { "gen_ai.request.model": "claude-sonnet-4-5", "gen_ai.usage.input_tokens": null, "gen_ai.usage.output_tokens": null } } },
+      { span: { name: "chat internal-custom-v9", status: "OK", attributes: { "gen_ai.request.model": "internal-custom-v9", "gen_ai.usage.input_tokens": 18500, "gen_ai.usage.output_tokens": 4200 } } },
+      { span: { name: "chat gpt-5", status: "OK", attributes: { "gen_ai.request.model": "gpt-5", "gen_ai.usage.input_tokens": 14000, "gen_ai.usage.output_tokens": 1900 } } }
+    ].map(function (r) { return JSON.stringify(r); }).join("\n"),
+
     clean: [
       { message_id: "msg_clean_01", model: "claude-sonnet-4-5-20250929", usage: { input_tokens: 1200, output_tokens: 450, cache_read_input_tokens: 6000, cache_creation_input_tokens: 1000, cache_creation: { ephemeral_5m_input_tokens: 1000, ephemeral_1h_input_tokens: 0 } } },
       { message_id: "msg_clean_02", model: "claude-haiku-4-5-20251001", usage: { input_tokens: 800, output_tokens: 210, cache_read_input_tokens: 2000, cache_creation_input_tokens: 0 } }
@@ -525,10 +537,51 @@
       "Check yours in 30s locally: https://roy-tong.github.io/ovo/checkup/en.html · https://github.com/roy-tong/Verovo";
   }
 
+  function computeHygieneScore(stats) {
+    var score = 100;
+    if (stats.findings.multiblockDupes > 0) score -= 28;
+    if (stats.findings.codexReemits > 0) score -= 24;
+    if (stats.findings.cache1hMismatchRows > 0) score -= 18;
+    if (stats.findings.openaiInclusiveTrapRows > 0) score -= 16;
+    if (stats.findings.missingUsageSpans > 0) score -= 14;
+    if (stats.findings.unknownModelRows > 0) score -= 8;
+    return Math.max(0, score);
+  }
+
+  function buildDisputeDraft(stats, lang) {
+    var score = computeHygieneScore(stats);
+    var dupes = stats.findings.multiblockDupes + stats.findings.codexReemits;
+    var caches = stats.findings.cache1hMismatchRows + stats.findings.openaiInclusiveTrapRows;
+    if (lang === "zh") {
+      return {
+        subject: "AI 用量账单复核申请（Verovo 离线体检分 " + score + "/100 · 膨胀倍率 " + stats.inflationRatio.toFixed(2) + "x）",
+        body: "你好，\n\n我们使用开源离线工具 Verovo 对本周期 AI Coding / Agent 日志进行了零上传复算，发现账单统计健康分为 " + score + "/100（< 75 警戒线）：\n" +
+          "- 朴素累加 vs 核清倍率：" + stats.inflationRatio.toFixed(2) + "x（" + fmtInt(stats.naiveTokens) + " → " + fmtInt(stats.reconciledTokens) + " tokens）\n" +
+          "- 重复多块/重发事件：" + dupes + " 行\n" +
+          "- 缓存计价陷阱：" + caches + " 行（1h 写入 / OpenAI 包含式缓存）\n" +
+          "- UNPROVEN 未盲补 $0 行：" + stats.unprovenEvents + " 行\n" +
+          "- 已定价参考费用：朴素 " + fmtUsd(stats.naiveCostUsd) + " → 核清 " + fmtUsd(stats.reconciledCostUsd) + "\n\n" +
+          "请协助按去重后的真实事件粒度复核账单，并保留缺失用量行的独立审计口径。\n复核工具（免登录零上传）：https://roy-tong.github.io/ovo/verovo-check/"
+      };
+    }
+    return {
+      subject: "AI usage reconciliation review (Verovo hygiene " + score + "/100 · " + stats.inflationRatio.toFixed(2) + "x naive inflation)",
+      body: "Hi team,\n\nWe ran a local zero-upload reconciliation with Verovo on this period's AI coding / agent telemetry and scored " + score + "/100:\n" +
+        "- Naive vs reconciled ratio: " + stats.inflationRatio.toFixed(2) + "x (" + fmtInt(stats.naiveTokens) + " -> " + fmtInt(stats.reconciledTokens) + " tokens)\n" +
+        "- Duplicate / re-emitted rows: " + dupes + "\n" +
+        "- Cache-tier traps (1h 2.0x / OpenAI inclusive): " + caches + "\n" +
+        "- UNPROVEN rows (never coerced to $0.00): " + stats.unprovenEvents + "\n" +
+        "- Priced reference delta: naive " + fmtUsd(stats.naiveCostUsd) + " -> reconciled " + fmtUsd(stats.reconciledCostUsd) + "\n\n" +
+        "Please reconcile the invoice against deduplicated event records and keep missing-usage spans explicitly marked UNPROVEN.\nZero-upload browser checkup: https://roy-tong.github.io/ovo/verovo-check/en.html"
+    };
+  }
+
   root.VerovoBillCheckup = {
     analyzeLogs: analyzeLogs,
     drawShareCard: drawShareCard,
     buildShareText: buildShareText,
+    computeHygieneScore: computeHygieneScore,
+    buildDisputeDraft: buildDisputeDraft,
     SAMPLES: SAMPLES,
     fmtInt: fmtInt,
     fmtUsd: fmtUsd

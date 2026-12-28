@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Adovo Ads MCP · Open-Source Meta, Google, TikTok &amp; CN Paid-Growth MCP for Claude, Cursor &amp; Codex</title>
+  <meta name="description" content="Zero-dependency MIT Ads MCP server for Claude Code, Cursor, Codex &amp; ChatGPT. Draft-first PAUSED staging, Agent Inbox diffs, independent Ed25519 approval, SKU stockout circuit breaker, and 3-tier POAS attribution across 11 CN &amp; Global channels.">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/adovo/ads-mcp.html">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/adovo/ads-mcp.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/adovo/ads-mcp-zh.html">
+  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v3">
+  <link rel="stylesheet" href="/ovo/assets/adovo-audit.css">
+  <script defer src="/ovo/assets/app.js?v=delegate-v4"></script>
+  <meta name="theme-color" content="#0c0e0d">
+  <link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="frame nav"><a class="brand" href="/ovo/en.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/en.html">Overview</a><a href="https://roy-tong.github.io/en/academic/">Research</a><a href="/ovo/en-ventures.html" aria-current="page">Ventures</a><a href="/ovo/en-engineering.html">Engineering</a><a href="/ovo/en-journal.html">Journal</a><a href="/ovo/en-about.html">About</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/en/">Roy Tong ↗</a><a class="language" href="/ovo/adovo/ads-mcp-zh.html" hreflang="zh-CN" lang="zh-CN">中文</a><a class="pill" href="/ovo/adovo/calculators.html">POAS Calculators →</a></div></div></header>
+
+  <main id="main"><div class="frame inner">
+    <div class="page-title">
+      <div class="kicker">ADOVO ADS MCP · META · GOOGLE · TIKTOK · XIAOHONGSHU · WECHAT MP</div>
+      <h1>Run paid media from Claude, Cursor or Codex—<br>without trusting an agent with live spend.</h1>
+      <p><strong>Adovo MCP</strong> (<code>adovo-mcp</code>) is an open-source, zero-dependency Python stdlib JSON-RPC 2.0 MCP server with 10 focused task tools. Every agent mutation stages strictly as <code>PAUSED</code> into the <strong>Agent Inbox</strong>, enforces SKU stockout &amp; creative-enhancement locks, requires an independent Ed25519 approval authority for production writes, and reconciles net cash after refunds into <strong>NC-CAC</strong> and <strong>POAS</strong>.</p>
+      <div class="links">
+        <a class="line-link" href="/ovo/adovo-audit/en.html">Run 30s Zero-Login Readiness Audit →</a>
+        <a class="line-link" href="/ovo/adovo/calculators.html">Try POAS &amp; Pacing Calculators →</a>
+        <a class="line-link" href="https://github.com/roy-tong/Adovo">GitHub Source (MIT) ↗</a>
+        <a class="line-link" href="/ovo/adovo/en.html">Full Adovo Overview →</a>
+      </div>
+    </div>
+
+    <article class="quick tone-3">
+      <div>
+        <h2>Connect Claude Code, Cursor or Codex in 30 seconds.</h2>
+        <p>Default <code>ADOVO_MCP_PROFILE=task</code> exposes 10 high-level task tools (covering <code>pacing_plan</code>, <code>readiness_audit</code>, <code>outreach_draft</code>, <code>agent_inbox</code>, <code>profit_signals</code>, and <code>native_pack</code>). Zero third-party Python dependencies. 0% ad-spend tax.</p>
+        <a class="line-link" href="https://github.com/roy-tong/Adovo">MCP Reference &amp; Docs ↗</a>
+      </div>
+      <div class="terminal">
+        <div class="kicker">STDIO MCP CONFIG (CLAUDE / CURSOR / CODEX)</div>
+        <pre><code>{
+  "mcpServers": {
+    "adovo": {
+      "command": "adovo-mcp",
+      "env": { "ADOVO_MCP_PROFILE": "task" }
+    }
+  }
+}</code></pre>
+        <p class="sample-output">Launch local strict-CSP visual console alongside MCP: <code>adovo serve</code> → <code>/audit</code>, <code>/campaigns/new</code>, <code>/inbox</code>, <code>/pilot</code>.</p>
+      </div>
+    </article>
+
+    <section class="frame section">
+      <div class="section-title">
+        <div class="kicker">PLATFORM COVERAGE</div>
+        <h2>One deterministic engine across 11 Global &amp; China channels.</h2>
+      </div>
+      <article class="product tone-3">
+        <div class="product-name"><span class="dot"></span>META &amp; IG ADS MCP</div>
+        <div><h3>Stop Andromeda creative collapse and Advantage+ overrides.</h3><p>Enforces 4-axis orthogonal testing (Persona × Pain × Proof × Format), preserves existing <strong>Post IDs</strong> on scale so social proof never resets, locks Meta <strong>Advantage+ Creative</strong> silent auto-enhancements, checks Pixel/CAPI <code>event_id</code> deduplication, and exports matured <strong>POAS Profit CAPI</strong> events.</p></div>
+        <dl><dt>Safety Gate</dt><dd>PAUSED-first staging + 20% learning-phase step lock + SKU OutOfStock circuit breaker.</dd></dl>
+      </article>
+      <article class="product tone-3">
+        <div class="product-name"><span class="dot"></span>GOOGLE &amp; YOUTUBE MCP</div>
+        <div><h3>Catch PMax brand cannibalization and feed real profit back to Smart Bidding.</h3><p>Audits Performance Max brand-search overlap, validates final URL suffix &amp; GCLID survival across redirects, and exports matured net gross profit CSVs (<code>Adovo_Verified_Gross_Profit</code>) for Google Ads Offline Profit Bidding.</p></div>
+        <dl><dt>Attribution</dt><dd>Separates Tier-1 platform claims, Tier-2 storefront sessions, and Tier-3 net settled cash.</dd></dl>
+      </article>
+      <article class="product tone-3">
+        <div class="product-name"><span class="dot"></span>TIKTOK, X &amp; CN 5 CHANNELS</div>
+        <div><h3>Spark Ads rights, Xiaohongshu, Douyin, WeChat MP, Channels &amp; Bilibili.</h3><p>Tracks Spark Ads authorization expiry and multi-aspect asset completeness (<code>1:1</code>, <code>4:5</code>, <code>9:16</code>). For China channels without open write APIs, ships 2-minute operator cards, Boss 5-Step Walkthrough (<code>/pilot</code>), and T+1 net attribution subtracting organic baselines.</p></div>
+        <dl><dt>Execution</dt><dd>110 source-linked atomic strategies locked with review dates and evidence scopes.</dd></dl>
+      </article>
+    </section>
+
+    <section class="frame section">
+      <div class="section-title">
+        <div class="kicker">HOW ADOVO DIFFERS</div>
+        <h2>Built for financial accountability, not just API wrappers.</h2>
+      </div>
+      <table class="cmp-table">
+        <thead>
+          <tr><th>Capability</th><th>Typical Paid Ads MCP / Bulk Launchers</th><th>Adovo (MIT Open-Source · Preview)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pricing / Ad Spend Tax</strong></td><td>$29–$1,000/mo SaaS or % of ad spend</td><td>MIT open-source local-first CLI, MCP &amp; Console; 0% ad spend tax</td></tr>
+          <tr><td><strong>Approval Governance</strong></td><td>Web UI draft toggle (same trust domain as app)</td><td>Draft-First Agent Inbox (<code>Before / After / Delta / Why</code>) + independent <strong>Ed25519 approval authority</strong></td></tr>
+          <tr><td><strong>Storefront Stockout Guard</strong></td><td>Rarely checked; keeps buying clicks to OutOfStock SKUs</td><td>Live URL/UTM/Schema.org probe + automatic <code>adovo.guard-pause/1</code> circuit breaker</td></tr>
+          <tr><td><strong>Attribution &amp; Profit Bidding</strong></td><td>Platform-claimed ROAS (inflated by refunds &amp; repeat buyers)</td><td>3-tier separated <strong>NC-CAC / POAS / MER</strong> + matured <strong>Profit CAPI / Google Offline CSV</strong> export</td></tr>
+          <tr><td><strong>China + Global Dual Playbooks</strong></td><td>Global-only (Meta/Google)</td><td>11 channels (5 CN + 6 Global), 110 source-linked atomic strategies</td></tr>
+        </tbody>
+      </table>
+      <p class="calc-note mt-16"><strong>Verification boundary:</strong> Adovo is an engineering preview (local L1/L2 verified; external live client L3 acceptance pending; not a delegated service). Live production writes require explicit credentials and independent human authority sign-off.</p>
+    </section>
+  </div></main>
+
+  <footer><div class="frame foot"><a class="brand" href="/ovo/adovo/en.html">Adovo · OVO Lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a></span><div><a href="/ovo/verovo/en.html">Verovo</a> <a href="/ovo/adovo/en.html">Adovo</a> <a href="/ovo/resovo/en.html">Resovo</a> <a href="/ovo/vidovo/en.html">Vidovo</a> <a href="https://github.com/roy-tong/Adovo">GitHub ↗</a></div></div></footer>
+</body>
+</html>

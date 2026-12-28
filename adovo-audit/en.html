@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Adovo Zero-Login Pre-Spend Audit &amp; Hamilton Pacing Sandbox · OVO Lab</title>
+  <meta name="description" content="Zero-login pre-spend audit with 5 one-click presets, terminal line-by-line replay auto-expanding BAD blockers, <75/100 launch warning, audit-first outreach composer, and exact integer Hamilton 1–30 day pacing sandbox.">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/adovo-audit/en.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/adovo-audit/">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/adovo-audit/en.html">
+  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v3">
+  <link rel="stylesheet" href="/ovo/assets/adovo-audit.css">
+  <script defer src="/ovo/assets/adovo-audit.js"></script>
+  <meta name="theme-color" content="#0c0e0d">
+  <link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="frame nav"><a class="brand" href="/ovo/en.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/en.html">Overview</a><a href="https://roy-tong.github.io/en/academic/">Research</a><a href="/ovo/en-ventures.html" aria-current="page">Ventures</a><a href="/ovo/en-engineering.html">Engineering</a><a href="/ovo/en-journal.html">Journal</a><a href="/ovo/en-about.html">About</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/en/">Roy Tong ↗</a><a class="language" href="/ovo/adovo-audit/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="pill" href="/ovo/adovo/en.html">Adovo overview →</a></div></div></header>
+
+  <main id="main">
+    <div id="adovoAuditApp" class="aud-wrap" data-lang="en">
+      <div class="kicker">ADOVO · ZERO-LOGIN PRE-SPEND AUDIT &amp; HAMILTON PACING SANDBOX · STRICT CSP</div>
+      <h1>Catch spend leaks in 30 seconds before spending dollar one.</h1>
+      <p class="aud-lede">Zero signup, zero ad-account write access, framework-free Vanilla JS under strict CSP (<code>script-src 'self'</code>). Run 5 iconic presets in one click: deterministic scoring plays back line-by-line (auto-expanding <code>BAD</code> blockers), warns below <code>75/100</code>, generates audit-first outreach drafts, and splits 1–30 day budgets via exact integer Hamilton largest-remainder allocation.</p>
+
+      <section class="aud-card">
+        <h2>1. One-Click Pre-Spend Audit (5 Built-In Presets, No Login)</h2>
+        <p class="aud-sub">Want live HTTP redirect probing + 2.6s async deep-review race on your own URL? Run <code>adovo serve</code> locally and open <code>/audit</code> and <code>/campaigns/new</code>.</p>
+        <div id="audPresets" class="aud-presets" role="group" aria-label="Built-in audit presets"></div>
+        <div id="audBanner" class="aud-alert bad"></div>
+        <div id="audKpis" class="aud-kpis"></div>
+
+        <div class="aud-term" aria-label="Deterministic check terminal replay">
+          <div class="aud-term-head">
+            <span id="audTermMeta">$ adovo audit --deterministic</span>
+            <button type="button" id="audSkipBtn" class="aud-btn secondary">Show all immediately</button>
+          </div>
+          <div id="audTermRows"></div>
+        </div>
+
+        <div class="aud-deep">
+          <div class="aud-row">
+            <strong>Concurrent Async Deep Review (2.6s race cap · never blocks score)</strong>
+            <span id="audDeepPill" class="aud-pill">Waiting</span>
+          </div>
+          <div id="audDeepBody"></div>
+        </div>
+      </section>
+
+      <section class="aud-card">
+        <h2>2. Audit-First Cold Outreach Composer (Pre-Audit → Personalized Note → Interactive Report)</h2>
+        <p class="aud-sub">Binds the exact score, top <code>BAD</code> blockers, and fastest fix into editable draft templates (strictly draft-only; never auto-sends).</p>
+        <div class="aud-row aud-field">
+          <select id="audTplSel" class="aud-select" aria-label="Select outreach template"></select>
+          <input id="audProspect" class="aud-input" type="text" value="Growth Lead" placeholder="Prospect name">
+          <input id="audSender" class="aud-input" type="text" value="Roy · OVO Lab" placeholder="Sender name">
+          <input id="audShareUrl" class="aud-input grow" type="text" value="https://roy-tong.github.io/ovo/adovo-audit/en.html" placeholder="Audit report URL">
+        </div>
+        <div class="aud-grid2">
+          <div>
+            <div class="aud-field">
+              <div class="aud-field-head"><label for="audTplSubj">Editable Subject Template</label></div>
+              <input id="audTplSubj" class="aud-input aud-full" type="text">
+            </div>
+            <div class="aud-field">
+              <div class="aud-field-head"><label for="audTplBody">Editable Body Template</label></div>
+              <textarea id="audTplBody" class="aud-textarea"></textarea>
+            </div>
+            <div class="aud-row">
+              <button type="button" id="audCopyBtn" class="aud-btn signal">Copy outreach draft</button>
+              <span id="audCopyHint" class="aud-sub"></span>
+            </div>
+          </div>
+          <div>
+            <div class="aud-field">
+              <div class="aud-field-head"><span>Live Rendered Preview (Draft-Only)</span><span class="aud-pill">NO AUTO-SEND</span></div>
+              <div id="audSubjPrev" class="aud-preview"></div>
+            </div>
+            <div id="audBodyPrev" class="aud-preview"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="aud-card">
+        <h2>3. Single-Screen Integer Pacing Sandbox (Hamilton Apportionment + Threshold Fold-Back)</h2>
+        <p class="aud-sub">Total budget slider + 1–30 days + <code>flat / ramp / bell</code> pacing curves. Chart plots exact deterministic spend only; sub-threshold secondary goals automatically fold back into primary; projected outcomes are coarsely rounded and prefixed with <code>≈</code>.</p>
+        <div class="aud-sandbox-grid">
+          <div>
+            <div class="aud-row aud-field">
+              <select id="sbxPrim" class="aud-select grow" aria-label="Primary channel">
+                <option value="meta">Meta Ads</option>
+                <option value="google">Google Ads</option>
+                <option value="tiktok">TikTok Ads</option>
+                <option value="x">X Ads</option>
+                <option value="wechat_official">WeChat Official</option>
+                <option value="xiaohongshu">Xiaohongshu</option>
+                <option value="douyin">Douyin</option>
+              </select>
+              <select id="sbxCurr" class="aud-select" aria-label="Currency">
+                <option value="USD">USD</option>
+                <option value="CNY">CNY</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+              </select>
+            </div>
+            <div class="aud-field">
+              <div class="aud-field-head"><label for="sbxBudget">Total Budget</label><output id="sbxBudgetOut">$1,500.00</output></div>
+              <input id="sbxBudget" class="aud-range" type="range" min="100" max="20000" step="50" value="1500">
+            </div>
+            <div class="aud-field">
+              <div class="aud-field-head"><label for="sbxDays">Duration (1–30 days)</label><output id="sbxDaysOut">14 days</output></div>
+              <input id="sbxDays" class="aud-range" type="range" min="1" max="30" step="1" value="14">
+            </div>
+            <div class="aud-field">
+              <div class="aud-field-head"><span>Pacing Curve</span><output id="sbxCurveOut">ramp</output></div>
+              <div class="aud-seg">
+                <button type="button" class="aud-btn secondary" data-curve="flat">Flat</button>
+                <button type="button" class="aud-btn secondary active" data-curve="ramp">Ramp</button>
+                <button type="button" class="aud-btn secondary" data-curve="bell">Bell</button>
+              </div>
+            </div>
+            <div class="aud-field">
+              <div class="aud-field-head"><label for="sbxCac">Target NC-CAC</label><output id="sbxCacOut">$50.00</output></div>
+              <input id="sbxCac" class="aud-range" type="range" min="10" max="300" step="5" value="50">
+            </div>
+            <div class="aud-field">
+              <div class="aud-field-head"><label for="sbxSecShare">Secondary Channel Split (auto-folds below 3x CAC)</label><output id="sbxSecShareOut">15%</output></div>
+              <div class="aud-row">
+                <select id="sbxSec" class="aud-select" aria-label="Secondary channel">
+                  <option value="google">Google Ads</option>
+                  <option value="tiktok">TikTok Ads</option>
+                  <option value="meta">Meta Ads</option>
+                  <option value="xiaohongshu">Xiaohongshu</option>
+                </select>
+                <input id="sbxSecShare" class="aud-range" type="range" min="0" max="50" step="5" value="15">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div id="sbxKpis" class="aud-kpis"></div>
+            <div id="sbxRollover" class="aud-alert warn aud-hidden"></div>
+            <svg id="sbxSvg" class="aud-chart" viewBox="0 0 640 196" role="img" aria-label="Deterministic daily integer spend bar chart"></svg>
+            <div class="aud-honest">
+              <strong>Coarse Planning Band (Not a Platform Guarantee)</strong>
+              <div id="sbxApprox" class="aud-honest-val">≈ —</div>
+              <div class="aud-sub">Chart plots exact integer committed spend only (zero-drift Hamilton apportionment). Outcome estimates are intentionally rounded and prefixed with ≈.</div>
+            </div>
+            <details>
+              <summary class="aud-btn secondary">Show exact daily integer schedule</summary>
+              <div class="aud-table-wrap">
+                <table class="aud-table">
+                  <thead><tr><th>Day</th><th>Committed Spend</th><th>Cumulative</th><th>Day-over-Day</th></tr></thead>
+                  <tbody id="sbxTbody"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="frame foot"><a class="brand" href="/ovo/adovo/en.html">Adovo · OVO Lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a></span><div><a href="/ovo/verovo/en.html">Verovo</a> <a href="/ovo/adovo/en.html">Adovo</a> <a href="/ovo/resovo/en.html">Resovo</a> <a href="/ovo/vidovo/en.html">Vidovo</a> <a href="https://github.com/roy-tong/Adovo">GitHub ↗</a></div></div></footer>
+</body>
+</html>

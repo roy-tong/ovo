@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Adovo Ads MCP · 面向 Claude、Cursor 与 Codex 的开源中海外 11 渠道投流 MCP</title>
+  <meta name="description" content="零第三方依赖的 MIT 开源 Ads MCP 服务（adovo-mcp）：支持 Meta、Google、TikTok 与公众号、小红书、抖音、视频号、B 站 11 渠道策略、PAUSED 草稿优先、Agent Inbox 差异审签、独立站断货熔断与三层 POAS 净毛利回传。">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/adovo/ads-mcp-zh.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/adovo/ads-mcp-zh.html">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/adovo/ads-mcp.html">
+  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v3">
+  <link rel="stylesheet" href="/ovo/assets/adovo-audit.css">
+  <script defer src="/ovo/assets/app.js?v=delegate-v4"></script>
+  <meta name="theme-color" content="#0c0e0d">
+  <link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header><div class="frame nav"><a class="brand" href="/ovo/index.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/index.html">概览</a><a href="https://roy-tong.github.io/academic/">研究</a><a href="/ovo/ventures.html" aria-current="page">产品与服务</a><a href="/ovo/engineering.html">开源工程</a><a href="/ovo/journal.html">手记</a><a href="/ovo/about.html">关于</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/">Roy Tong ↗</a><a class="language" href="/ovo/adovo/ads-mcp.html" hreflang="en" lang="en">EN</a><a class="pill" href="/ovo/adovo/calculators-zh.html">POAS 计算器 →</a></div></div></header>
+
+  <main id="main"><div class="frame inner">
+    <div class="page-title">
+      <div class="kicker">ADOVO ADS MCP · META · GOOGLE · TIKTOK · 小红书 · 公众号 · 抖音</div>
+      <h1>在 Claude、Cursor 或 Codex 里调动买量，<br>但不把真金白银的开关交给 Agent 自签。</h1>
+      <p><strong>Adovo MCP</strong>（<code>adovo-mcp</code>）是基于 Python 标准库实现的 MIT 开源 JSON-RPC 2.0 MCP 服务（默认暴露 10 个高内聚任务工具）。所有投放创建与调仓默认只进 <code>PAUSED</code> 草稿箱（<strong>Agent Inbox</strong>），强制执行独立站 SKU 断货探针与平台自动魔改锁，正式花钱必须经工作区外的独立 <strong>Ed25519 审批权威</strong>核签，并按扣退款后净回款核算 <strong>NC-CAC</strong> 与 <strong>POAS</strong>。</p>
+      <div class="links">
+        <a class="line-link" href="/ovo/adovo-audit/">跑 30 秒零登录投放前体检 →</a>
+        <a class="line-link" href="/ovo/adovo/calculators-zh.html">免费 POAS 与防碎片预算计算器 →</a>
+        <a class="line-link" href="https://github.com/roy-tong/Adovo">GitHub 源码（MIT）↗</a>
+        <a class="line-link" href="/ovo/adovo/">返回 Adovo 产品总览 →</a>
+      </div>
+    </div>
+
+    <article class="quick tone-3">
+      <div>
+        <h2>30 秒接入 Claude Code、Cursor 或 Codex。</h2>
+        <p>默认 <code>ADOVO_MCP_PROFILE=task</code> 暴露 10 个任务级工具（覆盖 <code>pacing_plan</code> 整数节奏分摊、<code>readiness_audit</code> 8 项体检、<code>outreach_draft</code> 冷外联草稿、<code>agent_inbox</code> 差异审批、<code>profit_signals</code> 成熟毛利回传与 <code>native_pack</code> 防魔改执行包）。零外部依赖，0% 广告费抽成。</p>
+        <a class="line-link" href="https://github.com/roy-tong/Adovo">查看 MCP 接入文档 ↗</a>
+      </div>
+      <div class="terminal">
+        <div class="kicker">STDIO MCP 配置（CLAUDE / CURSOR / CODEX）</div>
+        <pre><code>{
+  "mcpServers": {
+    "adovo": {
+      "command": "adovo-mcp",
+      "env": { "ADOVO_MCP_PROFILE": "task" }
+    }
+  }
+}</code></pre>
+        <p class="sample-output">同步开启本地严格 CSP 可视化工作台：<code>adovo serve</code> → <code>/audit</code>、<code>/campaigns/new</code>、<code>/inbox</code>、<code>/pilot</code>。</p>
+      </div>
+    </article>
+
+    <section class="frame section">
+      <div class="section-title">
+        <div class="kicker">PLATFORM COVERAGE</div>
+        <h2>一套确定性内核，贯通海外 6 渠道与国内 5 渠道。</h2>
+      </div>
+      <article class="product tone-3">
+        <div class="product-name"><span class="dot"></span>META &amp; IG ADS MCP</div>
+        <div><h3>对抗 Andromeda 同质折叠，锁死 Advantage+ 静默魔改。</h3><p>强制四轴正交测款（人群 × 痛点 × 证明方式 × 版式），扩量时显式绑定 <strong>Post ID</strong> 保住历史点赞评论社交证明，默认关闭 Meta <strong>Advantage+ Creative</strong> 自动裁剪/改文案/配乐，核查 Pixel 与 CAPI <code>event_id</code> 去重，并导出成熟新客净毛利 CAPI 事件。</p></div>
+        <dl><dt>安全护栏</dt><dd>PAUSED 暂停态优先 + 20% 学习期步幅锁 + 主推 SKU 断货自动熔断。</dd></dl>
+      </article>
+      <article class="product tone-3">
+        <div class="product-name"><span class="dot"></span>GOOGLE &amp; YOUTUBE MCP</div>
+        <div><h3>抓出 PMax 品牌词截胡，把真实净毛利喂回智能出价。</h3><p>审计 Performance Max 抢占自然品牌搜索的水分，探测着陆页重定向 GCLID 留存，并将已过退款观察期的新客净毛利导出为标准 Google Ads 离线转化 CSV（<code>Adovo_Verified_Gross_Profit</code>）。</p></div>
+        <dl><dt>三层归因</dt><dd>严格隔离平台自报（Tier 1）、站内观察（Tier 2）与扣退款净现金（Tier 3）。</dd></dl>
+      </article>
+      <article class="product tone-3">
+        <div class="product-name"><span class="dot"></span>TIKTOK · X · 国内 5 渠道</div>
+        <div><h3>Spark Ads 授权追踪 + 小红书、抖音、公众号、视频号、B 站。</h3><p>校验 Spark Ads 授权到期与多比例视频齐备度（<code>1:1</code> / <code>4:5</code> / <code>9:16</code>）；针对无开放写接口的国内渠道，自动生成 2 分钟傻瓜操作卡、<code>/pilot</code> 老板 5 步通关台，并扣除 7 天自然基线与取关水分。</p></div>
+        <dl><dt>策略溯源</dt><dd>内置 110 条绑定官方/实盘出处与复核日期的原子策略。</dd></dl>
+      </article>
+    </section>
+
+    <section class="frame section">
+      <div class="section-title">
+        <div class="kicker">HOW ADOVO DIFFERS</div>
+        <h2>为真实净回款与财务问责而建，不止于薄 API 封装。</h2>
+      </div>
+      <table class="cmp-table">
+        <thead>
+          <tr><th>能力维度</th><th>常见付费 Ads MCP / 批量上广告 SaaS</th><th>Adovo（MIT 开源 · 工程预览）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>定价与广告税</strong></td><td>$29–$1,000/月订阅费，或按消耗比例抽成</td><td>MIT 开源本地优先 CLI / MCP / 控制台，0% 广告费抽成</td></tr>
+          <tr><td><strong>审批与防误烧治理</strong></td><td>同信任域内的网页草稿开关</td><td>Agent Inbox（<code>Before / After / Delta / Why</code>）+ 独立 <strong>Ed25519 审批权威</strong></td></tr>
+          <tr><td><strong>独立站断货阻断</strong></td><td>极少探测商品库存，半夜断货照常买点击</td><td>实时探测 URL / UTM / Schema.org 库存标价 + <code>adovo.guard-pause/1</code> 自动熔断</td></tr>
+          <tr><td><strong>归因与利润回传</strong></td><td>依赖平台自报 ROAS（含老客复购与未扣退款水分）</td><td>三层分离 <strong>NC-CAC / POAS / MER</strong> + 成熟期 <strong>Profit CAPI / Google 离线毛利 CSV</strong></td></tr>
+          <tr><td><strong>中海外渠道覆盖</strong></td><td>仅覆盖海外 Meta / Google</td><td>11 渠道（国内 5 + 海外 6），110 条可溯源原子策略</td></tr>
+        </tbody>
+      </table>
+      <p class="calc-note mt-16"><strong>验证边界：</strong>Adovo 当前处于工程预览阶段（本地 L1/L2 已验证，外部具名客户账期 L3 验收待完成，不宣称可委托服务）。真实广告写操作必须配置生产凭证并经独立人工审批签字。</p>
+    </section>
+  </div></main>
+
+  <footer><div class="frame foot"><a class="brand" href="/ovo/adovo/">Adovo · OVO Lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="/ovo/verovo/">Verovo</a> <a href="/ovo/adovo/">Adovo</a> <a href="/ovo/resovo/">Resovo</a> <a href="/ovo/vidovo/">Vidovo</a> <a href="https://github.com/roy-tong/Adovo">GitHub ↗</a></div></div></footer>
+</body>
+</html>

@@ -426,12 +426,99 @@
     jianying_encrypted: {
       name: "draft_content.json",
       content: "U2FsdGVkX19JYW55aW5nMTE5M0VuY3J5cHRlZERyYWZ0UGF5bG9hZFNhbXBsZUJsb2JOb3REZWNyeXB0ZWRCeVZpZG92b1VFUA=="
+    },
+    spatial_missing: {
+      name: "insta360_x5_stripped_flat.fcpxml",
+      content: [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<fcpxml version="1.10"><resources>',
+        '<format id="r1" frameDuration="1001/30000s" width="3840" height="1920"/>',
+        '<asset id="a1" src="" hasVideo="1" hasAudio="0" format="r1"/>',
+        '</resources><library><event><project><sequence format="r1"><spine>',
+        '<asset-clip ref="a1" duration="30030/30000s" name="X5_Raw_Panorama"/>',
+        '</spine></sequence></project></event></library></fcpxml>'
+      ].join("\n")
+    },
+    multiaspect_gap: {
+      name: "ad_cuts_9x16_workstation_bound.otio",
+      content: JSON.stringify({
+        OTIO_SCHEMA: "Timeline.1",
+        name: "MultiAspect_9x16_Social_Cut",
+        global_start_time: { OTIO_SCHEMA: "RationalTime.1", rate: 29.97, value: 0 },
+        tracks: {
+          OTIO_SCHEMA: "Stack.1",
+          children: [
+            {
+              OTIO_SCHEMA: "Track.1",
+              kind: "Video",
+              children: [
+                {
+                  OTIO_SCHEMA: "Clip.2",
+                  name: "Hook_9x16",
+                  source_range: {
+                    OTIO_SCHEMA: "TimeRange.1",
+                    start_time: { OTIO_SCHEMA: "RationalTime.1", rate: 29.97, value: 0 },
+                    duration: { OTIO_SCHEMA: "RationalTime.1", rate: 29.97, value: 180 }
+                  },
+                  media_reference: { OTIO_SCHEMA: "ExternalReference.1", target_url: "file:///Users/editor_laptop/Moves/hook_9x16.mp4" }
+                }
+              ]
+            },
+            {
+              OTIO_SCHEMA: "Track.1",
+              kind: "Audio",
+              children: [
+                {
+                  OTIO_SCHEMA: "Clip.2",
+                  name: "VO_Track",
+                  media_reference: { OTIO_SCHEMA: "ExternalReference.1", target_url: "media/vo_norm.wav" }
+                }
+              ]
+            }
+          ]
+        }
+      }, null, 2)
     }
   };
+
+  function computeReadinessScore(res) {
+    if (!res || res.verdict === "BLOCKED") return 0;
+    if (res.verdict === "UNPROVEN") return 35;
+    var weights = { encrypted: 20, relink: 28, timecode: 24, audio: 14, spatial: 14 };
+    var score = 0;
+    (res.checks || []).forEach(function (c) {
+      var w = weights[c.id] || 15;
+      if (c.status === "PASS") score += w;
+      else if (c.status === "PASS_WITH_GAP" || c.status === "UNCHECKED") score += Math.round(w * 0.5);
+    });
+    return Math.max(0, Math.min(100, score));
+  }
+
+  function buildHandoffDraft(res, lang) {
+    var isEn = lang === "en";
+    var score = computeReadinessScore(res);
+    var bads = (res.checks || []).filter(function (c) { return c.status === "FAIL" || c.status === "BLOCKED"; });
+    var gaps = (res.checks || []).filter(function (c) { return c.status === "PASS_WITH_GAP" || c.status === "UNCHECKED"; });
+    var issues = (bads.length ? bads : gaps).map(function (c) {
+      return "- [" + c.status + "] " + c.title + ": " + c.detail;
+    }).join("\n") || (isEn ? "- All 5 NLE handoff checks passed." : "- 5 项剪辑工程交接检查全部通过。");
+    if (isEn) {
+      return {
+        subject: "Vidovo NLE Handoff Pre-Check (" + score + "/100 · " + res.verdict + " · " + res.format + ")",
+        body: "Hi team,\n\nBefore importing this timeline (" + res.format + ", " + res.metrics.clips + " clips, " + (res.metrics.ratesText || "n/a") + "), I ran a zero-upload Vidovo pre-handoff check (" + score + "/100, verdict: " + res.verdict + ").\n\nFlagged items:\n" + issues + "\n\nRecommended fix before handoff: convert absolute media paths to relative package paths, align sequence rational frame rates, and preserve 360° spherical metadata tags.\n\nVerify locally (zero upload): https://roy-tong.github.io/ovo/vidovo-check/en.html"
+      };
+    }
+    return {
+      subject: "Vidovo 剪辑工程交接预检单（" + score + "/100 · " + res.verdict + " · " + res.format + "）",
+      body: "你好，\n\n在跨软件导入这份时间线（" + res.format + "，共 " + res.metrics.clips + " 个片段，帧率 " + (res.metrics.ratesText || "未知") + "）之前，我用 Vidovo 跑了一次本地零上传工程体检，得分 " + score + "/100（结论：" + res.verdict + "）。\n\n需优先确认的事项：\n" + issues + "\n\n交接前建议：将本机绝对素材路径改为工程包相对路径、统一序列整数/有理数时基，并保留 360° 球面重投影元数据。\n\n免上传在线复核入口：https://roy-tong.github.io/ovo/vidovo-check/"
+    };
+  }
 
   var api = {
     analyzeProject: analyzeProject,
     renderShareCard: renderShareCard,
+    computeReadinessScore: computeReadinessScore,
+    buildHandoffDraft: buildHandoffDraft,
     SAMPLES: SAMPLES
   };
 

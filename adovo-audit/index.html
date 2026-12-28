@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Adovo 零登录投放前体检 + 单屏整数预算沙盘 · OVO Lab</title>
+  <meta name="description" content="免登录一键试跑 5 个标杆投放前体检案例（终端逐行回放自动展开 BAD 失败项、<75 分警告、体检前置冷外联编辑器）与 Hamilton 最大余数法 1–30 天零浮点漂移投放沙盘。">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/adovo-audit/">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/adovo-audit/">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/adovo-audit/en.html">
+  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v3">
+  <link rel="stylesheet" href="/ovo/assets/adovo-audit.css">
+  <script defer src="/ovo/assets/adovo-audit.js"></script>
+  <meta name="theme-color" content="#0c0e0d">
+  <link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header><div class="frame nav"><a class="brand" href="/ovo/index.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/index.html">概览</a><a href="https://roy-tong.github.io/academic/">研究</a><a href="/ovo/ventures.html" aria-current="page">产品与服务</a><a href="/ovo/engineering.html">开源工程</a><a href="/ovo/journal.html">手记</a><a href="/ovo/about.html">关于</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/">Roy Tong ↗</a><a class="language" href="/ovo/adovo-audit/en.html" hreflang="en" lang="en">EN</a><a class="pill" href="/ovo/adovo/">Adovo 详情 →</a></div></div></header>
+
+  <main id="main">
+    <div id="adovoAuditApp" class="aud-wrap" data-lang="zh">
+      <div class="kicker">ADOVO · ZERO-LOGIN PRE-SPEND AUDIT &amp; HAMILTON PACING SANDBOX · STRICT CSP</div>
+      <h1>花第一分钱之前，先跑 30 秒只读体检与整数预算沙盘。</h1>
+      <p class="aud-lede">零注册、零广告账户写权限、纯浏览器原生 JS（严格 CSP <code>script-src 'self'</code>）。点下方 5 个真实行业标杆案例一键试跑：确定性引擎毫秒出分并逐行回放（自动展开 <code>BAD</code> 阻塞项），分数 <code>&lt; 75/100</code> 发出投放前警告，同时生成体检前置冷外联草稿与 Hamilton 最大余数法 1–30 天零漂移预算分摊。</p>
+
+      <section class="aud-card">
+        <h2>1. 一键试跑 5 个标杆体检样例（无需登录）</h2>
+        <p class="aud-sub">如需现场探测任意真实独立站 URL 并调用本机 2.6s 异步评审竞速，请运行 <code>adovo serve</code> 打开本地 <code>/audit</code> 与 <code>/campaigns/new</code>。</p>
+        <div id="audPresets" class="aud-presets" role="group" aria-label="一键体检样例"></div>
+        <div id="audBanner" class="aud-alert bad"></div>
+        <div id="audKpis" class="aud-kpis"></div>
+
+        <div class="aud-term" aria-label="确定性检查逐行终端回放">
+          <div class="aud-term-head">
+            <span id="audTermMeta">$ adovo audit --deterministic</span>
+            <button type="button" id="audSkipBtn" class="aud-btn secondary">立即展开全部</button>
+          </div>
+          <div id="audTermRows"></div>
+        </div>
+
+        <div class="aud-deep">
+          <div class="aud-row">
+            <strong>异步深度评审槽（2.6s 竞速上限 · 绝不阻塞出分）</strong>
+            <span id="audDeepPill" class="aud-pill">等待中</span>
+          </div>
+          <div id="audDeepBody"></div>
+        </div>
+      </section>
+
+      <section class="aud-card">
+        <h2>2. 体检前置冷外联模板编辑器（预跑免费体检 → 个性化外联 → 导流体检页）</h2>
+        <p class="aud-sub">自动把上方真实得分、标红项与修复动作注入外联草稿（严格 Draft-Only，不自动群发）。</p>
+        <div class="aud-row aud-field">
+          <select id="audTplSel" class="aud-select" aria-label="选择外联模板"></select>
+          <input id="audProspect" class="aud-input" type="text" value="增长负责人" placeholder="收件人称呼">
+          <input id="audSender" class="aud-input" type="text" value="Roy · OVO Lab" placeholder="发件人">
+          <input id="audShareUrl" class="aud-input grow" type="text" value="https://roy-tong.github.io/ovo/adovo-audit/" placeholder="体检页链接">
+        </div>
+        <div class="aud-grid2">
+          <div>
+            <div class="aud-field">
+              <div class="aud-field-head"><label for="audTplSubj">可编辑标题模板</label></div>
+              <input id="audTplSubj" class="aud-input aud-full" type="text">
+            </div>
+            <div class="aud-field">
+              <div class="aud-field-head"><label for="audTplBody">可编辑正文模板</label></div>
+              <textarea id="audTplBody" class="aud-textarea"></textarea>
+            </div>
+            <div class="aud-row">
+              <button type="button" id="audCopyBtn" class="aud-btn signal">复制外联草稿</button>
+              <span id="audCopyHint" class="aud-sub"></span>
+            </div>
+          </div>
+          <div>
+            <div class="aud-field">
+              <div class="aud-field-head"><span>实时渲染预览（Draft-Only）</span><span class="aud-pill">NO AUTO-SEND</span></div>
+              <div id="audSubjPrev" class="aud-preview"></div>
+            </div>
+            <div id="audBodyPrev" class="aud-preview"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="aud-card">
+        <h2>3. 单屏整数投放沙盘（Hamilton 最大余数法 + 次渠道起投门槛自动并回）</h2>
+        <p class="aud-sub">总预算滑块 + 1–30 天 + <code>flat / ramp / bell</code> 节奏曲线。图表仅绘制确定性整数支出；次渠道低于 3× 目标新客成本门槛时自动并回主渠道；预测转化故意粗取整并标 <code>≈</code>。</p>
+        <div class="aud-sandbox-grid">
+          <div>
+            <div class="aud-row aud-field">
+              <select id="sbxPrim" class="aud-select grow" aria-label="主渠道">
+                <option value="meta">Meta Ads</option>
+                <option value="google">Google Ads</option>
+                <option value="tiktok">TikTok Ads</option>
+                <option value="x">X Ads</option>
+                <option value="wechat_official">微信公众号</option>
+                <option value="xiaohongshu">小红书</option>
+                <option value="douyin">抖音</option>
+              </select>
+              <select id="sbxCurr" class="aud-select" aria-label="币种">
+                <option value="USD">USD</option>
+                <option value="CNY">CNY</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+              </select>
+            </div>
+            <div class="aud-field">
+              <div class="aud-field-head"><label for="sbxBudget">总预算</label><output id="sbxBudgetOut">$1,500.00</output></div>
+              <input id="sbxBudget" class="aud-range" type="range" min="100" max="20000" step="50" value="1500">
+            </div>
+            <div class="aud-field">
+              <div class="aud-field-head"><label for="sbxDays">投放天数 (1–30 天)</label><output id="sbxDaysOut">14 天</output></div>
+              <input id="sbxDays" class="aud-range" type="range" min="1" max="30" step="1" value="14">
+            </div>
+            <div class="aud-field">
+              <div class="aud-field-head"><span>节奏曲线</span><output id="sbxCurveOut">ramp</output></div>
+              <div class="aud-seg">
+                <button type="button" class="aud-btn secondary" data-curve="flat">Flat 匀速</button>
+                <button type="button" class="aud-btn secondary active" data-curve="ramp">Ramp 爬坡</button>
+                <button type="button" class="aud-btn secondary" data-curve="bell">Bell 钟形</button>
+              </div>
+            </div>
+            <div class="aud-field">
+              <div class="aud-field-head"><label for="sbxCac">目标新客成本 (NC-CAC)</label><output id="sbxCacOut">$50.00</output></div>
+              <input id="sbxCac" class="aud-range" type="range" min="10" max="300" step="5" value="50">
+            </div>
+            <div class="aud-field">
+              <div class="aud-field-head"><label for="sbxSecShare">次渠道预算占比（低于 3×CAC 自动并回）</label><output id="sbxSecShareOut">15%</output></div>
+              <div class="aud-row">
+                <select id="sbxSec" class="aud-select" aria-label="次渠道">
+                  <option value="google">Google Ads</option>
+                  <option value="tiktok">TikTok Ads</option>
+                  <option value="meta">Meta Ads</option>
+                  <option value="xiaohongshu">小红书</option>
+                </select>
+                <input id="sbxSecShare" class="aud-range" type="range" min="0" max="50" step="5" value="15">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div id="sbxKpis" class="aud-kpis"></div>
+            <div id="sbxRollover" class="aud-alert warn aud-hidden"></div>
+            <svg id="sbxSvg" class="aud-chart" viewBox="0 0 640 196" role="img" aria-label="每日确定性整数支出柱状图"></svg>
+            <div class="aud-honest">
+              <strong>规划预期区间（故意粗取整 · 严禁当作平台承诺）</strong>
+              <div id="sbxApprox" class="aud-honest-val">≈ —</div>
+              <div class="aud-sub">图表仅绘制确定性整数支出（Hamilton 最大余数法，总和严格等于预算）；预测结果按体检分保守折算并标 ≈。</div>
+            </div>
+            <details>
+              <summary class="aud-btn secondary">展开逐日精确整数明细</summary>
+              <div class="aud-table-wrap">
+                <table class="aud-table">
+                  <thead><tr><th>Day</th><th>当日确定支出</th><th>累计支出</th><th>日环比步幅</th></tr></thead>
+                  <tbody id="sbxTbody"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="frame foot"><a class="brand" href="/ovo/adovo/">Adovo · OVO Lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="/ovo/verovo/">Verovo</a> <a href="/ovo/adovo/">Adovo</a> <a href="/ovo/resovo/">Resovo</a> <a href="/ovo/vidovo/">Vidovo</a> <a href="https://github.com/roy-tong/Adovo">GitHub ↗</a></div></div></footer>
+</body>
+</html>

@@ -17,9 +17,9 @@ from urllib.parse import urlsplit
 
 root = Path(sys.argv[1]).resolve()
 folovo_root = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else root.parent / "Folovo"
-products = ("askovo", "growovo", "verovo", "folovo", "vidovo", "adovo", "resovo", "ovo-lab", "verify", "benchmark", "checkup", "vidovo-check", "verovo-check")
+products = ("askovo", "growovo", "verovo", "folovo", "vidovo", "adovo", "adovo-audit", "resovo", "resovo-check", "ovo-lab", "verify", "benchmark", "checkup", "vidovo-check", "verovo-check")
 pages = (
-    {"index.html", "en.html"}
+    {"index.html", "en.html", "adovo/ads-mcp.html", "adovo/ads-mcp-zh.html", "adovo/calculators.html", "adovo/calculators-zh.html"}
     | {p + n + ".html" for p in ("", "en-") for n in ("cases", "journal", "start", "about", "ventures", "engineering")}
     | {product + "/" + page for product in products for page in ("index.html", "en.html")}
 )
@@ -27,6 +27,8 @@ allowed = pages | {
     ".nojekyll", "LICENSE", "README.md", "DESIGN.md", "llms.txt", "robots.txt", "sitemap.xml",
     "install.sh", "install.ps1",
     "versions.json", "agent-tools.json", "release-manifest.json", "assets/sync_versions.py", "assets/check_public.py",
+    "assets/adovo-audit.css", "assets/adovo-audit.js", "assets/adovo-calculators.js",
+    "assets/verovo-check-ui.js", "assets/vidovo-check-ui.js", "assets/resovo-checkup.js",
     "assets/app.js", "assets/brand-tokens.css", "assets/ovo.css", "assets/home.js",
     "assets/benchmark-data.js", "assets/bill-checkup.js", "assets/nle-checkup.js",
     "assets/orbital-favicon.svg", "assets/orbital-mark.svg", "assets/social-preview.png",
@@ -367,5 +369,23 @@ for p, doc in docs.items():
             assert fragment in docs[target].ids, (p, raw, fragment)
 for name in present:
     assert not (root / name).is_symlink(), name
-print("Verified %d pages, local links and fragments, %d public files; %d Folovo scenarios, semantic surfaces, structural refs and preview boundaries; %d negative self-checks." % (
-    len(pages), len(present), len(scenario_ids), len(negative_checks)))
+
+strict_csp_pages = (
+    "adovo-audit/index.html", "adovo-audit/en.html",
+    "adovo/calculators.html", "adovo/calculators-zh.html",
+    "adovo/ads-mcp.html", "adovo/ads-mcp-zh.html",
+    "verovo-check/index.html", "verovo-check/en.html",
+    "checkup/index.html", "checkup/en.html",
+    "vidovo-check/index.html", "vidovo-check/en.html",
+    "resovo-check/index.html", "resovo-check/en.html",
+)
+for csp_page in strict_csp_pages:
+    raw_html = (root / csp_page).read_text(encoding="utf-8")
+    assert "script-src 'self'" in raw_html and "style-src 'self'" in raw_html, ("missing strict CSP meta", csp_page)
+    assert re.search(r"<script(?![^>]*\bsrc=)", raw_html, re.I) is None, ("inline script in strict CSP page", csp_page)
+    assert re.search(r"<style\b", raw_html, re.I) is None, ("inline style tag in strict CSP page", csp_page)
+    assert "onclick=" not in raw_html.lower(), ("inline onclick in strict CSP page", csp_page)
+    assert re.search(r"\sstyle=", raw_html, re.I) is None, ("inline style attr in strict CSP page", csp_page)
+
+print("Verified %d pages (%d strict-CSP tool pages), local links and fragments, %d public files; %d Folovo scenarios, semantic surfaces, structural refs and preview boundaries; %d negative self-checks." % (
+    len(pages), len(strict_csp_pages), len(present), len(scenario_ids), len(negative_checks)))

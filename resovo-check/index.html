@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>30 秒实证与科研证据体检 · 零上传离线门禁 · Resovo</title>
+  <meta name="description" content="立项或投稿前，30 秒本机零上传排查 LLM 合成访谈伪证、裸百分比无分母、改假设后下游定理与回执过期（STALE_UPSTREAM）及仅查 DOI 未核全文陷阱。">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/resovo-check/">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/resovo-check/">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/resovo-check/en.html">
+  <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v3">
+  <link rel="stylesheet" href="/ovo/assets/adovo-audit.css">
+  <script defer src="/ovo/assets/resovo-checkup.js"></script>
+  <meta name="theme-color" content="#0c0e0d">
+  <link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header><div class="frame nav"><a class="brand" href="/ovo/index.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/index.html">概览</a><a href="https://roy-tong.github.io/academic/">研究</a><a href="/ovo/ventures.html" aria-current="page">产品与服务</a><a href="/ovo/engineering.html">开源工程</a><a href="/ovo/journal.html">手记</a><a href="/ovo/about.html">关于</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/">Roy Tong ↗</a><a class="language" href="/ovo/resovo-check/en.html" hreflang="en" lang="en">EN</a><a class="pill" href="/ovo/resovo/">Resovo 详情 →</a></div></div></header>
+
+  <main id="main">
+    <div id="resovoCheckApp" class="aud-wrap" data-lang="zh">
+      <div class="kicker">RESOVO · 30 秒实证用研与科研证据体检 · 100% 本机离线 · STRICT CSP</div>
+      <h1>拍板立项或提交论文前，先查清核心主张有没有站在流沙上。</h1>
+      <p class="aud-lede">零上传、零登录、严格 CSP（<code>script-src 'self'</code>）。点下方 5 个典型研究与汇报陷阱样例一键试跑，或拖入本地用研报告、论文摘要、<code>product-reasoning.json</code> 与 Deck 文案：终端逐行回放 6 项证据门禁（自动展开 <code>BAD</code> 缺口），低于 <code>75/100</code> 触发准入预警，并生成立项/合著者复核备忘录草稿。</p>
+
+      <section class="aud-card">
+        <h2>1. 一键试跑 5 类研究与汇报陷阱（离线合成样例），或拖入本地文稿</h2>
+        <div id="rsPresets" class="aud-presets" role="group" aria-label="一键证据体检样例"></div>
+
+        <div id="drop" class="aud-deep">
+          <strong>拖入本地 <code>.md</code> / <code>.json</code> / <code>.txt</code> 研究简报或 Deck 文稿（零上传，纯浏览器运行）</strong>
+          <div class="aud-row">
+            <label class="aud-btn" for="files">选择本机文稿</label>
+            <input id="files" class="aud-hidden" type="file" accept=".md,.json,.txt,.tex">
+            <button type="button" class="aud-btn secondary" id="paste-toggle">编辑 / 粘贴研究主张文本</button>
+          </div>
+          <div id="paste-box" class="aud-hidden">
+            <textarea id="raw-input" class="aud-textarea" placeholder="粘贴用研结论、Deck 指标页文案、论文主张或 Resovo/Askovo JSON"></textarea>
+            <button type="button" class="aud-btn signal" id="run-paste">开始离线证据体检</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="rsResult" class="aud-hidden" aria-live="polite">
+        <div id="rsBanner" class="aud-alert bad"></div>
+        <div id="rsKpis" class="aud-kpis"></div>
+
+        <div class="aud-term" aria-label="确定性证据门禁逐行终端回放">
+          <div class="aud-term-head">
+            <span id="rsTermMeta">$ resovo gate --offline</span>
+            <button type="button" id="rsSkipBtn" class="aud-btn secondary">立即展开全部</button>
+          </div>
+          <div id="rsTermRows"></div>
+        </div>
+
+        <section class="aud-card">
+          <h2>2. 立项评审 / 合著者补证备忘录草稿（Draft-Only）</h2>
+          <p class="aud-sub">自动将上方检出的合成伪证、缺失分母、过期回执或未核全文文献整理为清晰的补证清单。</p>
+          <div class="aud-field">
+            <div class="aud-field-head"><label for="rsMemoSubj">标题</label></div>
+            <input id="rsMemoSubj" class="aud-input aud-full" type="text">
+          </div>
+          <div class="aud-field">
+            <div class="aud-field-head"><label for="rsMemoBody">备忘录正文</label></div>
+            <textarea id="rsMemoBody" class="aud-textarea"></textarea>
+          </div>
+          <div class="aud-row">
+            <button type="button" class="aud-btn signal" id="rsCopyMemo">复制评审备忘录</button>
+            <span id="rsMemoHint" class="aud-sub"></span>
+          </div>
+        </section>
+
+        <section class="aud-card">
+          <h2>3. 脱敏证据门禁卡（1200×630 PNG · 不含未公开原稿文本）</h2>
+          <canvas id="share-canvas" width="1200" height="630" class="aud-full" aria-label="Resovo 证据体检摘要卡"></canvas>
+          <div class="aud-row">
+            <button type="button" class="aud-btn" id="dl-card">下载 PNG 门禁卡</button>
+            <a class="aud-btn secondary" href="/ovo/resovo/">了解 Resovo 研究工作台 →</a>
+            <a class="aud-btn secondary" href="/ovo/adovo-audit/">下游衔接：Adovo 投放前体检 →</a>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="frame foot"><a class="brand" href="/ovo/resovo/">Resovo · OVO Lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/">Roy Tong</a></span><div><a href="/ovo/verovo/">Verovo</a> <a href="/ovo/adovo/">Adovo</a> <a href="/ovo/resovo/">Resovo</a> <a href="/ovo/vidovo/">Vidovo</a> <a href="https://github.com/roy-tong/Resovo">GitHub ↗</a></div></div></footer>
+</body>
+</html>
