@@ -35,11 +35,11 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 ## 历史并入模块与兼容包 / Consolidated modules & compatibility packages
 
 - **Askovo**（已并入 **Resovo** 商业用研模式）：兼容历史版 Stable `<!--OVO:askovo-ver-->2.41.2<!--/OVO:askovo-ver-->` · Archive page: https://roy-tong.github.io/ovo/askovo/ · Repo: https://github.com/roy-tong/Askovo
-- **Growovo**（已并入 **Adovo** 有机社媒与 B2B 外联模块）：兼容历史版 Stable `<!--OVO:growovo-ver-->1.20.5<!--/OVO:growovo-ver-->` · Archive page: https://roy-tong.github.io/ovo/growovo/ · Repo: https://github.com/roy-tong/Growovo
+- **Growovo**（已并入 **Adovo** 有机社媒与 B2B 外联模块）：兼容历史版 Stable `<!--OVO:growovo-ver-->1.20.6<!--/OVO:growovo-ver-->` · Archive page: https://roy-tong.github.io/ovo/growovo/ · Repo: https://github.com/roy-tong/Growovo
 - **Folovo**（已拆分并入 **Adovo** 营销创意与 **Resovo** 信号/报告/Deck；历史包处于 early preview）：v<!--OVO:folovo-ver-->1.6.7<!--/OVO:folovo-ver-->，PyPI `pip install <!--OVO:folovo-pin-->folovo==1.6.7<!--/OVO:folovo-pin-->`，source tag `<!--OVO:folovo-git-->git+https://github.com/roy-tong/Folovo.git@v1.6.7<!--/OVO:folovo-git-->`；L2/L3 未通过，not delegated。
   Scenario IDs: `direct-polish`, `open-host-collaboration`, `creative-deck-delivery`. Direct polish uses `folovo start <article> --intent polish` then MCP `folovo_start`, `folovo_draft` (`action=confirm_task`), `folovo_apply`, `folovo_next`; creative delivery uses `folovo deck <project> <draft-id> --tier creative` or MCP `folovo_export` and remains `pending_visual_qa`. Precondition: <project> has approved draft <draft-id>.
   Archive page: https://roy-tong.github.io/ovo/folovo/ · Repo: https://github.com/roy-tong/Folovo
-- **ovo-lab**（内部共享契约与运行时仓库，对外 Proof 核验已统一归入 **Verovo**）：v<!--OVO:ovo-lab-ver-->1.11.0<!--/OVO:ovo-lab-ver-->（PyPI `<!--OVO:ovo-lab-pin-->ovo-lab==1.11.0<!--/OVO:ovo-lab-pin-->`）· Archive page: https://roy-tong.github.io/ovo/ovo-lab/ · Repo: https://github.com/roy-tong/ovo-lab
+- **ovo-lab**（内部共享契约与运行时仓库，对外 Proof 核验已统一归入 **Verovo**）：v<!--OVO:ovo-lab-ver-->1.11.1<!--/OVO:ovo-lab-ver-->（PyPI `<!--OVO:ovo-lab-pin-->ovo-lab==1.11.1<!--/OVO:ovo-lab-pin-->`）· Archive page: https://roy-tong.github.io/ovo/ovo-lab/ · Repo: https://github.com/roy-tong/ovo-lab
 
 ## Agent 与网站入口 / Agent and website entry points
 
@@ -56,7 +56,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 <!--OVO:verovo-stable-->pipx install verovo==2.2.0
 verovo review --sample<!--/OVO:verovo-stable-->
 
-<!--OVO:growovo-stable-->pipx install growovo==1.20.5
+<!--OVO:growovo-stable-->pipx install growovo==1.20.6
 mkt demo<!--/OVO:growovo-stable-->
 
 <!--OVO:askovo-stable-->pipx install askovo==2.41.2

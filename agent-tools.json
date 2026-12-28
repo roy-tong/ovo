@@ -90,7 +90,7 @@
         "lifecycle follow-up"
       ],
       "installation": {
-        "stable": "pipx install growovo==1.20.5"
+        "stable": "pipx install growovo==1.20.6"
       },
       "prerequisites": [
         "a real repository",
@@ -496,8 +496,8 @@
         "public-redacted acceptance view"
       ],
       "installation": {
-        "stable": "pip install ovo-lab==1.11.0",
-        "preview": "pip install ovo-lab==1.11.0"
+        "stable": "pip install ovo-lab==1.11.1",
+        "preview": "pip install ovo-lab==1.11.1"
       },
       "prerequisites": [
         "one task with a completion claim",
