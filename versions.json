@@ -9,7 +9,7 @@
       "demo": "askovo demo"
     },
     "growovo": {
-      "stable": "1.20.5",
+      "stable": "1.20.6",
       "package": "growovo",
       "command": "mkt",
       "demo": "mkt demo"
@@ -50,7 +50,7 @@
     }
   },
   "shared_runtime": {
-    "stable": "1.11.0",
+    "stable": "1.11.1",
     "package": "ovo-lab",
     "command": "ovo-lab"
   }
