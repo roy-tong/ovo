@@ -40,8 +40,8 @@
         <div class="kicker">QUICKSTART · LOCAL-FIRST RESEARCH LAB</div>
         <pre><code>git clone https://github.com/roy-tong/Resovo.git &amp;&amp; cd Resovo
 pip install -e .
-resovo import ./my-study --project study-1 --title "Demand &amp; Paper Study"
-resovo sync --project study-1
+resovo audit --preset market-synthetic-trap
+resovo serve   # Open local strict-CSP /audit &amp; /studies/new sandbox
 resovo gate --project study-1 --scope review_ready</code></pre>
         <p class="sample-output">Local gates verify ledger consistency and execution hashes within the capture boundary; they never substitute for human peer review or field validation.</p>
       </div>

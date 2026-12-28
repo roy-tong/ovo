@@ -95,21 +95,27 @@
     }
     var lower = text.toLowerCase();
     var hasSynthetic = /synthetic_persona\s*=\s*true|gpt-simulated persona|llm-simulated|合成用户冒充|simulated persona interviews/i.test(text);
-    var hasPrimary = /primary quote|primary corpus|deduplicated (?:user )?(?:comments|reviews)|product-reasoning\.json|一手|真实评论|rev_\d+|c_\d+/i.test(text);
+    var missingPrimary = /没有一手|无一手|未(?:采集|取得|提供)?一手|no primary (?:data|evidence)|without primary (?:data|evidence)/i.test(text);
+    var hasPrimary = !missingPrimary && /primary quote|primary corpus|deduplicated (?:user )?(?:comments|reviews)|product-reasoning\.json|一手|真实评论|rev_\d+|c_\d+/i.test(text);
 
     var hasNumbers = /\b\d+(?:\.\d+)?%|\b\d+(?:\.\d+)?x\b|\$\d+/i.test(text);
     var hasBoundDenominator = /\bn\s*=\s*[\d,]+|\(\s*[\d,]+\s*\/\s*[\d,]+|denominator|202\d-\d{2}/i.test(text);
 
-    var hasCounter = /counter-evidence|counterexample|limitation|excluded from|反例|反证|局限/i.test(text) && !/counter-evidence:\s*none/i.test(text);
+    var missingCounter = /没有[^。\n]*反证|无反证|未[^。\n]*反证|没有[^。\n]*反例|no counter[- ]?evidence|without counter[- ]?evidence|counter-evidence:\s*none/i.test(text);
+    var hasCounter = !missingCounter && /counter-evidence|counterexample|limitation|excluded from|反例|反证|局限/i.test(text);
     var counterUnresolved = /unresolved|待闭环/i.test(text);
 
     var hasStale = /"stale_upstream"\s*:\s*true|status"\s*:\s*"stale_upstream"|upstream_digest.*old/i.test(text);
-    var hasReceipt = /runreceipt|run_receipts|sha256:[0-9a-f]{6,}/i.test(text);
+    var missingReceipt = /没有\s*run_?receipt|无\s*run_?receipt|未[^。\n]*run_?receipt|no run_?receipt|without run_?receipt/i.test(text);
+    var hasReceipt = !missingReceipt && /runreceipt|run_receipts|sha256:[0-9a-f]{6,}/i.test(text);
 
     var hasDoiUnchecked = /full_text\s*=\s*unchecked|claim_support\s*=\s*unchecked/i.test(text);
-    var hasVerifiedLitOrSource = /claim_support\s*=\s*pass|\[source:|"source"\s*:/i.test(text);
+    var hasSourcePlaceholder = /\[source:\s*(?:待补|待定|todo|tbd|pending|unknown)\s*\]/i.test(text);
+    var hasVerifiedLitOrSource = !hasSourcePlaceholder && /claim_support\s*=\s*pass|\[source:|"source"\s*:/i.test(text);
 
     var hasSelfSign = /autonomous_agent_auto|self-signed|mcp_auto_approve/i.test(text);
+    var missingHuman = /没有人工签核|无人工签核|未(?:完成|取得|提供)?人工签核|no human sign-?off|without human sign-?off/i.test(text);
+    var hasHumanReceipt = /resovo\.human-approval-receipt\/1|human sign-?off receipt|人工签核凭据/i.test(text);
 
     var checks = [];
 
@@ -124,6 +130,14 @@
         detailEn: "Simulated personas reflect model priors rather than real buyer pain or willingness to pay.",
         fixZh: "剔除合成访谈结论，采集真实社区评论、工单或具名买手行为证据（`resovo collect`）。",
         fixEn: "Remove synthetic persona claims and anchor on primary user comments, tickets, or field observations."
+      });
+    } else if (missingPrimary) {
+      checks.push({
+        id: "primary_evidence", status: "bad", weight: 22, points: 0,
+        labelZh: "一手实证 vs 合成用户红线", labelEn: "Primary Evidence vs Synthetic Persona Gate",
+        summaryZh: "文本明确声明没有一手数据", summaryEn: "The text explicitly declares that primary evidence is absent",
+        detailZh: "否定句不会被当作一手证据；需要补充真实样本后再评估。", detailEn: "A negated evidence mention is not evidence; attach real samples before reassessment.",
+        fixZh: "补充一手用户原话或实证语料。", fixEn: "Attach primary user excerpts or an empirical corpus."
       });
     } else if (hasPrimary) {
       checks.push({
@@ -177,12 +191,20 @@
         fixZh: "运行 `resovo sync` 定位受影响节点，重跑复算脚本更新 `RunReceipt` 后再进投稿门禁。",
         fixEn: "Run `resovo sync`, re-execute affected scripts for fresh RunReceipts, then re-run `resovo gate`."
       });
+    } else if (missingReceipt) {
+      checks.push({
+        id: "invalidation", status: "bad", weight: 20, points: 0,
+        labelZh: "上游假设改动与执行回执（RunReceipt）一致性", labelEn: "Upstream Assumption & RunReceipt Freshness",
+        summaryZh: "文本明确声明没有 RunReceipt", summaryEn: "The text explicitly declares that no RunReceipt is available",
+        detailZh: "否定句不会被当作有效回执；当前无法检查执行新鲜度。", detailEn: "A negated receipt mention is not a receipt; execution freshness cannot be checked.",
+        fixZh: "生成并附加真实执行回执。", fixEn: "Generate and attach a real execution receipt."
+      });
     } else if (hasReceipt) {
       checks.push({
-        id: "invalidation", status: "ok", weight: 20, points: 20,
+        id: "invalidation", status: "warn", weight: 20, points: 10,
         labelZh: "上游假设改动与执行回执（RunReceipt）一致性", labelEn: "Upstream Assumption & RunReceipt Freshness",
-        summaryZh: "哈希摘要与执行回执（RunReceipt）新鲜一致", summaryEn: "Content digests and RunReceipts are fresh and aligned",
-        detailZh: "无上游过期传播阻塞。", detailEn: "Zero stale upstream dependencies.",
+        summaryZh: "检测到回执文本，尚未独立验证", summaryEn: "Receipt text detected; independent verification is still required",
+        detailZh: "纯文本扫描只能确认提及，不能确认回执有效或哈希匹配。", detailEn: "Text scanning detects a mention, not receipt validity or digest equality.",
         fixZh: "每次改稿后持续运行被动扫盘。", fixEn: "Continue passive `resovo sync` checks after edits."
       });
     } else {
@@ -273,13 +295,22 @@
         fixZh: "撤销越权记录，使用独立 Ed25519 `resovo.human-approval-receipt/1` 由人类研究者签核。",
         fixEn: "Revoke self-signed status and sign via an independent Ed25519 `resovo.human-approval-receipt/1`."
       });
+    } else if (missingHuman) {
+      checks.push({
+        id: "human_authority", status: "bad", weight: 12, points: 0,
+        labelZh: "具名人类签核与 Episode 权限边界", labelEn: "Independent Human Judgment & Episode Boundary",
+        summaryZh: "文本明确声明没有人工签核", summaryEn: "The text explicitly declares that human sign-off is absent",
+        detailZh: "没有人工签核时不能通过正式研究门禁。", detailEn: "A formal research gate cannot pass without human sign-off.",
+        fixZh: "由具名研究者通过独立凭据完成签核。", fixEn: "Obtain sign-off from a named researcher through an independent credential."
+      });
     } else {
       checks.push({
-        id: "human_authority", status: "ok", weight: 12, points: 12,
+        id: "human_authority", status: "warn", weight: 12, points: 6,
         labelZh: "具名人类签核与 Episode 权限边界", labelEn: "Independent Human Judgment & Episode Boundary",
-        summaryZh: "无 Agent 越权自签记录", summaryEn: "No autonomous self-approval violations",
-        detailZh: "人工判断与机器预检边界清晰。", detailEn: "Clean separation between automated checks and human sign-off.",
-        fixZh: "定稿前在 CLI 完成具名签核。", fixEn: "Complete named human CLI sign-off before final release."
+        summaryZh: hasHumanReceipt ? "检测到签核凭据文本，浏览器未验证签名" : "未提供可验证的人工签核凭据",
+        summaryEn: hasHumanReceipt ? "Approval receipt text detected; the browser has not verified its signature" : "No verifiable human approval receipt supplied",
+        detailZh: "纯文本预检只区分未提供、已提及和可解析结构；签名有效性必须由正式验证器确认。", detailEn: "Text pre-check separates absence and mention from parsed structure; signature validity requires the formal verifier.",
+        fixZh: "在 Resovo 正式验证器中核验 Ed25519 签核凭据。", fixEn: "Verify the Ed25519 approval receipt in Resovo's formal verifier."
       });
     }
 
@@ -290,8 +321,8 @@
       else if (c.status === "warn") warn += 1;
       else bad += 1;
     });
-    var verdict = (hasSynthetic || hasSelfSign) ? "BLOCKED" : (bad > 0 || score < 75 ? "FAIL" : (warn > 0 ? "PASS_WITH_GAP" : "PASS"));
-    return { verdict: verdict, score: score, checks: checks, counts: { ok: ok, warn: warn, bad: bad } };
+    var verdict = (hasSynthetic || hasSelfSign) ? "BLOCKED" : (bad > 0 || score < 75 ? "FAIL" : "PASS_WITH_GAP");
+    return { verdict: verdict, score: score, checks: checks, counts: { ok: ok, warn: warn, bad: bad }, credential_assurance: "text_mention_only" };
   }
 
   function buildReviewMemo(rep, lang) {
@@ -300,7 +331,7 @@
     if (!focus.length) focus = rep.checks.filter(function (c) { return c.status === "warn"; });
     var bullets = focus.map(function (c) {
       return "- [" + c.status.toUpperCase() + "] " + (isEn ? c.labelEn : c.labelZh) + ": " + (isEn ? c.summaryEn : c.summaryZh) + "\n  -> " + (isEn ? c.fixEn : c.fixZh);
-    }).join("\n") || (isEn ? "- All 6 evidence hygiene gates passed." : "- 6 项实证与科研证据门禁全部通过。");
+    }).join("\n") || (isEn ? "- No text blocker found; credential validity and human approval still require formal verification." : "- 文本未检出阻断项；凭据有效性与人工签核仍须由正式验证器核验。");
 
     if (isEn) {
       return {
@@ -433,14 +464,14 @@
       byId("rsResult").classList.remove("aud-hidden");
 
       var banner = byId("rsBanner");
-      banner.className = "aud-alert " + (rep.score < 75 ? "bad" : (rep.score < 95 ? "warn" : "ok"));
+      banner.className = "aud-alert " + (rep.verdict === "FAIL" || rep.verdict === "BLOCKED" ? "bad" : "warn");
       banner.textContent = rep.score < 75
         ? (isEn
           ? "Pre-Decision / Pre-Submission Warning (" + rep.score + "/100 < 75 · " + rep.verdict + "): " + rep.counts.bad + " critical evidence gap(s) auto-expanded below."
           : "立项 / 定稿门禁警告（" + rep.score + "/100 < 75 · " + rep.verdict + "）：检出 " + rep.counts.bad + " 项高危证据缺口，已在下方自动展开。")
         : (isEn
-          ? "Evidence Gate Passed (" + rep.score + "/100 ≥ 75 · " + rep.verdict + "): Primary sources, denominators, counterexamples, and digests align."
-          : "证据账本门禁通过（" + rep.score + "/100 ≥ 75 · " + rep.verdict + "）：一手来源、分母口径、反例边界与哈希回执均已核清。");
+          ? "Text Pre-Check Complete (" + rep.score + "/100 · " + rep.verdict + "): Text mentions are not validated credentials; formal sign-off remains separate."
+          : "文本预检完成（" + rep.score + "/100 · " + rep.verdict + "）：提及凭据不等于凭据有效，正式人工签核仍需单独核验。");
 
       var kpis = byId("rsKpis");
       clearEl(kpis);
@@ -465,7 +496,177 @@
       byId("rsMemoBody").value = memo.body;
 
       drawCard(byId("share-canvas"), rep, isEn);
+      renderStudySandbox();
     }
+
+    var studyCurve = "ramp";
+    var WEIGHT_SCALE = 10000;
+
+    function hamiltonInt(total, weights) {
+      var sumW = weights.reduce(function (a, b) { return a + b; }, 0);
+      var floors = [];
+      var rems = [];
+      var base = 0;
+      for (var i = 0; i < weights.length; i++) {
+        var prod = total * weights[i];
+        var q = Math.floor(prod / sumW);
+        floors.push(q);
+        base += q;
+        rems.push({ r: prod % sumW, w: weights[i], idx: i });
+      }
+      rems.sort(function (a, b) {
+        if (b.r !== a.r) return b.r - a.r;
+        if (b.w !== a.w) return b.w - a.w;
+        return a.idx - b.idx;
+      });
+      for (var k = 0; k < total - base; k++) floors[rems[k].idx] += 1;
+      return floors;
+    }
+
+    function studyCurveWeights(days, shape) {
+      if (days === 1) return [WEIGHT_SCALE];
+      var out = [];
+      for (var i = 0; i < days; i++) {
+        if (shape === "flat") out.push(WEIGHT_SCALE);
+        else if (shape === "ramp") out.push(5500 + Math.floor((9000 * i) / (days - 1)));
+        else {
+          var x = i / (days - 1);
+          out.push(Math.max(1000, Math.round((Math.exp(-Math.pow((x - 0.5) / 0.24, 2) / 2) + 0.15) * WEIGHT_SCALE)));
+        }
+      }
+      return out;
+    }
+
+    function coarseEst(v) {
+      var q = Math.max(0, Math.round(v));
+      if (q < 10) return q;
+      if (q < 50) return Math.round(q / 5) * 5;
+      return Math.round(q / 10) * 10;
+    }
+
+    function renderStudySandbox() {
+      var quotaEl = byId("rsSbxQuota");
+      if (!quotaEl) return;
+      var total = Number(quotaEl.value || 120);
+      var days = Number(byId("rsSbxDays").value || 14);
+      var floor = Number(byId("rsSbxFloor").value || 25);
+      var secPct = Number(byId("rsSbxSecShare").value || 0);
+      var secName = byId("rsSbxSecTrack").value;
+      var primName = isEn ? "primary_empirical" : "主实证研究线";
+
+      byId("rsSbxQuotaOut").textContent = String(total);
+      byId("rsSbxDaysOut").textContent = isEn ? (days + " days") : (days + " 天");
+      byId("rsSbxCurveOut").textContent = studyCurve;
+      byId("rsSbxFloorOut").textContent = String(floor);
+      byId("rsSbxSecShareOut").textContent = secPct + "%";
+
+      var secAlloc = secPct > 0 ? Math.floor((total * secPct) / 100) : 0;
+      var allocs = {};
+      var folded = null;
+      if (secAlloc > 0 && secAlloc < floor) {
+        folded = { from: secName, to: primName, attempted: secAlloc, floor: floor };
+        allocs[primName] = total;
+      } else if (secAlloc > 0) {
+        allocs[primName] = total - secAlloc;
+        allocs[secName] = secAlloc;
+      } else {
+        allocs[primName] = total;
+      }
+
+      var weights = studyCurveWeights(days, studyCurve);
+      var perTrack = {};
+      Object.keys(allocs).forEach(function (t) { perTrack[t] = hamiltonInt(allocs[t], weights); });
+      var daily = [];
+      var cum = 0;
+      for (var d = 0; d < days; d++) {
+        var daySum = 0;
+        Object.keys(perTrack).forEach(function (t) { daySum += perTrack[t][d]; });
+        cum += daySum;
+        daily.push({ day: d + 1, q: daySum, cum: cum });
+      }
+
+      var kpis = byId("rsSbxKpis");
+      clearEl(kpis);
+      [
+        { cls: "ok", k: isEn ? "EXACT QUOTA" : "确定总配额（零漂移）", v: String(total), n: cum === total ? (isEn ? "Hamilton sum verified" : "逐日求和严丝合缝") : "ERR" },
+        { cls: "", k: isEn ? "AVG / DAY" : "日均配额", v: String(Math.floor(total / days)), n: days + (isEn ? " days · " : " 天 · ") + studyCurve.toUpperCase() },
+        { cls: folded ? "warn" : "ok", k: isEn ? "ACTIVE TRACKS" : "生效研究线", v: String(Object.keys(allocs).length), n: Object.keys(allocs).map(function (t) { return t + " " + allocs[t]; }).join(" · ") }
+      ].forEach(function (item) {
+        var box = makeEl("div", "aud-kpi " + item.cls);
+        box.appendChild(makeEl("div", "k", item.k));
+        box.appendChild(makeEl("div", "v", item.v));
+        box.appendChild(makeEl("div", "n", item.n));
+        kpis.appendChild(box);
+      });
+
+      var roll = byId("rsSbxRollover");
+      if (folded) {
+        roll.classList.remove("aud-hidden");
+        roll.textContent = isEn
+          ? "Anti-fragmentation fold-back: secondary track " + folded.from + " (" + folded.attempted + ") fell below the minimum power floor (" + folded.floor + ") and automatically folded back into " + folded.to + "."
+          : "防碎片化自动并回：次课题 " + folded.from + " 原分得 " + folded.attempted + "，低于最小有效样本/复算门槛（" + folded.floor + "），已自动全额并回 " + folded.to + "。";
+      } else {
+        roll.classList.add("aud-hidden");
+      }
+
+      var svg = byId("rsSbxSvg");
+      clearEl(svg);
+      var NS = "http://www.w3.org/2000/svg";
+      var W = 640; var H = 196; var pL = 42; var pR = 12; var pT = 16; var pB = 26;
+      var pW = W - pL - pR; var pH = H - pT - pB;
+      var maxV = 1;
+      daily.forEach(function (r) { if (r.q > maxV) maxV = r.q; });
+      [0, 0.5, 1].forEach(function (f) {
+        var y = pT + pH * (1 - f);
+        var ln = document.createElementNS(NS, "line");
+        ln.setAttribute("x1", String(pL)); ln.setAttribute("x2", String(W - pR));
+        ln.setAttribute("y1", y.toFixed(1)); ln.setAttribute("y2", y.toFixed(1));
+        ln.setAttribute("stroke", "#e3e0d7");
+        svg.appendChild(ln);
+      });
+      var step = pW / daily.length;
+      var bW = Math.max(4, Math.min(32, step * 0.72));
+      daily.forEach(function (r, idx) {
+        var h = (r.q / maxV) * pH;
+        var x = pL + idx * step + (step - bW) / 2;
+        var y = pT + pH - h;
+        var rect = document.createElementNS(NS, "rect");
+        rect.setAttribute("x", x.toFixed(1)); rect.setAttribute("y", y.toFixed(1));
+        rect.setAttribute("width", bW.toFixed(1)); rect.setAttribute("height", Math.max(1, h).toFixed(1));
+        rect.setAttribute("rx", "2"); rect.setAttribute("fill", "#274c77");
+        svg.appendChild(rect);
+        if (daily.length <= 15 || idx === 0 || idx === daily.length - 1 || (idx + 1) % 5 === 0) {
+          var lbl = document.createElementNS(NS, "text");
+          lbl.setAttribute("x", (x + bW / 2).toFixed(1)); lbl.setAttribute("y", String(H - 6));
+          lbl.setAttribute("text-anchor", "middle"); lbl.setAttribute("font-size", "10"); lbl.setAttribute("fill", "#525750");
+          lbl.textContent = "D" + r.day;
+          svg.appendChild(lbl);
+        }
+      });
+
+      var scoreFactor = lastRep ? Math.max(0.55, Math.min(1.10, lastRep.score / 85)) : 1.0;
+      var base = (allocs[primName] / 10) * scoreFactor;
+      var lo = coarseEst(base * 0.70);
+      var hi = Math.max(lo, coarseEst(base * 1.25));
+      byId("rsSbxApprox").textContent = "≈ " + lo + "–" + hi + (isEn ? " potentially closable claims" : " 条潜在可闭环主张");
+    }
+
+    document.querySelectorAll("[data-study-curve]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        studyCurve = btn.dataset.studyCurve;
+        document.querySelectorAll("[data-study-curve]").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        renderStudySandbox();
+      });
+    });
+    ["rsSbxQuota", "rsSbxDays", "rsSbxFloor", "rsSbxSecTrack", "rsSbxSecShare"].forEach(function (id) {
+      var el = byId(id);
+      if (el) {
+        el.addEventListener("input", renderStudySandbox);
+        el.addEventListener("change", renderStudySandbox);
+      }
+    });
 
     byId("rsSkipBtn").addEventListener("click", function () {
       if (lastRep) replay(lastRep.checks, true, null);
