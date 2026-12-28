@@ -50,7 +50,7 @@
         "research watches"
       ],
       "installation": {
-        "stable": "pipx install askovo==2.41.1"
+        "stable": "pipx install askovo==2.41.2"
       },
       "prerequisites": [
         "a consequential decision",
@@ -90,7 +90,7 @@
         "lifecycle follow-up"
       ],
       "installation": {
-        "stable": "pipx install growovo==1.20.4"
+        "stable": "pipx install growovo==1.20.5"
       },
       "prerequisites": [
         "a real repository",
@@ -131,7 +131,7 @@
         "local task and billing registry resolution"
       ],
       "installation": {
-        "stable": "pipx install verovo==2.1.2"
+        "stable": "pipx install verovo==2.2.0"
       },
       "prerequisites": [
         "accessible local agent logs or supplier records",
@@ -175,7 +175,7 @@
         "local-first project workspace"
       ],
       "installation": {
-        "preview": "pipx install folovo==1.6.6"
+        "preview": "pipx install folovo==1.6.7"
       },
       "prerequisites": [
         "Python 3.9+",
@@ -496,8 +496,8 @@
         "public-redacted acceptance view"
       ],
       "installation": {
-        "stable": "pip install ovo-lab==1.10.1",
-        "preview": "pip install ovo-lab==1.10.1"
+        "stable": "pip install ovo-lab==1.11.0",
+        "preview": "pip install ovo-lab==1.11.0"
       },
       "prerequisites": [
         "one task with a completion claim",
@@ -535,7 +535,7 @@
         "job runtime, MCP and project-local Skill"
       ],
       "installation": {
-        "preview": "pipx install vidovo==1.25.6"
+        "preview": "pipx install vidovo==1.25.7"
       },
       "prerequisites": [
         "Python 3.10+",
@@ -610,7 +610,7 @@
         "scientific fact pack export for downstream tools"
       ],
       "installation": {
-        "preview": "pip install git+https://github.com/roy-tong/Resovo.git@v1.3.6"
+        "preview": "pip install git+https://github.com/roy-tong/Resovo.git@v1.4.0"
       },
       "prerequisites": [
         "Python 3.9+",
@@ -653,7 +653,7 @@
         "Adovo Proof Bundle (ovo.proof/1) and Verovo ovo.execution-usage/1 export"
       ],
       "installation": {
-        "preview": "pip install git+https://github.com/roy-tong/Adovo.git@v2.1.5"
+        "preview": "pip install git+https://github.com/roy-tong/Adovo.git@v2.2.0"
       },
       "prerequisites": [
         "Python 3.9+",

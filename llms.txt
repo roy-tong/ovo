@@ -12,12 +12,12 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 ## 核心产品与入口 / Core products and entry points
 
-- **Verovo**（主线 1 · AI 经济核验与优选目录）：从买方视角核验 AI 支出与五态 Proof Bundle 交付证据，结合真实任务表现筛选工具与内容（`route-bench` / `content-audit`），绝不收买榜费。Stable `<!--OVO:verovo-ver-->2.1.2<!--/OVO:verovo-ver-->`。
+- **Verovo**（主线 1 · AI 经济核验与优选目录）：从买方视角核验 AI 支出与五态 Proof Bundle 交付证据，结合真实任务表现筛选工具与内容（`route-bench` / `content-audit`），绝不收买榜费。Stable `<!--OVO:verovo-ver-->2.2.0<!--/OVO:verovo-ver-->`。
   Verify AI bills and Proof Bundles from the buyer side, map supplier charges to accepted outcomes, and select tools and sources by verified task performance.
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html · Browser WASM verifier: https://roy-tong.github.io/ovo/verify/
   Repository: https://github.com/roy-tong/Verovo
 
-- **Adovo**（主线 2 · 全渠道商业增长引擎，已并入 Growovo 与 Folovo 营销侧）：覆盖国内外 11 渠道付费投流策略（110 条策略）、老板 5 步预算红线、授权社媒与 B2B 外联跟进（强制写后独立回读）、创意与商品承接页库存门禁及三层实收净毛利归因。Preview `v<!--OVO:adovo-ver-->2.1.5<!--/OVO:adovo-ver-->`（外部客户 L3 尚未通过，not a delegated service）。
+- **Adovo**（主线 2 · 全渠道商业增长引擎，已并入 Growovo 与 Folovo 营销侧）：覆盖国内外 11 渠道付费投流策略（110 条策略）、老板 5 步预算红线、授权社媒与 B2B 外联跟进（强制写后独立回读）、创意与商品承接页库存门禁及三层实收净毛利归因。Preview `v<!--OVO:adovo-ver-->2.2.0<!--/OVO:adovo-ver-->`（外部客户 L3 尚未通过，not a delegated service）。
   Full-channel commercial growth unifying 11-channel paid acquisition, organic social & B2B outreach (merged from Growovo), creative/lander compliance, and 3-tier net-profit attribution.
   Product entry: https://roy-tong.github.io/ovo/adovo/ and https://roy-tong.github.io/ovo/adovo/en.html
   Repository: https://github.com/roy-tong/Adovo
@@ -27,19 +27,19 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Product entry: https://roy-tong.github.io/ovo/resovo/ and https://roy-tong.github.io/ovo/resovo/en.html
   Repository: https://github.com/roy-tong/Resovo
 
-- **Vidovo**（独立创作者支线 · 空间摄影与全景智能剪辑）：Understand → Plan → Render，内置确定性时间线与空间投影引擎 UEP，默认交付 MP4，按需生成 CapCut / Premiere / Resolve 可编辑工程。工程候选 v<!--OVO:vidovo-ver-->1.25.6<!--/OVO:vidovo-ver-->，PyPI `pip install <!--OVO:vidovo-pin-->vidovo==1.25.6<!--/OVO:vidovo-pin-->`；不是可委托服务。
+- **Vidovo**（独立创作者支线 · 空间摄影与全景智能剪辑）：Understand → Plan → Render，内置确定性时间线与空间投影引擎 UEP，默认交付 MP4，按需生成 CapCut / Premiere / Resolve 可编辑工程。工程候选 v<!--OVO:vidovo-ver-->1.25.7<!--/OVO:vidovo-ver-->，PyPI `pip install <!--OVO:vidovo-pin-->vidovo==1.25.7<!--/OVO:vidovo-pin-->`；不是可委托服务。
   Standalone open-source spatial cinematography and panoramic editing track for creators and editors.
   Product entry: https://roy-tong.github.io/ovo/vidovo/ and https://roy-tong.github.io/ovo/vidovo/en.html
   Repository: https://github.com/roy-tong/Vidovo
 
 ## 历史并入模块与兼容包 / Consolidated modules & compatibility packages
 
-- **Askovo**（已并入 **Resovo** 商业用研模式）：兼容历史版 Stable `<!--OVO:askovo-ver-->2.41.1<!--/OVO:askovo-ver-->` · Archive page: https://roy-tong.github.io/ovo/askovo/ · Repo: https://github.com/roy-tong/Askovo
-- **Growovo**（已并入 **Adovo** 有机社媒与 B2B 外联模块）：兼容历史版 Stable `<!--OVO:growovo-ver-->1.20.4<!--/OVO:growovo-ver-->` · Archive page: https://roy-tong.github.io/ovo/growovo/ · Repo: https://github.com/roy-tong/Growovo
-- **Folovo**（已拆分并入 **Adovo** 营销创意与 **Resovo** 信号/报告/Deck；历史包处于 early preview）：v<!--OVO:folovo-ver-->1.6.6<!--/OVO:folovo-ver-->，PyPI `pip install <!--OVO:folovo-pin-->folovo==1.6.6<!--/OVO:folovo-pin-->`，source tag `<!--OVO:folovo-git-->git+https://github.com/roy-tong/Folovo.git@v1.6.6<!--/OVO:folovo-git-->`；L2/L3 未通过，not delegated。
+- **Askovo**（已并入 **Resovo** 商业用研模式）：兼容历史版 Stable `<!--OVO:askovo-ver-->2.41.2<!--/OVO:askovo-ver-->` · Archive page: https://roy-tong.github.io/ovo/askovo/ · Repo: https://github.com/roy-tong/Askovo
+- **Growovo**（已并入 **Adovo** 有机社媒与 B2B 外联模块）：兼容历史版 Stable `<!--OVO:growovo-ver-->1.20.5<!--/OVO:growovo-ver-->` · Archive page: https://roy-tong.github.io/ovo/growovo/ · Repo: https://github.com/roy-tong/Growovo
+- **Folovo**（已拆分并入 **Adovo** 营销创意与 **Resovo** 信号/报告/Deck；历史包处于 early preview）：v<!--OVO:folovo-ver-->1.6.7<!--/OVO:folovo-ver-->，PyPI `pip install <!--OVO:folovo-pin-->folovo==1.6.7<!--/OVO:folovo-pin-->`，source tag `<!--OVO:folovo-git-->git+https://github.com/roy-tong/Folovo.git@v1.6.7<!--/OVO:folovo-git-->`；L2/L3 未通过，not delegated。
   Scenario IDs: `direct-polish`, `open-host-collaboration`, `creative-deck-delivery`. Direct polish uses `folovo start <article> --intent polish` then MCP `folovo_start`, `folovo_draft` (`action=confirm_task`), `folovo_apply`, `folovo_next`; creative delivery uses `folovo deck <project> <draft-id> --tier creative` or MCP `folovo_export` and remains `pending_visual_qa`. Precondition: <project> has approved draft <draft-id>.
   Archive page: https://roy-tong.github.io/ovo/folovo/ · Repo: https://github.com/roy-tong/Folovo
-- **ovo-lab**（内部共享契约与运行时仓库，对外 Proof 核验已统一归入 **Verovo**）：v<!--OVO:ovo-lab-ver-->1.10.1<!--/OVO:ovo-lab-ver-->（PyPI `<!--OVO:ovo-lab-pin-->ovo-lab==1.10.1<!--/OVO:ovo-lab-pin-->`）· Archive page: https://roy-tong.github.io/ovo/ovo-lab/ · Repo: https://github.com/roy-tong/ovo-lab
+- **ovo-lab**（内部共享契约与运行时仓库，对外 Proof 核验已统一归入 **Verovo**）：v<!--OVO:ovo-lab-ver-->1.11.0<!--/OVO:ovo-lab-ver-->（PyPI `<!--OVO:ovo-lab-pin-->ovo-lab==1.11.0<!--/OVO:ovo-lab-pin-->`）· Archive page: https://roy-tong.github.io/ovo/ovo-lab/ · Repo: https://github.com/roy-tong/ovo-lab
 
 ## Agent 与网站入口 / Agent and website entry points
 
@@ -53,13 +53,13 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 ## 安装与兼容命令 / Installation & compatibility blocks
 
-<!--OVO:verovo-stable-->pipx install verovo==2.1.2
+<!--OVO:verovo-stable-->pipx install verovo==2.2.0
 verovo review --sample<!--/OVO:verovo-stable-->
 
-<!--OVO:growovo-stable-->pipx install growovo==1.20.4
+<!--OVO:growovo-stable-->pipx install growovo==1.20.5
 mkt demo<!--/OVO:growovo-stable-->
 
-<!--OVO:askovo-stable-->pipx install askovo==2.41.1
+<!--OVO:askovo-stable-->pipx install askovo==2.41.2
 askovo demo<!--/OVO:askovo-stable-->
 
 ## 证据边界 / Evidence boundaries

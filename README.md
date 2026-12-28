@@ -22,7 +22,7 @@
 
 正式产品入口收敛为 `/verovo/`、`/adovo/`、`/resovo/` 与独立支线 `/vidovo/`（浏览器离线校验位于 `/verify/`）；原 `/askovo/`、`/growovo/`、`/folovo/`、`/ovo-lab/` 保留为整合跳转与兼容归档页，避免历史链接失效。
 
-当前发布通道与兼容包版本（由 `versions.json` 与 `python3 assets/sync_versions.py` 自动同步）：Verovo `<!--OVO:verovo-ver-->2.1.2<!--/OVO:verovo-ver-->`、Adovo preview v<!--OVO:adovo-ver-->2.1.5<!--/OVO:adovo-ver-->、Vidovo 独立支线工程候选 v<!--OVO:vidovo-ver-->1.25.6<!--/OVO:vidovo-ver-->（PyPI `<!--OVO:vidovo-pin-->vidovo==1.25.6<!--/OVO:vidovo-pin-->`）；已并入主线的兼容历史包 Askovo `<!--OVO:askovo-ver-->2.41.1<!--/OVO:askovo-ver-->`、Growovo `<!--OVO:growovo-ver-->1.20.4<!--/OVO:growovo-ver-->`、Folovo early preview v<!--OVO:folovo-ver-->1.6.6<!--/OVO:folovo-ver-->（PyPI `<!--OVO:folovo-pin-->folovo==1.6.6<!--/OVO:folovo-pin-->`）与内部共享运行时 `ovo-lab` `<!--OVO:ovo-lab-ver-->1.10.1<!--/OVO:ovo-lab-ver-->`。Agent 任务清单为 `agent-tools.json`。本地 Demo 使用合成数据，公开案例链接原始来源。
+当前发布通道与兼容包版本（由 `versions.json` 与 `python3 assets/sync_versions.py` 自动同步）：Verovo `<!--OVO:verovo-ver-->2.2.0<!--/OVO:verovo-ver-->`、Adovo preview v<!--OVO:adovo-ver-->2.2.0<!--/OVO:adovo-ver-->、Vidovo 独立支线工程候选 v<!--OVO:vidovo-ver-->1.25.7<!--/OVO:vidovo-ver-->（PyPI `<!--OVO:vidovo-pin-->vidovo==1.25.7<!--/OVO:vidovo-pin-->`）；已并入主线的兼容历史包 Askovo `<!--OVO:askovo-ver-->2.41.2<!--/OVO:askovo-ver-->`、Growovo `<!--OVO:growovo-ver-->1.20.5<!--/OVO:growovo-ver-->`、Folovo early preview v<!--OVO:folovo-ver-->1.6.7<!--/OVO:folovo-ver-->（PyPI `<!--OVO:folovo-pin-->folovo==1.6.7<!--/OVO:folovo-pin-->`）与内部共享运行时 `ovo-lab` `<!--OVO:ovo-lab-ver-->1.11.0<!--/OVO:ovo-lab-ver-->`。Agent 任务清单为 `agent-tools.json`。本地 Demo 使用合成数据，公开案例链接原始来源。
 
 ## 历史 Folovo 场景兼容映射（已并入 Adovo / Resovo）
 
