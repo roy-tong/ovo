@@ -132,6 +132,33 @@
       byId("vdMemoBody").value = draft.body;
 
       engine.renderShareCard(byId("share-canvas"), res);
+
+      var shareX = byId("share-x");
+      if (shareX) {
+        var xTxt = isEn
+          ? ("Vidovo 30s NLE & 360° Timeline Check (via @elliwoodtong): " + score + "/100 (" + res.verdict + ") on " + res.format + " — " + res.metrics.relinkRisks + " relink traps caught offline. Check yours (zero upload): https://roy-tong.github.io/ovo/vidovo-check/en.html")
+          : ("用 Vidovo 跑了 30 秒剪辑与全景工程离线体检（via @elliwoodtong）：" + score + "/100（" + res.verdict + " · " + res.format + "），检出 " + res.metrics.relinkRisks + " 处断链隐患。零上传自测：https://roy-tong.github.io/ovo/vidovo-check/");
+        shareX.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(xTxt);
+      }
+
+      var repBtn = byId("report-demand");
+      if (repBtn) {
+        var issTitle = isEn
+          ? ("[NLE / 360° workflow request] " + res.format + " · score " + score + "/100")
+          : ("[全景/剪辑工程需求反馈] " + res.format + " · 体检分 " + score + "/100");
+        var issBody = isEn
+          ? ("### Redacted Timeline Check Summary (Zero Paths / Zero Footage)\n" +
+            "- Format: `" + res.format + "` (`" + score + "/100`, `" + res.verdict + "`)\n" +
+            "- Tracks / clips: `" + res.metrics.videoTracks + "V / " + res.metrics.audioTracks + "A` (`" + res.metrics.clips + "` clips)\n" +
+            "- Relink risks: `" + res.metrics.relinkRisks + "` | Frame rates: `" + (res.metrics.ratesText || "n/a") + "`\n\n" +
+            "### What camera, NLE version, or editing pain point should Vidovo solve next?\n\n")
+          : ("### 离线工程体检脱敏摘要（不含任何本机路径或素材）\n" +
+            "- 工程格式：`" + res.format + "`（`" + score + "/100` · `" + res.verdict + "`）\n" +
+            "- 轨道与片段：`" + res.metrics.videoTracks + "V / " + res.metrics.audioTracks + "A`（`" + res.metrics.clips + "` 个片段）\n" +
+            "- 断链风险：`" + res.metrics.relinkRisks + "` ｜ 帧率：`" + (res.metrics.ratesText || "n/a") + "`\n\n" +
+            "### 你在用哪款全景相机或剪辑软件？最希望 Vidovo 帮你省掉哪一步？\n\n");
+        repBtn.href = "https://github.com/roy-tong/Vidovo/issues/new?title=" + encodeURIComponent(issTitle) + "&body=" + encodeURIComponent(issBody);
+      }
     }
 
     document.querySelectorAll("[data-sample]").forEach(function (btn) {

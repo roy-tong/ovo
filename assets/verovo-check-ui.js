@@ -183,6 +183,36 @@
       byId("vkDisputeBody").value = draft.body;
 
       engine.drawShareCard(byId("share-canvas"), stats, lang);
+
+      var shareX = byId("share-x");
+      if (shareX) {
+        var xTweet = isEn
+          ? ("Ran my local AI coding logs through Verovo's zero-upload Bill Check (via @elliwoodtong): " + score + "/100 hygiene · " + stats.inflationRatio.toFixed(2) + "x naive vs reconciled (" + dupes + " duplicate blocks, " + cacheTraps + " cache traps). Check yours locally: https://roy-tong.github.io/ovo/checkup/en.html")
+          : ("用 Verovo 零上传浏览器体检跑了本机 AI Coding 日志（via @elliwoodtong）：健康分 " + score + "/100 · 朴素/核清倍率 " + stats.inflationRatio.toFixed(2) + "x（重复块 " + dupes + " 行 · 缓存陷阱 " + cacheTraps + " 行）。30 秒本机离线自查：https://roy-tong.github.io/ovo/checkup/");
+        shareX.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(xTweet);
+      }
+
+      var repBtn = byId("report-demand");
+      if (repBtn) {
+        var fmts = Object.keys(stats.formatsDetected || {}).join(", ") || "unrecognized";
+        var issTitle = isEn
+          ? ("[Real-world log / billing edge case] score " + score + "/100 · format: " + fmts)
+          : ("[真实账单/日志适配需求] 体检分 " + score + "/100 · 格式: " + fmts);
+        var issBody = isEn
+          ? ("### Redacted Offline Checkup Summary (Zero Prompts / Zero Local Paths)\n" +
+            "- Hygiene score: `" + score + "/100`\n" +
+            "- Rows scanned: `" + stats.rowsTotal + "` (detected formats: `" + fmts + "`)\n" +
+            "- Naive vs reconciled ratio: `" + stats.inflationRatio.toFixed(2) + "x` (`UNPROVEN` rows: `" + stats.unprovenEvents + "`)\n\n" +
+            "### What tool / provider / billing mismatch are you running into?\n" +
+            "<!-- Tell us which agent, IDE, gateway, or invoice format you want Verovo to support next (please DO NOT paste API keys or private prompts): -->\n\n")
+          : ("### 离线体检脱敏摘要（不含任何 Prompt 或本机路径）\n" +
+            "- 账单核验分：`" + score + "/100`\n" +
+            "- 扫描行数：`" + stats.rowsTotal + "`（识别格式：`" + fmts + "`）\n" +
+            "- 朴素/核清倍率：`" + stats.inflationRatio.toFixed(2) + "x`（`UNPROVEN` 行数：`" + stats.unprovenEvents + "`）\n\n" +
+            "### 你遇到了什么未支持的工具日志或对不上的真实账单场景？\n" +
+            "<!-- 请写下你希望 Verovo 支持的 Coding Agent、网关、模型或怪异扣费问题（请勿粘贴 API Key 或私人对话原文）： -->\n\n");
+        repBtn.href = "https://github.com/roy-tong/Verovo/issues/new?title=" + encodeURIComponent(issTitle) + "&body=" + encodeURIComponent(issBody);
+      }
     }
 
     function runTexts(texts, presetId) {
