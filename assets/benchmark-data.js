@@ -1,4 +1,4 @@
-/* OVO Lab · Verovo — Public AI Cost Tracker Accuracy Benchmark Data (2026-12-14)
+/* OVO Lab · Verovo — Public AI Cost Tracker Accuracy Benchmark Data (2026-12-30)
  * Every entry binds a verified finding, merged PR, maintainer adoption, or clean
  * conformance pass to its public GitHub URL. No composite scores; no third-party
  * endorsement is implied.
@@ -7,13 +7,12 @@
   "use strict";
 
   root.VEROVO_BENCHMARK_META = {
-    snapshotDate: "2026-12-14",
+    snapshotDate: "2026-12-30",
     reposAudited: "110+",
     evidenceFilings: "65+",
-    mergedPrs: 17,
-    totalFixesOrAdoptions: 25,
+    mergedPrs: 27,
+    totalFixesOrAdoptions: 35,
     bugClasses: 5,
-    verovoStars: 325,
     sourceReportUrl: "https://github.com/roy-tong/Verovo/blob/main/campaigns/audit-report-2026-09.md",
     casebookUrl: "https://github.com/roy-tong/Verovo/blob/main/campaigns/measurement-casebook.md",
     fixturesUrl: "https://github.com/roy-tong/Verovo/tree/main/conformance/pack"
@@ -22,7 +21,7 @@
   root.VEROVO_BENCHMARK_ENTRIES = [
     {
       repo: "jarrodwatts/claude-hud",
-      stars: 27900,
+      stars: 29500,
       category: "Claude Code HUD",
       status: "fixed_pr",
       bugClass: "cache",
@@ -31,12 +30,12 @@
       date: "2026-09",
       summaryEn: "1-hour prompt-cache writes were priced at 1.25x instead of 2.0x input (-37.5% understatement on 1h cache writes). Fixed & merged upstream.",
       summaryZh: "1 小时 Prompt Cache 写入按 1.25× 而非 2.0× 计价（该项低估 37.5%），修复 PR 已合并。",
-      shareEn: "Props to @jarrodwatts (claude-hud, 27.9k★) for merging PR #758 — 1h prompt-cache writes now price at 2.0x instead of 1.25x. Tracked in Verovo's open AI Cost Tracker Accuracy Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "给 claude-hud（27.9k★）点赞：已合并 PR #758，修复 1h Prompt Cache 写入按 1.25× 误算的问题。已收录进 Verovo 开源计费准确度基准榜：https://roy-tong.github.io/ovo/benchmark/"
+      shareEn: "Props to @jarrodwatts (claude-hud, 29.5k★) for merging PR #758 — 1h prompt-cache writes now price at 2.0x instead of 1.25x. Tracked in Verovo's open AI Cost Tracker Accuracy Benchmark (via @elliwoodtong): https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "给 claude-hud（29.5k★）点赞：已合并 PR #758，修复 1h Prompt Cache 写入按 1.25× 误算的问题。已收录进 Verovo 开源计费准确度基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
       repo: "langfuse/langfuse",
-      stars: 38200,
+      stars: 39200,
       category: "LLM Observability",
       status: "maintainer_adopted",
       bugClass: "cache",
@@ -45,12 +44,12 @@
       date: "2026-09",
       summaryEn: "OTel cache_write alias was missing from the extractor's cache-creation list. Fixed on main after filing.",
       summaryZh: "OTel 提取器遗漏 cache_write 别名导致缓存写入漏计，提交后已在 main 分支修复。",
-      shareEn: "Langfuse (38k★) closed the OTel cache_write extractor gap reported in #17117. Full public AI billing conformance index: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "Langfuse（38k★）已修复 #17117 反馈的 OTel cache_write 提取器漏计问题。完整公开基准榜：https://roy-tong.github.io/ovo/benchmark/"
+      shareEn: "Props to @langfuse & @marcklingen (39.2k★) for closing the OTel cache_write extractor gap reported in #17117. Full public AI billing conformance index (via @elliwoodtong): https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "Langfuse（39.2k★）已修复 #17117 反馈的 OTel cache_write 提取器漏计问题。完整公开基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
       repo: "Kilo-Org/kilocode",
-      stars: 28200,
+      stars: 28400,
       category: "Coding Agent",
       status: "maintainer_adopted",
       bugClass: "missing_zero",
@@ -59,12 +58,12 @@
       date: "2026-12",
       summaryEn: "Maintainer adopted aborted-attempt billing settlement boundary fix and added regression coverage.",
       summaryZh: "维护者采纳中断尝试（aborted attempt）计费漏记修复建议，并补齐代码与回归测试。",
-      shareEn: "Great engineering discipline from Kilo Code (28.2k★) on #16870 — aborted attempts now preserve billing boundaries instead of silently dropping spend. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "Kilo Code（28.2k★）在 #16870 迅速采纳中断尝试计费修复并补齐测试。详见 Verovo 基准榜：https://roy-tong.github.io/ovo/benchmark/"
+      shareEn: "Great engineering discipline from @kilocode (28.4k★) on #16870 — aborted attempts now preserve billing boundaries instead of silently dropping spend. Benchmark (via @elliwoodtong): https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "Kilo Code（28.4k★）在 #16870 迅速采纳中断尝试计费修复并补齐测试。详见 Verovo 基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
       repo: "janhq/jan",
-      stars: 46500,
+      stars: 47000,
       category: "Local AI Client",
       status: "maintainer_adopted",
       bugClass: "missing_zero",
@@ -73,26 +72,12 @@
       date: "2026-12",
       summaryEn: "Maintainer followed up with PR #9787 releasing lock before async await to prevent stalled telemetry/state loss.",
       summaryZh: "维护者迅速跟进 PR #9787，采用短锁 clone 后释放再 await 方案避免状态丢失。",
-      shareEn: "Shoutout to @janhq (46.5k★) for the fast follow-up in PR #9787 tightening concurrency safety. Public benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "Jan（46.5k★）在 PR #9787 迅速落地并发锁边界改进。详见公开基准榜：https://roy-tong.github.io/ovo/benchmark/"
-    },
-    {
-      repo: "openlit/openlit",
-      stars: 10500,
-      category: "OTel Observability",
-      status: "fixed_pr",
-      bugClass: "missing_zero",
-      ref: "PR #1543",
-      url: "https://github.com/openlit/openlit/pull/1543",
-      date: "2026-09",
-      summaryEn: "Separated measured-zero reasoning tokens from unknown/missing usage (plus PR #1476 keeping reasoning as a subset of output).",
-      summaryZh: "区分实测为 0 的 reasoning tokens 与未知/缺失用量（另合并 PR #1476 保持子集不重复相加）。",
-      shareEn: "OpenLIT merged PR #1543 & #1476: measured-zero reasoning tokens stay distinct from unknown usage and never double-count output. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "OpenLIT 已合并 PR #1543 与 #1476，严格区分实测 0 与未知用量且避免重复累加。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+      shareEn: "Shoutout to @jandotai & @urmauur (47.0k★) for the fast follow-up in PR #9787 tightening concurrency safety. Public benchmark (via @elliwoodtong): https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "Jan（47.0k★）在 PR #9787 迅速落地并发锁边界改进。详见公开基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
       repo: "ccusage/ccusage",
-      stars: 8500,
+      stars: 20100,
       category: "Claude Code Usage CLI",
       status: "maintainer_adopted",
       bugClass: "reemit",
@@ -101,40 +86,12 @@
       date: "2026-12",
       summaryEn: "Community contributor opened PR #2681 adding zeroed-compaction regression tests following audit comment on #2672.",
       summaryZh: "成员在 #2672 讨论后开立 PR #2681，补齐 compaction 归零边界回归测试。",
-      shareEn: "ccusage contributors opened PR #2681 to lock down zeroed-compaction regression cases after #2672. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "ccusage 社区成员在 #2681 补齐 compaction 归零回归测试。基准榜：https://roy-tong.github.io/ovo/benchmark/"
-    },
-    {
-      repo: "open-multi-agent/open-multi-agent",
-      stars: 7100,
-      category: "Agent Framework",
-      status: "maintainer_adopted",
-      bugClass: "missing_zero",
-      ref: "PR #720",
-      url: "https://github.com/open-multi-agent/open-multi-agent/pull/720",
-      date: "2026-12",
-      summaryEn: "Maintainer referenced audit comment directly and expanded billing coverage in PR #720.",
-      summaryZh: "维护者直接引用核查建议，在 PR #720 补齐计费覆盖边界。",
-      shareEn: "open-multi-agent expanded billing coverage in PR #720 referencing our conformance boundary check. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "open-multi-agent 在 PR #720 采纳计费核查建议并扩展覆盖。基准榜：https://roy-tong.github.io/ovo/benchmark/"
-    },
-    {
-      repo: "INK-Q/agy-fast",
-      stars: 3850,
-      category: "Agent Runtime",
-      status: "maintainer_adopted",
-      bugClass: "missing_zero",
-      ref: "PR #151",
-      url: "https://github.com/INK-Q/agy-fast/pull/151",
-      date: "2026-12",
-      summaryEn: "Owner merged accounting boundary fix into dev via PR #151 after issue #135 audit discussion.",
-      summaryZh: "Owner 在 #135 讨论后通过 PR #151 将计费边界修复合入 dev。",
-      shareEn: "Fast turnaround from INK-Q/agy-fast — accounting boundary fix merged in PR #151. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "agy-fast 迅速在 PR #151 合并计费边界修复。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+      shareEn: "Props to @ryoppippi & ccusage (20.1k★) contributors for opening PR #2681 to lock down zeroed-compaction regression cases after #2672. Benchmark (via @elliwoodtong): https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "ccusage（20.1k★）社区成员在 #2681 补齐 compaction 归零回归测试。基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
       repo: "getagentseal/codeburn",
-      stars: 680,
+      stars: 12200,
       category: "Coding Agent Cost CLI",
       status: "fixed_pr",
       bugClass: "reemit",
@@ -143,8 +100,92 @@
       date: "2026-09",
       summaryEn: "Three-layer Codex token_count deduplication preserving distinct requests when cumulative usage is missing; verified against 136k real events.",
       summaryZh: "三层 Codex token_count 去重，在累计用量缺失时保留独立请求；经 13.6 万真实事件验证后合并。",
-      shareEn: "codeburn merged PR #1264 after 3 rigorous review rounds against 136k real Codex events — rock-solid token_count dedup. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "codeburn 经 13.6 万条真实 Codex 事件复核后合并 PR #1264，落地三层 token_count 去重。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+      shareEn: "Props to @TorukMakto1406 & @agentseal_org (codeburn, 12.2k★) for merging PR #1264 after 3 rigorous review rounds against 136k real Codex events — rock-solid token_count dedup. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "codeburn（12.2k★）经 13.6 万条真实 Codex 事件复核后合并 PR #1264，落地三层 token_count 去重。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+    },
+    {
+      repo: "open-multi-agent/open-multi-agent",
+      stars: 7200,
+      category: "Agent Framework",
+      status: "maintainer_adopted",
+      bugClass: "missing_zero",
+      ref: "PR #720",
+      url: "https://github.com/open-multi-agent/open-multi-agent/pull/720",
+      date: "2026-12",
+      summaryEn: "Maintainer referenced audit comment directly and expanded billing coverage in PR #720.",
+      summaryZh: "维护者直接引用核查建议，在 PR #720 补齐计费覆盖边界。",
+      shareEn: "open-multi-agent (7.2k★) expanded billing coverage in PR #720 referencing our conformance boundary check. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "open-multi-agent（7.2k★）在 PR #720 采纳计费核查建议并扩展覆盖。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+    },
+    {
+      repo: "INK-Q/agy-fast",
+      stars: 6600,
+      category: "Agent Runtime",
+      status: "maintainer_adopted",
+      bugClass: "missing_zero",
+      ref: "PR #151",
+      url: "https://github.com/INK-Q/agy-fast/pull/151",
+      date: "2026-12",
+      summaryEn: "Owner merged accounting boundary fix into dev via PR #151 after issue #135 audit discussion.",
+      summaryZh: "Owner 在 #135 讨论后通过 PR #151 将计费边界修复合入 dev。",
+      shareEn: "Fast turnaround from INK-Q/agy-fast (6.6k★) — accounting boundary fix merged in PR #151. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "agy-fast（6.6k★）迅速在 PR #151 合并计费边界修复。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+    },
+    {
+      repo: "tigerless-labs/cost-xray",
+      stars: 4250,
+      category: "Cost Analyzer",
+      status: "fixed_pr",
+      bugClass: "cache",
+      ref: "PR #20",
+      url: "https://github.com/tigerless-labs/cost-xray/pull/20",
+      date: "2026-09",
+      summaryEn: "Made cache-price fallback provider-aware so Anthropic and OpenAI semantics do not collide.",
+      summaryZh: "将缓存价格回退逻辑改为按供应商区分，避免 Anthropic 与 OpenAI 口径冲突。",
+      shareEn: "Props to @Tigerless_labs (cost-xray, 4.2k★) for merging PR #20 with provider-aware cache-price fallbacks. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "cost-xray（4.2k★）已合并 PR #20，按供应商隔离缓存回退计价。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+    },
+    {
+      repo: "openlit/openlit",
+      stars: 3200,
+      category: "OTel Observability",
+      status: "fixed_pr",
+      bugClass: "missing_zero",
+      ref: "PR #1543",
+      url: "https://github.com/openlit/openlit/pull/1543",
+      date: "2026-09",
+      summaryEn: "Separated measured-zero reasoning tokens from unknown/missing usage (plus PR #1476 keeping reasoning as a subset of output).",
+      summaryZh: "区分实测为 0 的 reasoning tokens 与未知/缺失用量（另合并 PR #1476 保持子集不重复相加）。",
+      shareEn: "Props to @openlit_io & @_typeofnull (3.2k★) for merging PR #1543 & #1476: measured-zero reasoning tokens stay distinct from unknown usage and never double-count output. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "OpenLIT（3.2k★）已合并 PR #1543 与 #1476，严格区分实测 0 与未知用量且避免重复累加。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+    },
+    {
+      repo: "phuryn/claude-usage",
+      stars: 2400,
+      category: "Claude Usage CLI",
+      status: "fixed_pr",
+      bugClass: "price_drift",
+      ref: "PR #181",
+      url: "https://github.com/phuryn/claude-usage/pull/181",
+      date: "2026-09",
+      summaryEn: "Updated embedded pricing tables to current published Claude generation rates.",
+      summaryZh: "更新内置价目表至当前公开的 Claude 新一代模型单价，已合并。",
+      shareEn: "Props to @PawelHuryn (claude-usage, 2.4k★) for merging PR #181 refreshing embedded Claude generation pricing tables. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "claude-usage（2.4k★）已合并 PR #181，更新内置 Claude 价目表。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+    },
+    {
+      repo: "tddworks/ClaudeBar",
+      stars: 1630,
+      category: "macOS Usage Bar",
+      status: "fixed_pr",
+      bugClass: "price_drift",
+      ref: "PR #299",
+      url: "https://github.com/tddworks/ClaudeBar/pull/299",
+      date: "2026-09",
+      summaryEn: "Updated embedded pricing tables to eliminate multi-generation rate drift.",
+      summaryZh: "更新内置价目表，消除跨代模型单价漂移，已合并。",
+      shareEn: "ClaudeBar (1.6k★) merged PR #299 to sync current Claude generation pricing. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "ClaudeBar（1.6k★）已合并 PR #299，同步最新 Claude 单价。基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
       repo: "zhangferry/tokendash",
@@ -157,7 +198,7 @@
       date: "2026-09",
       summaryEn: "Reconciled cumulative Claude usage snapshots across multi-block assistant messages (previously 3x inflation on 3-block messages).",
       summaryZh: "修复 Claude 多内容块消息重复累加（3 块消息曾被放大 3×），已合并。",
-      shareEn: "tokendash merged PR #37 fixing 3x multi-block Claude JSONL usage inflation. Test your own logs locally (zero upload): https://roy-tong.github.io/ovo/checkup/en.html",
+      shareEn: "Props to @zhangferry1 (tokendash) for merging PR #37 fixing 3x multi-block Claude JSONL usage inflation. Test your own logs locally (zero upload): https://roy-tong.github.io/ovo/checkup/en.html",
       shareZh: "tokendash 已合并 PR #37，修复 Claude 多块消息 3× 重复计数问题。在线零上传自查你的日志：https://roy-tong.github.io/ovo/checkup/"
     },
     {
@@ -189,50 +230,8 @@
       shareZh: "llm-spendguard 已合并 PR #7，修正 Claude Code 缓存写入倍率。基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
-      repo: "tigerless-labs/cost-xray",
-      stars: 120,
-      category: "Cost Analyzer",
-      status: "fixed_pr",
-      bugClass: "cache",
-      ref: "PR #20",
-      url: "https://github.com/tigerless-labs/cost-xray/pull/20",
-      date: "2026-09",
-      summaryEn: "Made cache-price fallback provider-aware so Anthropic and OpenAI semantics do not collide.",
-      summaryZh: "将缓存价格回退逻辑改为按供应商区分，避免 Anthropic 与 OpenAI 口径冲突。",
-      shareEn: "cost-xray merged PR #20 with provider-aware cache-price fallbacks. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "cost-xray 已合并 PR #20，按供应商隔离缓存回退计价。基准榜：https://roy-tong.github.io/ovo/benchmark/"
-    },
-    {
-      repo: "phuryn/claude-usage",
-      stars: 310,
-      category: "Claude Usage CLI",
-      status: "fixed_pr",
-      bugClass: "price_drift",
-      ref: "PR #181",
-      url: "https://github.com/phuryn/claude-usage/pull/181",
-      date: "2026-09",
-      summaryEn: "Updated embedded pricing tables to current published Claude generation rates.",
-      summaryZh: "更新内置价目表至当前公开的 Claude 新一代模型单价，已合并。",
-      shareEn: "claude-usage merged PR #181 refreshing embedded Claude pricing tables. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "claude-usage 已合并 PR #181，更新内置 Claude 价目表。基准榜：https://roy-tong.github.io/ovo/benchmark/"
-    },
-    {
-      repo: "tddworks/ClaudeBar",
-      stars: 420,
-      category: "macOS Usage Bar",
-      status: "fixed_pr",
-      bugClass: "price_drift",
-      ref: "PR #299",
-      url: "https://github.com/tddworks/ClaudeBar/pull/299",
-      date: "2026-09",
-      summaryEn: "Updated embedded pricing tables to eliminate multi-generation rate drift.",
-      summaryZh: "更新内置价目表，消除跨代模型单价漂移，已合并。",
-      shareEn: "ClaudeBar merged PR #299 to sync current Claude generation pricing. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "ClaudeBar 已合并 PR #299，同步最新 Claude 单价。基准榜：https://roy-tong.github.io/ovo/benchmark/"
-    },
-    {
       repo: "mag123c/toktrack",
-      stars: 160,
+      stars: 200,
       category: "Token Tracker",
       status: "fixed_pr",
       bugClass: "reemit",
@@ -344,7 +343,7 @@
     },
     {
       repo: "junhoyeo/tokscale",
-      stars: 950,
+      stars: 6130,
       category: "Usage Tracker",
       status: "maintainer_adopted",
       bugClass: "resume_fork",
@@ -353,8 +352,8 @@
       date: "2026-09",
       summaryEn: "Forked/continued sessions no longer double-count parent prefix (fixed via #1323).",
       summaryZh: "修复分叉/续跑会话重复计算父前缀用量的问题（经 #1323 修复关闭）。",
-      shareEn: "tokscale closed forked-session double-counting in #1323 (from #1306). Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "tokscale 已在 #1323 修复分叉会话重复计费问题。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+      shareEn: "Props to @_junhoyeo (tokscale, 6.1k★) for closing forked-session double-counting in #1323 (from #1306). Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "tokscale（6.1k★）已在 #1323 修复分叉会话重复计费问题。基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
       repo: "janekbaraniewski/openusage",
@@ -400,7 +399,7 @@
     },
     {
       repo: "promptfoo/promptfoo",
-      stars: 14500,
+      stars: 29000,
       category: "Eval & Red-Teaming",
       status: "conformance_pass",
       bugClass: "clean",
@@ -409,12 +408,12 @@
       date: "2026-09",
       summaryEn: "Passed all five synthetic token-accounting conformance checks clean in the 110+ repo audit.",
       summaryZh: "在 110+ 仓库审计中干净通过全部 5 类合成计费一致性检查。",
-      shareEn: "Clean bill of health: @promptfoo passed all 5 token-accounting bug classes cleanly in our 110+ repo audit. Public benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "正面榜样：promptfoo 在我们 110+ 仓库的 5 类计费边界审计中全部干净通过。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+      shareEn: "Clean bill of health: @promptfoo & @iwebst (29.0k★) passed all 5 token-accounting bug classes cleanly in our 110+ repo audit. Public benchmark (via @elliwoodtong): https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "正面榜样：promptfoo（29.0k★）在我们 110+ 仓库的 5 类计费边界审计中全部干净通过。基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
       repo: "Portkey-AI/models (model pricing data)",
-      stars: 8200,
+      stars: 13600,
       category: "Gateway Pricing Source",
       status: "conformance_pass",
       bugClass: "clean",
@@ -423,12 +422,12 @@
       date: "2026-09",
       summaryEn: "Published model pricing tables audited clean against current provider rates in the September corpus.",
       summaryZh: "模型价目表在 9 月全量核查中与公开官方费率保持一致，干净通过。",
-      shareEn: "Portkey's model pricing data audited clean across our 110+ repo AI billing accuracy check. Public benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "Portkey 模型价目数据在 110+ 仓库计费审计中干净通过。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+      shareEn: "Clean bill of health: @PortkeyAI (13.6k★) model pricing data audited clean across our 110+ repo AI billing accuracy check. Public benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "Portkey（13.6k★）模型价目数据在 110+ 仓库计费审计中干净通过。基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
       repo: "xiufengsun/TokenTracker",
-      stars: 2300,
+      stars: 2400,
       category: "Usage Tracker",
       status: "conformance_pass",
       bugClass: "clean",
@@ -437,12 +436,26 @@
       date: "2026-09",
       summaryEn: "Passed all five token-accounting hazard classes cleanly in the September audit.",
       summaryZh: "在 9 月审计中干净通过全部 5 类 Token 计量缺陷检查。",
-      shareEn: "TokenTracker (2.3k★) passed all 5 billing-accounting hazard checks cleanly in our 110+ repo audit. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "TokenTracker（2.3k★）在 5 类 Token 计费审计中全部干净通过。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+      shareEn: "TokenTracker (2.4k★) passed all 5 billing-accounting hazard checks cleanly in our 110+ repo audit. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "TokenTracker（2.4k★）在 5 类 Token 计费审计中全部干净通过。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+    },
+    {
+      repo: "Bitpont (bitpont-001 MCP vector)",
+      stars: 0,
+      category: "MCP Endpoint Conformance",
+      status: "conformance_pass",
+      bugClass: "missing_zero",
+      ref: "PR #172",
+      url: "https://github.com/roy-tong/Verovo/pull/172",
+      date: "2026-12",
+      summaryEn: "Synthetic example contributed by Bitpont (a LiMiT product): 20 MCP token-lookup observations verifying 4 grouped operations + 6 ungrouped attempts preserve uncertainty without fabricating selections.",
+      summaryZh: "由 Bitpont（LiMiT 旗下产品）贡献的 20 行合成 MCP 查价观测向量：验证 4 次显式分组操作与 6 次未分组调用严格保留不确定性、不伪造调用方选择。",
+      shareEn: "Bitpont (LiMiT) contributed the bitpont-001 synthetic MCP conformance vector (PR #172) — verifying that successful lookup responses preserve grouping & caller-selection uncertainty. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "Bitpont（LiMiT）贡献 bitpont-001 合成 MCP 计量一致性向量（PR #172），严格保留分组与下游选择不确定性。基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
       repo: "BerriAI/litellm",
-      stars: 24000,
+      stars: 66400,
       category: "LLM Gateway / Pricing Source",
       status: "open_finding",
       bugClass: "price_drift",
@@ -451,8 +464,8 @@
       date: "2026-09",
       summaryEn: "Bedrock CRIS Claude-3-Haiku cache rates were ratio-generated instead of Anthropic's published non-round values (propagated into downstream vendored snapshots).",
       summaryZh: "Bedrock CRIS Claude-3-Haiku 缓存费率采用比例推算而非官方非整值，并传导至多家下游引用副本。",
-      shareEn: "Even upstream pricing sources drift: litellm #40360 documented ratio-generated Bedrock cache rates propagating downstream. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
-      shareZh: "连上游价目源也会漂移：litellm #40360 记录了 Bedrock 缓存费率按比例推算并传导至下游的现象。基准榜：https://roy-tong.github.io/ovo/benchmark/"
+      shareEn: "Even upstream pricing sources drift: @LiteLLM (66.4k★) #40360 documented ratio-generated Bedrock cache rates propagating downstream. Benchmark: https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "连上游价目源也会漂移：litellm（66.4k★）#40360 记录了 Bedrock 缓存费率按比例推算并传导至下游的现象。基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
       repo: "Kud0o/ai-usage-inspector",

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Cost Tracker Accuracy Benchmark · Verovo · OVO Lab</title>
-<meta name="description" content="Public, linkable accuracy index across 110+ open-source AI cost and usage tools: 17 merged upstream PRs, maintainer adoptions, clean conformance passes, and open accounting findings. No composite scores.">
+<meta name="description" content="Public, linkable accuracy index across 110+ open-source AI cost and usage tools: 27 merged upstream PRs across 26 repos, maintainer adoptions, clean conformance passes, and open accounting findings. No composite scores.">
 <link rel="canonical" href="https://roy-tong.github.io/ovo/benchmark/en.html">
 <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/benchmark/">
 <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/benchmark/en.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI Cost Tracker Accuracy Benchmark · Verovo">
-<meta property="og:description" content="110+ open-source AI cost tools audited across 5 recurring billing bug classes: 17 merged upstream PRs, 25+ fixes/adoptions, plus clean passes.">
+<meta property="og:description" content="110+ open-source AI cost tools audited across 5 recurring billing bug classes: 27 merged upstream PRs across 26 repos, 35+ fixes/adoptions, plus clean passes.">
 <meta property="og:url" content="https://roy-tong.github.io/ovo/benchmark/en.html">
 <meta property="og:image" content="https://roy-tong.github.io/ovo/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -63,7 +63,7 @@
 
 <main id="main">
   <div class="bench-wrap">
-    <div class="kicker">VEROVO · PUBLIC AI COST TRACKER ACCURACY BENCHMARK · UPDATED 2026-12-14</div>
+    <div class="kicker">VEROVO · PUBLIC AI COST TRACKER ACCURACY BENCHMARK · UPDATED 2026-12-30</div>
     <h1>Which AI coding cost trackers get the bill right?</h1>
     <p class="bench-lede">
       We audited 110+ open-source Claude Code, Codex, gateway and observability repositories against 5 recurring token-accounting bug classes. Every row below links to its public PR, issue, or clean audit pass — no composite scores, no pay-for-placement, and no implied endorsement.
@@ -71,8 +71,8 @@
 
     <div class="kpi-grid">
       <div class="kpi-card"><div class="k">REPOS AUDITED</div><div class="v">110+</div><div class="n">Claude Code, Codex, OTel &amp; gateways</div></div>
-      <div class="kpi-card"><div class="k">UPSTREAM PRS MERGED</div><div class="v">17</div><div class="n">incl. claude-hud (27.9k★) &amp; openlit</div></div>
-      <div class="kpi-card"><div class="k">FIXES &amp; ADOPTIONS</div><div class="v">25+</div><div class="n">incl. Langfuse, Kilo Code, Jan, ccusage</div></div>
+      <div class="kpi-card"><div class="k">UPSTREAM PRS MERGED</div><div class="v">27</div><div class="n">across 26 repos · claude-hud (29.5k★), codeburn (12.2k★)</div></div>
+      <div class="kpi-card"><div class="k">FIXES &amp; ADOPTIONS</div><div class="v">35+</div><div class="n">incl. Jan (47k★), Langfuse (39k★), Kilo Code, ccusage</div></div>
       <div class="kpi-card"><div class="k">BUG CLASSES TESTED</div><div class="v">5</div><div class="n">multi-block, re-emit, cache, drift, missing≠0</div></div>
     </div>
 
@@ -85,7 +85,7 @@
 
     <div class="controls" aria-label="Filter benchmark entries">
       <div class="pills" id="status-pills" role="group" aria-label="Filter by status">
-        <button type="button" class="pill-btn" data-status="all" aria-pressed="true">All (32)</button>
+        <button type="button" class="pill-btn" data-status="all" aria-pressed="true">All (33)</button>
         <button type="button" class="pill-btn" data-status="fixed_pr" aria-pressed="false">PR Merged</button>
         <button type="button" class="pill-btn" data-status="maintainer_adopted" aria-pressed="false">Maintainer Adopted</button>
         <button type="button" class="pill-btn" data-status="conformance_pass" aria-pressed="false">Clean Pass</button>
@@ -135,7 +135,7 @@
       </div>
       <div>
         <div class="kicker">CLI QUICK CHECK (ZERO API KEY)</div>
-        <pre><code>pipx install verovo==1.14.1
+        <pre><code>pipx install verovo==2.2.0
 verovo review --sample
 verovo sources --check --out-prefix /tmp/verovo-check</code></pre>
       </div>
@@ -232,8 +232,9 @@ verovo sources --check --out-prefix /tmp/verovo-check</code></pre>
     });
 
     tbody.innerHTML = filtered.map(function (item, idx) {
+      var starPart = item.stars ? " · " + fmtStars(item.stars) : "";
       return "<tr>" +
-        "<td><span class='repo-name'>" + esc(item.repo) + "</span><span class='repo-meta'>" + esc(item.category) + " · " + fmtStars(item.stars) + " · " + esc(item.date) + "</span></td>" +
+        "<td><span class='repo-name'>" + esc(item.repo) + "</span><span class='repo-meta'>" + esc(item.category) + starPart + " · " + esc(item.date) + "</span></td>" +
         "<td><span class='badge st-" + esc(item.status) + "'>" + esc(STATUS_LABELS[item.status] || item.status) + "</span></td>" +
         "<td><span class='cls-tag'>" + esc(CLS_LABELS[item.bugClass] || item.bugClass) + "</span></td>" +
         "<td>" + esc(item.summaryEn) + "</td>" +
