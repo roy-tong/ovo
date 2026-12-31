@@ -7,7 +7,7 @@
 
 | 轨道与产品 | 你会得到什么 | 当前状态 |
 | --- | --- | --- |
-| **主线 1 · [Verovo](https://github.com/roy-tong/Verovo)** | 单账期 AI 账单核验、五态 Proof Bundle 交付核验、任务经济性（CPAO）与零买榜费工具/内容优选 | 开源旗舰（466★）；首发商业验证 |
+| **主线 1 · [Verovo](https://github.com/roy-tong/Verovo)** | 单账期 AI 账单核验、五态 Proof Bundle 交付核验、任务经济性（CPAO）与零买榜费工具/内容优选 | 开源旗舰；首发商业验证 |
 | **主线 2 · [Adovo](https://github.com/roy-tong/Adovo)** | 全渠道商业增长：国内外 11 渠道买量策略、日常授权社媒与 B2B 外联（合并自 Growovo）、营销创意与承接页门禁（合并自 Folovo 营销侧）及三层净毛利对账 | preview；GitHub Release 安装；外部客户 L3 未过，不宣称可委托 |
 | **主线 3 · [Resovo](https://github.com/roy-tong/Resovo)** | 统一实证与科研工作台：一手商业用户研究与需求验证（合并自 Askovo）、7 原语科研防漂移内核，以及多源行业信号简报与静态 HTML Deck 编译（合并自 Folovo 研究侧） | 研究主线与事实源头 |
 | **独立支线 · [Vidovo](https://github.com/roy-tong/Vidovo)** | 空间摄影与全景智能剪辑（内置确定性时间线与重投影引擎 UEP），输出 MP4 与 CapCut / Premiere / Resolve 工程 | 独立创作者开源支线；工程候选 |
