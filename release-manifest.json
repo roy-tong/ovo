@@ -933,7 +933,7 @@
           "name": "verovo_period_intake"
         },
         {
-          "description": "Read OTel, LiteLLM, ccusage, or OVO family telemetry/usage/receipt/acceptance files with complete row reconciliation. Optional explicit identity mappings produc",
+          "description": "Read OTel, LiteLLM, ccusage, OpenAI, Anthropic, Langfuse, Bedrock, or OVO family telemetry/usage/receipt/acceptance files with complete row reconciliation. Opti",
           "name": "verovo_telemetry_import"
         },
         {
