@@ -22,6 +22,7 @@ pages = (
     {"index.html", "en.html", "adovo/ads-mcp.html", "adovo/ads-mcp-zh.html", "adovo/calculators.html", "adovo/calculators-zh.html"}
     | {p + n + ".html" for p in ("", "en-") for n in ("cases", "journal", "start", "about", "ventures", "engineering")}
     | {product + "/" + page for product in products for page in ("index.html", "en.html")}
+    | {"verovo/sample-review.html"}
 )
 allowed = pages | {
     ".nojekyll", "LICENSE", "README.md", "DESIGN.md", "llms.txt", "robots.txt", "sitemap.xml",
@@ -34,6 +35,7 @@ allowed = pages | {
     "assets/orbital-favicon.svg", "assets/orbital-mark.svg", "assets/social-preview.png",
     "assets/x-banner-20261202-en.png",
     "assets/askovo.webp", "assets/growovo.webp", "assets/verovo.webp",
+    "verovo/sample-review.html", "verovo/sample-review-raw.html", "verovo/sample-review.json",
     "assets/fonts/Geist-Variable.woff2", "assets/fonts/GeistMono-Variable.woff2",
     "assets/fonts/Archivo-Variable.woff2",
     "verify/pkg/ovo_verify_wasm.js", "verify/pkg/ovo_verify_wasm_bg.wasm",
