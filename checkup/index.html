@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';">
   <title>30 秒 AI 账单体检卡 · 零上传离线检测 · Verovo</title>
-  <meta name="description" content="把本机 Claude Code JSONL、Codex 日志或 OTel Span 拖进浏览器（100% 离线零上传），30 秒查出多块 3× 重算、1h 缓存错价与缺失用量陷阱，支持终端逐行回放、复核草稿与脱敏 PNG 体检卡。">
+  <meta name="description" content="把本机 Claude Code JSONL、Codex 日志或 OTel Span 拖进浏览器（100% 离线零上传），30 秒检查多块重算、1h 缓存字段与缺失用量等日志模式，生成复核沟通草稿与脱敏 PNG 卡片（仅查日志模式，不作付款结论）。">
   <link rel="canonical" href="https://roy-tong.github.io/ovo/checkup/">
   <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/checkup/">
   <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/checkup/en.html">
@@ -23,8 +23,9 @@
   <main id="main">
     <div id="verovoCheckApp" class="aud-wrap" data-lang="zh">
       <div class="kicker">VEROVO · 30 秒 AI 账单体检 · 100% 本机离线 · STRICT CSP</div>
-      <h1>审批付款前，30 秒查清 AI 账单有没有被算重或算错。</h1>
-      <p class="aud-lede">零上传、零登录、严格 CSP（<code>script-src 'self'</code>）。点下方 5 个真实计费陷阱样例一键试跑，或拖入本机 Claude Code / Codex / OTel 日志：终端逐行回放并自动展开 <code>BAD</code> 计费陷阱，得分 <code>&lt; 75/100</code> 发出审批前警告，同时生成可直接发送给厂商或财务的复核草稿与脱敏 PNG 体检卡。</p>
+      <h1>30 秒检查本机 AI 日志有没有重复记录或计价字段陷阱。</h1>
+      <p class="aud-lede">零上传、零登录、严格 CSP（<code>script-src 'self'</code>）。点下方样例一键试跑，或拖入本机 Claude Code / Codex / OTel 日志：终端逐行回放并展开 <code>BAD</code> 日志模式，给出朴素累加与本地去重的对比，并生成沟通用复核草稿与脱敏 PNG 卡片。</p>
+      <p class="aud-sub">边界说明：本工具仅检查本机日志的重复记录与计价字段模式；付款或续约决策须核对合同条款、供应商正式账单与交付验收证据。</p>
 
       <section class="aud-card">
         <h2>1. 一键试跑 5 类真实计费陷阱（离线合成样例），或拖入本机日志</h2>
@@ -33,7 +34,7 @@
           <button type="button" class="aud-preset" data-sample="codex"><strong>Codex 重复发射 + 中断 Span</strong><small>Codex Rollout · 重发陷阱</small></button>
           <button type="button" class="aud-preset" data-sample="openaiCache"><strong>OpenAI 包含式 cached_tokens</strong><small>GPT-4o / o3 · 二次加收</small></button>
           <button type="button" class="aud-preset" data-sample="otelUnproven"><strong>OTel 缺失用量 + 未知模型</strong><small>UNPROVEN · 严禁盲补 $0</small></button>
-          <button type="button" class="aud-preset" data-sample="clean"><strong>干净健康基线</strong><small>PASS · 100/100 对照组</small></button>
+          <button type="button" class="aud-preset" data-sample="clean"><strong>干净基线对照样例</strong><small>未检出已知日志陷阱 · 对照组</small></button>
         </div>
 
         <div id="drop" class="aud-deep">
@@ -51,8 +52,9 @@
       </section>
 
       <section id="vkResult" class="aud-hidden" aria-live="polite">
-        <div id="vkBanner" class="aud-alert bad"></div>
+        <div id="vkBanner" class="aud-alert warn"></div>
         <div id="vkKpis" class="aud-kpis"></div>
+        <p id="vkBoundaryNote" class="aud-sub">边界说明：本工具仅检查本机日志的重复记录与计价字段模式；付款或续约决策须核对合同条款、供应商正式账单与交付验收证据。</p>
 
         <div class="aud-term" aria-label="计费陷阱逐行终端回放">
           <div class="aud-term-head">

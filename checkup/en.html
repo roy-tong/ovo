@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';">
   <title>30-Second AI Bill Health Check · Zero Upload · Verovo</title>
-  <meta name="description" content="Zero-upload browser AI bill checkup with 5 one-click billing-trap presets, terminal line-by-line replay auto-expanding BAD traps, <75/100 warning gate, and audit-first vendor dispute composer.">
+  <meta name="description" content="Zero-upload browser checkup of local AI coding log patterns: multi-block re-counts, 1h cache fields, missing usage and unknown model rates, with a reconciliation note composer (log patterns only, never payment approval).">
   <link rel="canonical" href="https://roy-tong.github.io/ovo/checkup/en.html">
   <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/checkup/">
   <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/checkup/en.html">
@@ -23,8 +23,9 @@
   <main id="main">
     <div id="verovoCheckApp" class="aud-wrap" data-lang="en">
       <div class="kicker">VEROVO · 30-SECOND AI BILL HEALTH CHECK · 100% LOCAL · STRICT CSP</div>
-      <h1>Catch AI billing inflation in 30 seconds before approving the invoice.</h1>
-      <p class="aud-lede">Zero upload, zero login, strict CSP (<code>script-src 'self'</code>). Run 5 real-world billing-trap presets in one click or drop local Claude Code / Codex / OTel logs: terminal line-by-line replay auto-expands <code>BAD</code> traps, warns below <code>75/100</code>, and composes a ready-to-send reconciliation note + redacted PNG card.</p>
+      <h1>Check local AI coding logs in 30 seconds for duplicate records and cache-field traps.</h1>
+      <p class="aud-lede">Zero upload, zero login, strict CSP (<code>script-src 'self'</code>). Run one-click log presets or drop local Claude Code / Codex / OTel logs: terminal line-by-line replay expands <code>BAD</code> log patterns, compares naive vs deduplicated counts, and composes a reconciliation note plus a redacted PNG card.</p>
+      <p class="aud-sub">Boundary: this tool inspects local log patterns only. Payment or renewal decisions require contract terms, the provider's official invoice, and delivery acceptance evidence.</p>
 
       <section class="aud-card">
         <h2>1. Run 5 One-Click Billing Trap Presets or Drop Local Logs</h2>
@@ -33,7 +34,7 @@
           <button type="button" class="aud-preset" data-sample="codex"><strong>Codex Re-emit + Aborted Span</strong><small>Codex Rollout · duplicate snapshots</small></button>
           <button type="button" class="aud-preset" data-sample="openaiCache"><strong>OpenAI Inclusive cached_tokens</strong><small>GPT-4o / o3 · double-charge trap</small></button>
           <button type="button" class="aud-preset" data-sample="otelUnproven"><strong>OTel Missing Usage + Unknown Model</strong><small>UNPROVEN · never coerced to $0</small></button>
-          <button type="button" class="aud-preset" data-sample="clean"><strong>Clean Baseline</strong><small>PASS · 100/100 control</small></button>
+          <button type="button" class="aud-preset" data-sample="clean"><strong>Clean Log Baseline</strong><small>No known log traps · control</small></button>
         </div>
 
         <div id="drop" class="aud-deep">
@@ -51,8 +52,9 @@
       </section>
 
       <section id="vkResult" class="aud-hidden" aria-live="polite">
-        <div id="vkBanner" class="aud-alert bad"></div>
+        <div id="vkBanner" class="aud-alert warn"></div>
         <div id="vkKpis" class="aud-kpis"></div>
+        <p id="vkBoundaryNote" class="aud-sub">Boundary: this tool inspects local log patterns only. Payment or renewal decisions require contract terms, the provider's official invoice, and delivery acceptance evidence.</p>
 
         <div class="aud-term" aria-label="Deterministic billing trap replay">
           <div class="aud-term-head">

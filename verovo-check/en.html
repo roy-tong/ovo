@@ -4,97 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';">
-  <title>30-Second AI Bill Health Check · Zero Upload · Verovo</title>
-  <meta name="description" content="Zero-upload browser AI bill checkup with 5 one-click billing-trap presets, terminal line-by-line replay auto-expanding BAD traps, <75/100 warning gate, and audit-first vendor dispute composer.">
-  <link rel="canonical" href="https://roy-tong.github.io/ovo/verovo-check/en.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/verovo-check/">
-  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/verovo-check/en.html">
+  <title>Moved to Bill Checkup · Verovo</title>
+  <meta http-equiv="refresh" content="0; url=../checkup/en.html">
+  <link rel="canonical" href="https://roy-tong.github.io/ovo/checkup/en.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://roy-tong.github.io/ovo/checkup/">
+  <link rel="alternate" hreflang="en" href="https://roy-tong.github.io/ovo/checkup/en.html">
   <link rel="stylesheet" href="/ovo/assets/ovo.css?v=if-v3">
-  <link rel="stylesheet" href="/ovo/assets/adovo-audit.css">
-  <script defer src="/ovo/assets/bill-checkup.js"></script>
-  <script defer src="/ovo/assets/verovo-check-ui.js"></script>
   <meta name="theme-color" content="#0c0e0d">
   <link rel="icon" type="image/svg+xml" href="/ovo/assets/orbital-favicon.svg?v=2">
+  <script defer src="/ovo/assets/verovo-check-redirect.js" data-target="../checkup/en.html"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header><div class="frame nav"><a class="brand" href="/ovo/en.html" aria-label="OVO Lab">ovo lab</a><nav><a href="/ovo/en.html">Overview</a><a href="https://roy-tong.github.io/en/academic/">Research</a><a href="/ovo/en-ventures.html" aria-current="page">Ventures</a><a href="/ovo/en-engineering.html">Engineering</a><a href="/ovo/en-journal.html">Journal</a><a href="/ovo/en-about.html">About</a></nav><div class="nav-end"><a class="nav-founder" href="https://roy-tong.github.io/en/">Roy Tong ↗</a><a class="language" href="/ovo/verovo-check/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="pill" href="/ovo/verovo/en.html">Verovo overview →</a></div></div></header>
-
-  <main id="main">
-    <div id="verovoCheckApp" class="aud-wrap" data-lang="en">
-      <div class="kicker">VEROVO · 30-SECOND AI BILL HEALTH CHECK · 100% LOCAL · STRICT CSP</div>
-      <h1>Catch AI billing inflation in 30 seconds before approving the invoice.</h1>
-      <p class="aud-lede">Zero upload, zero login, strict CSP (<code>script-src 'self'</code>). Run 5 real-world billing-trap presets in one click or drop local Claude Code / Codex / OTel logs: terminal line-by-line replay auto-expands <code>BAD</code> traps, warns below <code>75/100</code>, and composes a ready-to-send reconciliation note + redacted PNG card.</p>
-
-      <section class="aud-card">
-        <h2>1. Run 5 One-Click Billing Trap Presets or Drop Local Logs</h2>
-        <div class="aud-presets" role="group" aria-label="One-click billing trap presets">
-          <button type="button" class="aud-preset" data-sample="claude"><strong>Claude Code 3× Multi-Block + 1h Cache</strong><small>Anthropic JSONL · 2x–5x inflation</small></button>
-          <button type="button" class="aud-preset" data-sample="codex"><strong>Codex Re-emit + Aborted Span</strong><small>Codex Rollout · duplicate snapshots</small></button>
-          <button type="button" class="aud-preset" data-sample="openaiCache"><strong>OpenAI Inclusive cached_tokens</strong><small>GPT-4o / o3 · double-charge trap</small></button>
-          <button type="button" class="aud-preset" data-sample="otelUnproven"><strong>OTel Missing Usage + Unknown Model</strong><small>UNPROVEN · never coerced to $0</small></button>
-          <button type="button" class="aud-preset" data-sample="clean"><strong>Clean Baseline</strong><small>PASS · 100/100 control</small></button>
-        </div>
-
-        <div id="drop" class="aud-deep">
-          <strong>Drop local <code>.jsonl</code> / <code>.json</code> log files here (zero upload)</strong>
-          <div class="aud-row">
-            <label class="aud-btn" for="files">Choose local files</label>
-            <input id="files" class="aud-hidden" type="file" accept=".jsonl,.json,.ndjson,.txt" multiple>
-            <button type="button" class="aud-btn secondary" id="paste-toggle">Paste raw JSONL / JSON</button>
-          </div>
-          <div id="paste-box" class="aud-hidden">
-            <textarea id="raw-input" class="aud-textarea" placeholder="Paste Claude Code JSONL, Codex token_count JSONL, or OTel Span JSON"></textarea>
-            <button type="button" class="aud-btn signal" id="run-paste">Run offline checkup</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="vkResult" class="aud-hidden" aria-live="polite">
-        <div id="vkBanner" class="aud-alert bad"></div>
-        <div id="vkKpis" class="aud-kpis"></div>
-
-        <div class="aud-term" aria-label="Deterministic billing trap replay">
-          <div class="aud-term-head">
-            <span id="vkTermMeta">$ verovo checkup --offline</span>
-            <button type="button" id="vkSkipBtn" class="aud-btn secondary">Show all immediately</button>
-          </div>
-          <div id="vkTermRows"></div>
-        </div>
-
-        <section class="aud-card">
-          <h2>2. Audit-First Vendor Dispute / Team Escalation Composer (Draft-Only)</h2>
-          <p class="aud-sub">Auto-populates measured inflation ratios and trap counts into an editable reconciliation note.</p>
-          <div class="aud-field">
-            <div class="aud-field-head"><label for="vkDisputeSubj">Subject</label></div>
-            <input id="vkDisputeSubj" class="aud-input aud-full" type="text">
-          </div>
-          <div class="aud-field">
-            <div class="aud-field-head"><label for="vkDisputeBody">Editable Note</label></div>
-            <textarea id="vkDisputeBody" class="aud-textarea"></textarea>
-          </div>
-          <div class="aud-row">
-            <button type="button" id="vkCopyDispute" class="aud-btn signal">Copy reconciliation draft</button>
-            <span id="vkDisputeHint" class="aud-sub"></span>
-          </div>
-        </section>
-
-        <section class="aud-card">
-          <h2>3. Redacted Shareable PNG Checkup Card (1200×630 · Zero Prompts or Paths)</h2>
-          <canvas id="share-canvas" width="1200" height="630" class="aud-full" aria-label="Verovo AI Bill Health Check summary card"></canvas>
-          <div class="aud-row">
-            <button type="button" class="aud-btn" id="dl-card">Download PNG Card</button>
-            <button type="button" class="aud-btn secondary" id="copy-summary">Copy share text</button>
-            <a class="aud-btn secondary" id="share-x" href="https://x.com/intent/tweet?text=Just%20checked%20my%20local%20AI%20coding%20logs%20with%20Verovo%20(zero%20upload)%20via%20%40elliwoodtong%3A%20https%3A%2F%2Froy-tong.github.io%2Fovo%2Fverovo-check%2Fen.html" target="_blank" rel="noopener noreferrer">Share on X ↗</a>
-            <a class="aud-btn secondary" id="report-demand" href="https://github.com/roy-tong/Verovo/issues/new?title=Log%20format%20or%20billing%20mismatch%20request&amp;body=Describe%20the%20tool%2C%20provider%2C%20or%20billing%20edge%20case%20you%20want%20Verovo%20to%20verify%20(keep%20raw%20keys%20and%20private%20prompts%20out)%3A%0A" target="_blank" rel="noopener noreferrer">Report unsupported log / edge case ↗</a>
-            <a class="aud-btn secondary" href="/ovo/benchmark/en.html">View 110+ tracker benchmark →</a>
-            <span id="vkCopyHint" class="aud-sub"></span>
-          </div>
-        </section>
-      </section>
-    </div>
-  </main>
-
-  <footer><div class="frame foot"><a class="brand" href="/ovo/verovo/en.html">Verovo · OVO Lab</a><span>MIT · Founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a></span><div><a href="/ovo/verovo/en.html">Verovo</a> <a href="/ovo/adovo/en.html">Adovo</a> <a href="/ovo/resovo/en.html">Resovo</a> <a href="/ovo/vidovo/en.html">Vidovo</a> <a href="https://github.com/roy-tong/Verovo">GitHub ↗</a></div></div></footer>
+  <p>This entry has moved to the canonical Bill Checkup page. Redirecting automatically; if not redirected, <a href="/ovo/checkup/en.html">open the Bill Checkup page</a>.</p>
 </body>
 </html>
