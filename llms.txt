@@ -12,7 +12,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 ## 核心产品与入口 / Core products and entry points
 
-- **Verovo**（主线 1 · AI 经济核验与优选目录）：从买方视角核验 AI 支出与五态 Proof Bundle 交付证据，结合真实任务表现筛选工具与内容（`route-bench` / `content-audit`），绝不收买榜费。Stable `<!--OVO:verovo-ver-->2.3.0<!--/OVO:verovo-ver-->`。
+- **Verovo**（主线 1 · AI 经济核验与优选目录）：从买方视角核验 AI 支出与五态 Proof Bundle 交付证据，结合真实任务表现筛选工具与内容（`route-bench` / `content-audit`），绝不收买榜费。Stable `<!--OVO:verovo-ver-->2.3.1<!--/OVO:verovo-ver-->`。
   Verify AI bills and Proof Bundles from the buyer side, map supplier charges to accepted outcomes, and select tools and sources by verified task performance.
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html · Browser WASM verifier: https://roy-tong.github.io/ovo/verify/
   Repository: https://github.com/roy-tong/Verovo
@@ -53,7 +53,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
 
 ## 安装与兼容命令 / Installation & compatibility blocks
 
-<!--OVO:verovo-stable-->pipx install verovo==2.3.0
+<!--OVO:verovo-stable-->pipx install verovo==2.3.1
 verovo review --sample<!--/OVO:verovo-stable-->
 
 <!--OVO:growovo-stable-->pipx install growovo==1.20.7
