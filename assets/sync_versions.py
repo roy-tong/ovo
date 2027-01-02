@@ -177,7 +177,7 @@ def targets(args):
     Product subpages and ovo-lab pages are listed here on purpose: they carry
     managed version markers so no page drifts behind versions.json.
     """
-    files = [(ROOT / "start.html", None), (ROOT / "en-start.html", None)]
+    files = [(ROOT / name, None) for name in ("start.html", "en-start.html", "index.html", "en.html", "benchmark/index.html", "benchmark/en.html", "verovo/sample-review.html")]
     for name in ("askovo", "growovo", "verovo", "folovo", "vidovo", "adovo"):
         for page in ("index.html", "en.html"):
             files.append((ROOT / name / page, name))

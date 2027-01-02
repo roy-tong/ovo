@@ -478,4 +478,15 @@ test("redirect script preserves search and hash in location.replace", function (
   assert.strictEqual(replaced, "../checkup/?x=1#top");
 });
 
+test("CLEAN dispute draft never claims unproven rows; UNPROVEN draft does", function () {
+  
+  var clean = engine.analyzeLogs([engine.SAMPLES.clean]);
+  var dc = engine.buildDisputeDraft(clean, "zh");
+  assert(dc.subject.indexOf("含未证实项") === -1, dc.subject);
+  assert(dc.body.indexOf("部分行存在未证实项") === -1);
+  var missing = engine.analyzeLogs([JSON.stringify({ model: "", usage: { input_tokens: 100, output_tokens: 20 } })]);
+  var dm = engine.buildDisputeDraft(missing, "zh");
+  assert(dm.subject.indexOf("含未证实项") !== -1, dm.subject);
+});
+
 console.log("\nAll " + passed + " tests passed.");
