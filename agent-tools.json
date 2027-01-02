@@ -653,7 +653,7 @@
         "Adovo Proof Bundle (ovo.proof/1) and Verovo ovo.execution-usage/1 export"
       ],
       "installation": {
-        "preview": "pip install git+https://github.com/roy-tong/Adovo.git@v2.2.0"
+        "preview": "pip install git+https://github.com/roy-tong/Adovo.git@v2.3.0"
       },
       "prerequisites": [
         "Python 3.9+",
