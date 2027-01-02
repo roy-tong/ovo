@@ -7,11 +7,11 @@
   "use strict";
 
   root.VEROVO_BENCHMARK_META = {
-    snapshotDate: "2026-12-30",
+    snapshotDate: "2027-01-02",
     reposAudited: "110+",
     evidenceFilings: "65+",
     mergedPrs: 27,
-    totalFixesOrAdoptions: 35,
+    totalFixesOrAdoptions: 36,
     bugClasses: 5,
     sourceReportUrl: "https://github.com/roy-tong/Verovo/blob/main/campaigns/audit-report-2026-09.md",
     casebookUrl: "https://github.com/roy-tong/Verovo/blob/main/campaigns/measurement-casebook.md",
@@ -46,6 +46,20 @@
       summaryZh: "OTel 提取器遗漏 cache_write 别名导致缓存写入漏计，提交后已在 main 分支修复。",
       shareEn: "Props to @langfuse & @marcklingen (39.2k★) for closing the OTel cache_write extractor gap reported in #17117. Full public AI billing conformance index (via @elliwoodtong): https://roy-tong.github.io/ovo/benchmark/en.html",
       shareZh: "Langfuse（39.2k★）已修复 #17117 反馈的 OTel cache_write 提取器漏计问题。完整公开基准榜：https://roy-tong.github.io/ovo/benchmark/"
+    },
+    {
+      repo: "SigNoz/signoz",
+      stars: 32900,
+      category: "OTel Observability",
+      status: "maintainer_adopted",
+      bugClass: "missing_zero",
+      ref: "Issue #12759",
+      url: "https://github.com/SigNoz/signoz/issues/12759",
+      date: "2027-01",
+      summaryEn: "LLM Observability overview filters used gen_ai.system while instrumentation defined gen_ai.provider.name. Fixed in #12875 so new-semconv spans surface accurately.",
+      summaryZh: "LLM 可观测概览过滤条件曾用旧键 gen_ai.system 而埋点用 gen_ai.provider.name；维护者已在 #12875 修复对齐。",
+      shareEn: "Props to @SignozHQ (32.9k★) for landing #12875 aligning LLM Observability overview filters on gen_ai.provider.name (#12759). Public benchmark (via @elliwoodtong): https://roy-tong.github.io/ovo/benchmark/en.html",
+      shareZh: "给 SigNoz（32.9k★）点赞：已在 #12875 修复 #12759 反馈的 LLM 可观测概览 gen_ai.provider.name 过滤键对齐问题。基准榜：https://roy-tong.github.io/ovo/benchmark/"
     },
     {
       repo: "Kilo-Org/kilocode",
