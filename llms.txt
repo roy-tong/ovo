@@ -17,7 +17,7 @@ Manifesto / 创始叙事: https://roy-tong.github.io/ovo/about.html (zh) and htt
   Product entry: https://roy-tong.github.io/ovo/verovo/ and https://roy-tong.github.io/ovo/verovo/en.html · Browser WASM verifier: https://roy-tong.github.io/ovo/verify/
   Repository: https://github.com/roy-tong/Verovo
 
-- **Adovo**（主线 2 · 全渠道商业增长引擎，已并入 Growovo 与 Folovo 营销侧）：覆盖国内外 11 渠道付费投流策略（110 条策略）、老板 5 步预算红线、授权社媒与 B2B 外联跟进（强制写后独立回读）、创意与商品承接页库存门禁及三层实收净毛利归因。Preview `v<!--OVO:adovo-ver-->2.2.0<!--/OVO:adovo-ver-->`（外部客户 L3 尚未通过，not a delegated service）。
+- **Adovo**（主线 2 · 全渠道商业增长引擎，已并入 Growovo 与 Folovo 营销侧）：覆盖国内外 11 渠道付费投流策略（110 条策略）、老板 5 步预算红线、授权社媒与 B2B 外联跟进（强制写后独立回读）、创意与商品承接页库存门禁及三层实收净毛利归因。Preview `v<!--OVO:adovo-ver-->2.3.0<!--/OVO:adovo-ver-->`（外部客户 L3 尚未通过，not a delegated service）。
   Full-channel commercial growth unifying 11-channel paid acquisition, organic social & B2B outreach (merged from Growovo), creative/lander compliance, and 3-tier net-profit attribution.
   Product entry: https://roy-tong.github.io/ovo/adovo/ and https://roy-tong.github.io/ovo/adovo/en.html
   Repository: https://github.com/roy-tong/Adovo
