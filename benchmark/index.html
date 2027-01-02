@@ -71,9 +71,10 @@
 
     <div class="kpi-grid">
       <div class="kpi-card"><div class="k">已核查开源仓</div><div class="v">110+</div><div class="n">Claude Code、Codex、OTel 与网关</div></div>
-      <div class="kpi-card"><div class="k">已合并上游 PR</div><div class="v">27</div><div class="n">覆盖 26 仓 · 含 claude-hud (29.5k★)、codeburn (12.2k★)</div></div>
-      <div class="kpi-card"><div class="k">维护者修复与采纳</div><div class="v">35+</div><div class="n">含 Jan (47k★)、Langfuse (39k★)、Kilo Code、ccusage</div></div>
-      <div class="kpi-card"><div class="k">高频计费陷阱类</div><div class="v">5</div><div class="n">多块重算 / 重发 / 缓存 / 漂移 / 缺失≠0</div></div>
+      <div class="kpi-card"><div class="k">外部累计合并上游 PR</div><div class="v">27</div><div class="n">覆盖 26 仓 · 外部累计口径（含 claude-hud、codeburn）</div></div>
+      <div class="kpi-card"><div class="k">下表 PR 已合并</div><div class="v" id="kpi-pr-merged">14</div><div class="n">具名样本中的 PR 合并条目（重分类后）</div></div>
+      <div class="kpi-card"><div class="k">下表维护者采纳</div><div class="v" id="kpi-adopted">14</div><div class="n">含 TokenScope v1.5.1、agent-usage #51</div></div>
+      <div class="kpi-card"><div class="k">下表具名记录</div><div class="v" id="kpi-total">34</div><div class="n" id="kpi-breakdown">干净通过 4 · 待修复发现 2</div></div>
     </div>
 
     <div class="cta-strip">
@@ -86,10 +87,10 @@
     <div class="controls" aria-label="筛选基准榜条目">
       <div class="pills" id="status-pills" role="group" aria-label="按状态筛选">
         <button type="button" class="pill-btn" data-status="all" aria-pressed="true">全部 (34)</button>
-        <button type="button" class="pill-btn" data-status="fixed_pr" aria-pressed="false">PR 已合并</button>
-        <button type="button" class="pill-btn" data-status="maintainer_adopted" aria-pressed="false">维护者已采纳</button>
-        <button type="button" class="pill-btn" data-status="conformance_pass" aria-pressed="false">干净通过</button>
-        <button type="button" class="pill-btn" data-status="open_finding" aria-pressed="false">待修复发现</button>
+        <button type="button" class="pill-btn" data-status="fixed_pr" aria-pressed="false">PR 已合并 (14)</button>
+        <button type="button" class="pill-btn" data-status="maintainer_adopted" aria-pressed="false">维护者采纳 (14)</button>
+        <button type="button" class="pill-btn" data-status="conformance_pass" aria-pressed="false">干净通过 (4)</button>
+        <button type="button" class="pill-btn" data-status="open_finding" aria-pressed="false">待修复发现 (2)</button>
       </div>
       <div class="pills" id="class-pills" role="group" aria-label="按陷阱类别筛选">
         <button type="button" class="pill-btn" data-cls="all" aria-pressed="true">全部类别</button>
@@ -135,14 +136,14 @@
       </div>
       <div>
         <div class="kicker">本机命令行快速核查（零上传、免 API Key）</div>
-        <pre><code>pipx install verovo==2.2.0
+        <pre><code>pipx install verovo==<!--OVO:verovo-ver-->2.3.0<!--/OVO:verovo-ver-->
 verovo review --sample
 verovo sources --check --out-prefix /tmp/verovo-check</code></pre>
       </div>
     </section>
 
     <section class="boundary" aria-label="证据边界">
-      <strong>证据边界：</strong>本榜每条记录仅反映对应日期与 commit / 公开链接下的可复现核查事实；已合并 PR 与干净通过条目不代表第三方维护者背书，也不等同于全场景零缺陷或付费商业合同。
+      <strong>证据边界：</strong>本榜每条记录仅反映对应日期与 commit / 公开链接下的可复现核查事实；外部累计合并 27 个上游 PR 与下表具名记录分开统计；TokenScope（PR #6）与 agent-usage（PR #1）两条原误标为已合并的记录经核实为维护者采纳（提案关闭未合并，维护者另行实现修复），已于 2027-01-02 复核改标。已合并 PR、维护者采纳与干净通过条目均不代表第三方维护者背书，也不等同于全场景零缺陷或付费商业合同。
     </section>
   </div>
 </main>
@@ -165,7 +166,7 @@ verovo sources --check --out-prefix /tmp/verovo-check</code></pre>
 
   var STATUS_LABELS = {
     fixed_pr: "已修复 · PR 合并",
-    maintainer_adopted: "维护者已采纳",
+    maintainer_adopted: "维护者采纳",
     conformance_pass: "干净通过",
     open_finding: "待修复发现"
   };
@@ -234,11 +235,11 @@ verovo sources --check --out-prefix /tmp/verovo-check</code></pre>
     tbody.innerHTML = filtered.map(function (item, idx) {
       var starPart = item.stars ? " · " + fmtStars(item.stars) : "";
       return "<tr>" +
-        "<td><span class='repo-name'>" + esc(item.repo) + "</span><span class='repo-meta'>" + esc(item.category) + starPart + " · " + esc(item.date) + "</span></td>" +
+        "<td><span class='repo-name'>" + esc(item.repo) + "</span><span class='repo-meta'>" + esc(item.category) + starPart + " · " + esc(item.date) + (item.verifiedOn ? " · 核实 " + esc(item.verifiedOn) : "") + "</span></td>" +
         "<td><span class='badge st-" + esc(item.status) + "'>" + esc(STATUS_LABELS[item.status] || item.status) + "</span></td>" +
         "<td><span class='cls-tag'>" + esc(CLS_LABELS[item.bugClass] || item.bugClass) + "</span></td>" +
         "<td>" + esc(item.summaryZh) + "</td>" +
-        "<td><a href='" + esc(item.url) + "' target='_blank' rel='noopener'>" + esc(item.ref) + " ↗</a></td>" +
+        "<td><a href='" + esc(item.url) + "' target='_blank' rel='noopener'>" + esc(item.ref) + " ↗</a>" + (item.fixUrl ? "<br><a href='" + esc(item.fixUrl) + "' target='_blank' rel='noopener'>" + esc(item.fixRef || item.fixUrl) + " ↗</a>" : "") + "</td>" +
         "<td><button type='button' class='share-mini' data-share-idx='" + idx + "'>复制 X 文案</button></td>" +
       "</tr>";
     }).join("");
@@ -250,7 +251,22 @@ verovo sources --check --out-prefix /tmp/verovo-check</code></pre>
       });
     });
 
-    countEl.textContent = "当前显示 " + filtered.length + " / " + ENTRIES.length + " 条具名公开记录（完整 110+ 仓库审计见 Verovo 公开报告）。";
+    var byStatus = { all: ENTRIES.length, fixed_pr: 0, maintainer_adopted: 0, conformance_pass: 0, open_finding: 0 };
+    ENTRIES.forEach(function (item) { byStatus[item.status] = (byStatus[item.status] || 0) + 1; });
+    var pillNames = { all: "全部", fixed_pr: "PR 已合并", maintainer_adopted: "维护者采纳", conformance_pass: "干净通过", open_finding: "待修复发现" };
+    document.querySelectorAll("#status-pills button[data-status]").forEach(function (btn) {
+      var key = btn.getAttribute("data-status");
+      if (pillNames[key] && typeof byStatus[key] === "number") btn.textContent = pillNames[key] + " (" + byStatus[key] + ")";
+    });
+    var elPr = document.getElementById("kpi-pr-merged");
+    var elAd = document.getElementById("kpi-adopted");
+    var elTot = document.getElementById("kpi-total");
+    var elBr = document.getElementById("kpi-breakdown");
+    if (elPr) elPr.textContent = String(byStatus.fixed_pr || 0);
+    if (elAd) elAd.textContent = String(byStatus.maintainer_adopted || 0);
+    if (elTot) elTot.textContent = String(ENTRIES.length);
+    if (elBr) elBr.textContent = "干净通过 " + (byStatus.conformance_pass || 0) + " · 待修复发现 " + (byStatus.open_finding || 0);
+    countEl.textContent = "当前显示 " + filtered.length + " / " + ENTRIES.length + " 条具名公开记录（PR 已合并 " + (byStatus.fixed_pr || 0) + " · 维护者采纳 " + (byStatus.maintainer_adopted || 0) + " · 干净通过 " + (byStatus.conformance_pass || 0) + " · 待修复发现 " + (byStatus.open_finding || 0) + "；外部累计已合并 27 个上游 PR 为另一口径，不随样本重分类扣减）。";
   }
 
   document.getElementById("status-pills").addEventListener("click", function (e) {

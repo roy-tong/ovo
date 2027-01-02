@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "kind": "verovo.buyer-review",
+  "generated_at": "2027-01-02T08:24:17.236766+00:00",
+  "synthetic": true,
+  "scope": {
+    "buyer": "Example buyer (synthetic)",
+    "service": "Example AI support service",
+    "account_or_task": "sample-account / sampled support tasks",
+    "period_or_window": "2026-10 (synthetic observation window)",
+    "decision": "Review payment and renewal separately",
+    "owner": "Example operations lead",
+    "due_date": "2026-11-05"
+  },
+  "workflow": "both",
+  "task_sha256": "8f2d8758a7b99def02bec97c5e777ccbde3348b941848d7e12c2bd9b3a6adc37",
+  "input_paths": [
+    "buyer-observations.json",
+    "buyer-review.json"
+  ],
+  "lanes": {
+    "charges": {
+      "verdict": "PASS",
+      "checks": 1,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "UNPROVABLE": 0
+      }
+    },
+    "delivery": {
+      "verdict": "FAIL",
+      "checks": 2,
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "UNPROVABLE": 1
+      }
+    }
+  },
+  "criteria": [
+    {
+      "id": "invoice-total",
+      "lane": "charges",
+      "statement": "Invoice total matches the supplied agreed total in USD",
+      "basis": {
+        "kind": "billing_rule",
+        "ref": "Synthetic agreement: USD 100 total; not a vendor policy",
+        "version": "demo-1"
+      },
+      "operator": "equals",
+      "expected": 100,
+      "source": {
+        "path": "buyer-observations.json",
+        "pointer": "/invoice/total_usd"
+      },
+      "observed": 100,
+      "source_sha256": "953cd66a17f8f60713101b41d59d5b0c94ff6f9a27f3d80519e4a19eb72c681d",
+      "verdict": "PASS",
+      "reason": "Local observation meets the supplied criterion."
+    },
+    {
+      "id": "manual-rescue",
+      "lane": "delivery",
+      "statement": "Sampled tasks needing human rescue stay within the buyer's limit",
+      "basis": {
+        "kind": "buyer_requirement",
+        "ref": "Synthetic acceptance checklist: at most 2 sampled tasks need rescue",
+        "version": "demo-1"
+      },
+      "operator": "at_most",
+      "expected": 2,
+      "source": {
+        "path": "buyer-observations.json",
+        "pointer": "/delivery/manual_rescue_tasks"
+      },
+      "observed": 5,
+      "source_sha256": "953cd66a17f8f60713101b41d59d5b0c94ff6f9a27f3d80519e4a19eb72c681d",
+      "verdict": "FAIL",
+      "reason": "Local observation does not meet the supplied criterion."
+    },
+    {
+      "id": "completion-evidence",
+      "lane": "delivery",
+      "statement": "The buyer's completion record is present and true",
+      "basis": {
+        "kind": "buyer_requirement",
+        "ref": "Synthetic acceptance checklist: confirm external completion",
+        "version": "demo-1"
+      },
+      "operator": "equals",
+      "expected": true,
+      "source": {
+        "path": "buyer-observations.json",
+        "pointer": "/delivery/external_completion"
+      },
+      "observed": null,
+      "source_sha256": "953cd66a17f8f60713101b41d59d5b0c94ff6f9a27f3d80519e4a19eb72c681d",
+      "verdict": "UNPROVABLE",
+      "reason": "Evidence gap: observation is missing, non-finite or not a scalar"
+    }
+  ],
+  "conclusion_levels": {
+    "level_1_rule_consistency": "Established by this run: per-criterion PASS/FAIL/UNPROVABLE verdicts comparing supplied criteria with local observations.",
+    "level_2_evidence_credibility": "Not established by this run: rule applicability is reviewer-supplied (0 of 3 criteria carry an explicit human confirmation basis.confirmed_by/confirmed_at); sources are local snapshots with SHA-256 and no third-party corroboration; coverage equals the stated scope (Example AI support service / 2026-10 (synthetic observation window)).",
+    "level_3_buyer_decision": "Outside this tool: whether to pay, accept, dispute or require remediation is a buyer decision recorded separately (verovo decisions). A rule-consistent invoice is not delivery proof; a failed delivery check is not authorization to withhold payment."
+  },
+  "boundary": "Verdicts apply only to supplied criteria and local observations. Rule applicability and source truth need human review. Delivery failure is not proof of incorrect billing or a refund. No money is summed, recovered or approved by this report."
+}

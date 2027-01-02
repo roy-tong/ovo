@@ -19,6 +19,14 @@
   <script defer src="assets/app.js?v=delegate-v4"></script>
   <script defer src="assets/home.js?v=home-v2"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchOrganization","name":"OVO Lab","alternateName":"OVO Lab — Independent Research & Product Lab","url":"https://roy-tong.github.io/ovo/en.html","founder":{"@type":"Person","name":"Roy Tong","url":"https://roy-tong.github.io/en/","sameAs":["https://github.com/roy-tong","https://x.com/elliwoodtong"]},"sameAs":["https://roy-tong.github.io/en/academic/","https://github.com/roy-tong/Verovo","https://github.com/roy-tong/Adovo","https://github.com/roy-tong/Resovo","https://github.com/roy-tong/Vidovo","https://x.com/elliwoodtong"]}</script>
+  <style>
+    .hero-bill-title { font-size: clamp(28px, 3.9vw, 54px) !important; line-height: 1.14 !important; max-width: 18ch; }
+    .hero-bill-title .soft { color: var(--paper); font-weight: 500; }
+    .hero-bill-title .hard { font-size: .86em; margin-top: .18em; }
+    .hero-product-tag { font-family: Mono, monospace; font-size: 12px; letter-spacing: .04em; color: var(--titanium); margin: 0 0 12px; line-height: 1.6; }
+    .local-repro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 24px; align-items: start; }
+    .below-hero-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 14px; font-weight: 600; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -52,21 +60,18 @@
   </header>
 
   <main id="main">
-    <!-- Chapter 00 · Brand Manifesto -->
+    <!-- Chapter 00 · Hero: Verovo synthetic renewal case -->
     <section class="hero">
       <div class="frame">
         <div class="hero-kicker">
           <span class="dot-live" aria-hidden="true"></span>
-          <span class="brand-pill">INDEPENDENT RESEARCH &amp; PRODUCT LAB</span>
-          <span>FOUNDED BY ROY TONG</span>
-          <span>ONE INSTITUTION · TWO PILLARS</span>
+          <span class="brand-pill">VEROVO · SYNTHETIC RENEWAL REVIEW</span>
+          <span>OVO Lab Open-Source Flagship · v2.3.0</span>
+          <span>SYNTHETIC SAMPLE · NOT A CUSTOMER RESULT</span>
         </div>
 
         <div class="hero-top">
-          <h1>
-            <span class="soft">Research. Build.</span>
-            <span class="hard">Prove.</span>
-          </h1>
+          <h1 class="hero-bill-title"><span class="soft">This $100 AI bill is arithmetically right. </span><span class="hard">Why reconsider renewal?</span></h1>
           <svg class="hero-orbital" viewBox="0 0 160 160" fill="none" aria-hidden="true" focusable="false">
             <circle cx="80" cy="80" r="74" stroke="#89918b" stroke-opacity=".35" stroke-width="1"/>
             <circle class="orbital-ring-dash" cx="80" cy="80" r="58" stroke="#e8e9e2" stroke-opacity=".28" stroke-width="1" stroke-dasharray="3 5"/>
@@ -82,98 +87,88 @@
           </svg>
         </div>
 
-        <div class="hero-pillars" aria-label="OVO Lab Three Pillars">
-          <a class="hero-pillar" href="https://roy-tong.github.io/en/academic/">
-            <strong><b>01</b> RESEARCH</strong>
-            <span>Understand what matters</span>
-          </a>
-          <a class="hero-pillar" href="en-ventures.html">
-            <strong><b>02</b> VENTURES</strong>
-            <span>Build what works</span>
-          </a>
-          <a class="hero-pillar" href="en-engineering.html">
-            <strong><b>03</b> ENGINEERING</strong>
-            <span>Prove what delivers</span>
-          </a>
-        </div>
-
         <div class="hero-body">
           <div class="hero-copy">
-            <p class="lede">AI made drafting copy and reports take seconds, without making real business outcomes easier to guarantee. OVO Lab keeps its underlying tools free and open source, pairs software systems with senior operators to deliver real growth outcomes, and audits AI bills so buyers know what works and what wastes money.</p>
+            <p class="hero-product-tag">VEROVO · Know what your agents cost. Know what they deliver.</p>
+            <p class="lede">The buyer allowed at most 2 human takeovers, but 5 occurred — and one task completion record is missing. Inspect charges, delivery, and the evidence still needed separately on one synthetic bill.</p>
             <p class="venture-thesis">VENTURES · AI-NATIVE PROFESSIONAL SERVICES: Beyond Assistance. Deliver Outcomes.</p>
             <div class="cta">
-              <a class="btn btn-phosphor" href="#delegate">Write a work order</a>
-              <a class="btn btn-outline-dark" href="https://roy-tong.github.io/en/academic/">See the research →</a>
-              <a class="link" href="https://roy-tong.github.io/en/notes/five-token-accounting-bugs-110-trackers/">Read our 110-tracker audit ↗</a>
+              <a class="btn btn-phosphor" href="verovo/sample-review.html">View the sample bill &amp; verdict</a>
+              <a class="btn btn-outline-dark" href="#local-reproduce">Run locally</a>
+              <a class="link" href="https://github.com/roy-tong/Verovo#a-correct-bill-can-still-be-a-bad-renewal">GitHub walkthrough ↗</a>
             </div>
-            <p class="memo">Founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a>. Research builds neutral standards and open benchmarks; our tools test those ideas in real workflows — while <b>research conclusions never double as product marketing</b>.</p>
+            <p class="memo">This is a real local run of Verovo's built-in synthetic task — not a customer result. Want to audit your own agent logs for billing errors? Use the separate <a href="/ovo/checkup/en.html">browser log checkup</a>: it checks local log charges, distinct from the contract, takeover-limit, and delivery-evidence review in <code>verovo review --sample</code>. OVO Lab was founded by <a href="https://roy-tong.github.io/en/">Roy Tong</a>.</p>
           </div>
 
           <div class="docket-wrap">
             <div class="task-preview">
-              <div class="tabs" role="group" aria-label="Sample deliverables">
-                <button type="button" data-select="0" aria-pressed="true" aria-controls="preview-verovo"><b>Verovo</b><span>Audit &amp; Route</span></button>
-                <button type="button" data-select="1" aria-pressed="false" aria-controls="preview-adovo"><b>Adovo</b><span>Growth</span></button>
-                <button type="button" data-select="2" aria-pressed="false" aria-controls="preview-resovo"><b>Resovo</b><span>Research</span></button>
+              <div class="tabs" role="group" aria-label="Sample review summary">
+                <button type="button" data-select="0" aria-pressed="true" aria-controls="preview-bill"><b>Verdict</b><span>Charges vs Delivery</span></button>
+                <button type="button" data-select="1" aria-pressed="false" aria-controls="preview-boundary"><b>Boundaries</b><span>Renewal call</span></button>
               </div>
               <div class="sheets">
-                <article class="sheet" id="preview-verovo" data-plate="0" aria-labelledby="q-verovo">
-                  <div class="sheet-head"><span>Evidence Docket</span><span>No. V-200 · Billing, Proof &amp; Selection</span></div>
-                  <h2 id="q-verovo">Was the AI bill accurate — and did the task actually finish?</h2>
+                <article class="sheet" id="preview-bill" data-plate="0" aria-labelledby="q-bill">
+                  <div class="sheet-head"><span>Synthetic Docket</span><span>Verovo 2.3.0 · USD 100</span></div>
+                  <h2 id="q-bill">Charges pass. Delivery fails. Two separate lanes.</h2>
                   <dl class="fields">
-                    <div><dt>Audit bill &amp; proof</dt><dd>One reply logged three times inflated usage 3× before deduplication and five-state Proof Bundle verification.</dd></div>
-                    <div><dt>Pick better tools</dt><dd>Across 144 real tasks, agents picked the #1 listed tool 97.9% of the time.</dd></div>
+                    <div><dt>Charges · PASS</dt><dd>Agreed $100 total, invoiced $100 (1 check passed; 0 evidence gaps).</dd></div>
+                    <div><dt>Delivery · FAIL</dt><dd>Buyer allowed at most 2 human takeovers; 5 happened (1 of 2 checks FAIL).</dd></div>
+                    <div><dt>Evidence gap · 1</dt><dd>One completion record is missing, marked UNPROVABLE — never guessed as pass.</dd></div>
                   </dl>
-                  <details class="more">
-                    <summary>Inspect side-by-side comparison</summary>
-                    <p>Paying for a second search page found 7 more leads, yet pushed 5 winning answers out of the top-5 summary.</p>
-                    <p class="revised"><span>Result</span>Keep raw logs offline, export an approved tool shortlist, and take zero pay-to-rank kickbacks.</p>
-                  </details>
                   <div class="sheet-foot">
-                    <a href="verovo/en.html">Explore Verovo ↗</a>
-                    <span class="stamp">Flagship · <a href="https://github.com/roy-tong/Verovo/stargazers" aria-label="Verovo GitHub Stars"><img class="star-badge" src="https://img.shields.io/github/stars/roy-tong/Verovo?style=flat-square&amp;label=Stars" alt="GitHub Stars" height="16"></a></span>
+                    <a href="verovo/sample-review.html">Open the full static report ↗</a>
+                    <span class="stamp">SYNTHETIC DEMO</span>
                   </div>
                 </article>
 
-                <article class="sheet" id="preview-adovo" data-plate="1" aria-labelledby="q-adovo">
-                  <div class="sheet-head"><span>Evidence Docket</span><span>No. AD-300 · Paid + Organic + Lander</span></div>
-                  <h2 id="q-adovo">How do paid ads and social outreach stop leaking cash?</h2>
+                <article class="sheet" id="preview-boundary" data-plate="1" aria-labelledby="q-boundary" hidden>
+                  <div class="sheet-head"><span>Conclusion Levels</span><span>Kept Separate</span></div>
+                  <h2 id="q-boundary">A right bill is not automatic renewal.</h2>
                   <dl class="fields">
-                    <div><dt>Paid &amp; organic unified</dt><dd>11-channel paid playbooks paired with authorized social &amp; B2B outreach (absorbing Growovo's post-send readback).</dd></div>
-                    <div><dt>Count real net profit</dt><dd>Creative &amp; stockout gates block bad launches; subtract organic baselines and refunds to measure net profit and pipeline.</dd></div>
+                    <div><dt>Rule consistency</dt><dd>This run shows only that supplied criteria vs local observations give PASS on charges and FAIL on delivery.</dd></div>
+                    <div><dt>Evidence credibility</dt><dd>Rule applicability is reviewer-supplied; SHA-256 hashes pin snapshots, without third-party corroboration.</dd></div>
+                    <div><dt>Buyer decision</dt><dd>Paying, chasing missing proof, or revisiting renewal stays with the buyer. Delivery failure is not proof of overbilling.</dd></div>
                   </dl>
-                  <details class="more">
-                    <summary>Read the 10-line daily brief</summary>
-                    <p>One brief shows daily spend, net results, readback receipts, and what needs owner sign-off; stockouts trigger instant pause.</p>
-                    <p class="revised"><span>Stage</span>Open-source preview with full offline demos; external live client validation in progress.</p>
-                  </details>
                   <div class="sheet-foot">
-                    <a href="adovo/en.html">Explore Adovo ↗</a>
-                    <span class="stamp">Growth Line</span>
-                  </div>
-                </article>
-
-                <article class="sheet" id="preview-resovo" data-plate="2" aria-labelledby="q-resovo">
-                  <div class="sheet-head"><span>Evidence Docket</span><span>No. R-200 · Market + Science + Decks</span></div>
-                  <h2 id="q-resovo">Does this product bet or paper claim survive primary evidence?</h2>
-                  <dl class="fields">
-                    <div><dt>Primary evidence &amp; counterexamples</dt><dd>Consolidates Askovo empirical research &amp; Folovo briefs: 109k real comments shifted a hardware bet to software export first.</dd></div>
-                    <div><dt>Upstream invalidation</dt><dd>Change one assumption or add a counterexample — affected theorems, ad angles, and deck slides flag stale automatically.</dd></div>
-                  </dl>
-                  <details class="more">
-                    <summary>Inspect deliverables</summary>
-                    <p>One evidence ledger feeds canonical pain nodes into Adovo, guards multi-session academic papers, and compiles static HTML decks.</p>
-                    <p class="revised"><span>Boundary</span>Simulated users never count as demand evidence; unverified numbers never pass review.</p>
-                  </details>
-                  <div class="sheet-foot">
-                    <a href="resovo/en.html">Explore Resovo ↗</a>
-                    <span class="stamp">Research Line</span>
+                    <a href="verovo/sample-review.json">Inspect raw JSON ↗</a>
+                    <span class="stamp">Hash-pinned</span>
                   </div>
                 </article>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-band" id="local-reproduce" aria-labelledby="local-repro-h2">
+      <div class="frame">
+        <p class="chapter-tag">LOCAL REPRODUCTION · 本地复现</p>
+        <h2 id="local-repro-h2">Reproduce this check on your own machine in 30 seconds.</h2>
+        <p class="order-intro" style="max-width:62ch">Once installed, the bundled sample runs offline — no API key and no uploads. Generate the static HTML report and JSON trace yourself.</p>
+        <div class="local-repro-grid">
+          <div class="terminal">
+            <span class="kicker">INSTALL &amp; RUN</span>
+            <pre><code>pipx install verovo==<!--OVO:verovo-ver-->2.3.0<!--/OVO:verovo-ver-->
+verovo review --sample
+verovo review --sample --html sample-report.html --json sample-report.json</code></pre>
+          </div>
+          <div class="terminal">
+            <span class="kicker">VERIFIED OUTPUT</span>
+            <pre>CHARGES: PASS (1 checks; 0 evidence gaps)
+DELIVERY: FAIL (2 checks; 1 evidence gaps)</pre>
+            <p class="sample-output">The pre-generated report on this site came from running this exact command: <a href="verovo/sample-review-raw.html" style="color:var(--phosphor)">Raw HTML report ↗</a> · <a href="verovo/sample-review.json" style="color:var(--phosphor)">JSON data ↗</a> · <a href="https://github.com/roy-tong/Verovo#a-correct-bill-can-still-be-a-bad-renewal" style="color:var(--phosphor)">GitHub README ↗</a></p>
+          </div>
+        </div>
+        <nav class="below-hero-links" aria-label="Explore OVO Lab">
+          <a href="https://roy-tong.github.io/en/academic/">Research ↗</a>
+          <a href="en-ventures.html">Ventures &amp; products →</a>
+          <a href="en-engineering.html">Engineering →</a>
+          <a href="vidovo/en.html">Vidovo creator track →</a>
+          <a href="/ovo/benchmark/en.html">Public billing benchmark →</a>
+          <a href="#delegate">Write a business work order ↓</a>
+          <a href="/ovo/checkup/en.html">Browser log checkup (your own logs) ↗</a>
+        </nav>
       </div>
     </section>
 
