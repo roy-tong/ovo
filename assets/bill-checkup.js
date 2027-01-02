@@ -98,17 +98,60 @@
     return attrs;
   }
 
-  function analyzeLogs(texts) {
-    var allRecords = [];
+  function stableSerialize(val, omitKey) {
+    if (val === null || typeof val !== "object") return JSON.stringify(val === undefined ? null : val);
+    if (Array.isArray(val)) {
+      return "[" + val.map(function (v) { return stableSerialize(v, omitKey); }).join(",") + "]";
+    }
+    var keys = Object.keys(val).filter(function (k) { return k !== omitKey && val[k] !== undefined; }).sort();
+    return "{" + keys.map(function (k) { return JSON.stringify(k) + ":" + stableSerialize(val[k], omitKey); }).join(",") + "}";
+  }
+
+  function codexSessionId(rec, codexPayload) {
+    var sid = rec.session_id || rec.thread_id || codexPayload.session_id || codexPayload.thread_id ||
+      (rec.payload && (rec.payload.session_id || rec.payload.thread_id)) || null;
+    return sid ? String(sid) : null;
+  }
+
+  function codexCumTotal(info) {
+    if (!info || !info.total_token_usage || typeof info.total_token_usage !== "object") return null;
+    var ttu = info.total_token_usage;
+    var tot = numOrNull(ttu.total_tokens);
+    if (tot !== null) return tot;
+    var inT = numOrNull(ttu.input_tokens);
+    var outT = numOrNull(ttu.output_tokens);
+    return (inT !== null || outT !== null) ? ((inT || 0) + (outT || 0)) : null;
+  }
+
+  // Supported Codex reconciliation boundary:
+  // - Scope: state is kept per input file, or per explicit session_id / thread_id when present
+  //   (a shared explicit session id may span files). Separate files never share previous-row state
+  //   unless they carry the same explicit session id.
+  // - With last_token_usage: count last_token_usage per distinct turn. Consecutive rows in the same
+  //   scope dedupe ONLY when both report a finite total_token_usage.total_tokens and that cumulative
+  //   total is unchanged (covers byte-identical info and ignores sibling rate_limits). Equal
+  //   last_token_usage amounts alone, or non-consecutive repeats, never prove a re-emit.
+  // - Cumulative-only (total_token_usage without last_token_usage): in a single file (or explicit
+  //   session id) monotonic sequence, sum deltas from baseline 0 for the first snapshot (100 -> 200 = 200).
+  //   A cumulative drop (cum < previous) starts a new session epoch from reset baseline 0 (never sums
+  //   pre-reset totals). Cumulative-only rows across multiple files without a shared explicit session
+  //   id have ambiguous baseline/order: tokens are kept in reconciledTokens but rows are marked
+  //   UNPROVEN (unprovenEvents, ambiguousUsageRows) rather than treated as verified usage.
+  function analyzeLogs(texts, options) {
+    options = options || {};
+    var assumedModel = typeof options.assumedModel === "string" ? options.assumedModel.trim() : "";
+    var inputList = Array.isArray(texts) ? texts : [texts];
+    var parsedFiles = inputList.map(function (t) { return parseInputText(t); });
+    var fileCount = parsedFiles.length;
+    var rowsTotal = 0;
     var parseErrors = 0;
-    (Array.isArray(texts) ? texts : [texts]).forEach(function (t) {
-      var res = parseInputText(t);
-      allRecords = allRecords.concat(res.records);
-      parseErrors += res.parseErrors;
+    parsedFiles.forEach(function (pf) {
+      rowsTotal += pf.records.length;
+      parseErrors += pf.parseErrors;
     });
 
     var stats = {
-      rowsTotal: allRecords.length,
+      rowsTotal: rowsTotal,
       parseErrors: parseErrors,
       usageRows: 0,
       reconciledEvents: 0,
@@ -128,16 +171,41 @@
         openaiInclusiveTrapRows: 0,
         openaiDoubleChargeUsd: 0,
         missingUsageSpans: 0,
-        unknownModelRows: 0
+        unknownModelRows: 0,
+        ambiguousUsageRows: 0
       },
       modelsSeen: {},
       formatsDetected: {}
     };
 
     var seenMsgIds = {};
-    var lastCodexSig = null;
+    var codexScopes = {};
 
-    allRecords.forEach(function (rec) {
+    function priceCodex(cIn, cCached, cOut, cModel, isAssumed) {
+      var cMatch = cModel ? matchModel(cModel) : null;
+      if (!cMatch) {
+        stats.findings.unknownModelRows++;
+        stats.unprovenEvents++;
+        return;
+      }
+      var nonCached = Math.max(0, cIn - cCached);
+      var exactCost = (nonCached * cMatch.rate.input + cCached * (cMatch.rate.cacheRead || cMatch.rate.input) + cOut * cMatch.rate.output) / 1e6;
+      var naiveOpenAiCost = (cIn * cMatch.rate.input + cCached * (cMatch.rate.cacheRead || 0) + cOut * cMatch.rate.output) / 1e6;
+      stats.reconciledCostUsd += exactCost;
+      stats.naiveCostUsd += naiveOpenAiCost;
+      if (isAssumed) {
+        stats.unprovenEvents++;
+        return;
+      }
+      stats.pricedEvents++;
+      if (cCached > 0 && naiveOpenAiCost > exactCost) {
+        stats.findings.openaiInclusiveTrapRows++;
+        stats.findings.openaiDoubleChargeUsd += (naiveOpenAiCost - exactCost);
+      }
+    }
+
+    parsedFiles.forEach(function (pf, fileIdx) {
+      pf.records.forEach(function (rec) {
       if (!rec || typeof rec !== "object") return;
 
       // 1) OTel GenAI span shape (including Verovo fixture wrapper {span: {...}})
@@ -149,7 +217,6 @@
         var inTok = numOrNull(attrs["gen_ai.usage.input_tokens"]);
         var outTok = numOrNull(attrs["gen_ai.usage.output_tokens"]);
         var modelName = attrs["gen_ai.response.model"] || attrs["gen_ai.request.model"] || "";
-        var status = String(span.status || "").toUpperCase();
         if (inTok === null && outTok === null) {
           stats.findings.missingUsageSpans++;
           stats.unprovenEvents++;
@@ -165,7 +232,7 @@
         stats.naiveTokens += total + (subIn > 0 ? subIn : 0);
         stats.reconciledTokens += total;
         if (modelName) stats.modelsSeen[modelName] = true;
-        var matchedOtel = matchModel(modelName);
+        var matchedOtel = modelName ? matchModel(modelName) : null;
         if (matchedOtel) {
           var c = ((inTok || 0) * matchedOtel.rate.input + (outTok || 0) * matchedOtel.rate.output) / 1e6;
           stats.reconciledCostUsd += c;
@@ -184,50 +251,103 @@
       if (codexPayload) {
         stats.formatsDetected["Codex Rollout"] = true;
         var info = codexPayload.info || codexPayload;
-        var usageObj = info.last_token_usage || info.total_token_usage || codexPayload.usage || null;
-        if (!usageObj) {
+        var lastU = info.last_token_usage || codexPayload.usage || null;
+        var ttu = info.total_token_usage && typeof info.total_token_usage === "object" ? info.total_token_usage : null;
+        var cumTotal = codexCumTotal(info);
+        var sid = codexSessionId(rec, codexPayload);
+        var scopeKey = sid ? ("sid:" + sid) : ("file:" + fileIdx);
+        var scope = codexScopes[scopeKey];
+        if (!scope) {
+          scope = codexScopes[scopeKey] = { prevCum: null, prevIn: null, prevOut: null, prevInfoSer: null };
+        }
+        var realModel = codexPayload.model || rec.model || "";
+        var cModel = realModel || assumedModel;
+        var isAssumedModel = !realModel && Boolean(assumedModel);
+        var cMatchModel = cModel ? matchModel(cModel) : null;
+        if (cModel && cMatchModel) stats.modelsSeen[cModel] = true;
+
+        if (lastU) {
+          // Distinct-turn mode: last_token_usage is authoritative per turn.
+          var luIn = numOrNull(lastU.input_tokens);
+          var luOut = numOrNull(lastU.output_tokens);
+          var luTot = numOrNull(lastU.total_tokens);
+          if (luIn === null && luOut === null && luTot === null) {
+            stats.findings.missingUsageSpans++;
+            stats.unprovenEvents++;
+            if (cumTotal !== null) scope.prevCum = cumTotal;
+            scope.prevInfoSer = null;
+            return;
+          }
+          var lcIn = luIn || 0;
+          var lcOut = luOut || 0;
+          var lcCached = numOrNull(lastU.cached_input_tokens) || numOrNull(lastU.cached_tokens) || 0;
+          var lcTotal = (luIn !== null || luOut !== null) ? (lcIn + lcOut) : luTot;
+          var infoSer = stableSerialize(info, "rate_limits");
+          // Equal token amounts alone never prove a re-emit: only dedupe consecutive
+          // snapshots in the same scope/epoch when finite cumulative total is unchanged
+          // and the re-emitted last usage is not itself a new cumulative advance.
+          var isReemit = (cumTotal !== null && scope.prevCum !== null && cumTotal === scope.prevCum);
+          stats.usageRows++;
+          stats.naiveTokens += lcTotal;
+          if (isReemit) {
+            stats.findings.codexReemits++;
+            stats.findings.codexExtraTokens += lcTotal;
+            if (cMatchModel) {
+              stats.naiveCostUsd += (lcIn * cMatchModel.rate.input + lcCached * (cMatchModel.rate.cacheRead || 0) + lcOut * cMatchModel.rate.output) / 1e6;
+            }
+          } else {
+            stats.reconciledEvents++;
+            stats.reconciledTokens += lcTotal;
+            priceCodex(lcIn, lcCached, lcOut, cModel, isAssumedModel);
+          }
+          if (cumTotal !== null) scope.prevCum = cumTotal;
+          scope.prevIn = null;
+          scope.prevOut = null;
+          scope.prevInfoSer = infoSer;
+          return;
+        }
+
+        if (!ttu || cumTotal === null) {
           stats.findings.missingUsageSpans++;
           stats.unprovenEvents++;
           return;
         }
-        var cIn = numOrNull(usageObj.input_tokens) || 0;
-        var cCached = numOrNull(usageObj.cached_input_tokens) || numOrNull(usageObj.cached_tokens) || 0;
-        var cOut = numOrNull(usageObj.output_tokens) || 0;
-        var cTotal = cIn + cOut;
-        var sig = JSON.stringify([
-          info.total_token_usage ? info.total_token_usage.total_tokens : null,
-          cIn, cCached, cOut
-        ]);
+
+        // Cumulative-only mode: sum deltas inside a file/session epoch starting from baseline 0.
+        var snapTotal = cumTotal;
+        var tIn = ttu ? numOrNull(ttu.input_tokens) : null;
+        var tOut = ttu ? numOrNull(ttu.output_tokens) : null;
+        var dTotal, dIn, dOut;
+        if (scope.prevCum === null || cumTotal < scope.prevCum) {
+          // First snapshot baseline or session cumulative reset: new epoch from reset baseline.
+          dTotal = cumTotal;
+          dIn = tIn !== null ? tIn : null;
+          dOut = tOut !== null ? tOut : null;
+        } else {
+          dTotal = cumTotal - scope.prevCum;
+          dIn = tIn !== null ? Math.max(0, tIn - (scope.prevIn || 0)) : null;
+          dOut = tOut !== null ? Math.max(0, tOut - (scope.prevOut || 0)) : null;
+        }
+        scope.prevCum = cumTotal;
+        if (tIn !== null) scope.prevIn = tIn;
+        if (tOut !== null) scope.prevOut = tOut;
+        scope.prevInfoSer = stableSerialize(info, "rate_limits");
+
         stats.usageRows++;
-        stats.naiveTokens += cTotal;
-        var cModel = codexPayload.model || rec.model || "gpt-5";
-        stats.modelsSeen[cModel] = true;
-        var cMatch = matchModel(cModel);
-        if (lastCodexSig !== null && sig === lastCodexSig) {
-          stats.findings.codexReemits++;
-          stats.findings.codexExtraTokens += cTotal;
-          if (cMatch) {
-            stats.naiveCostUsd += (cIn * cMatch.rate.input + cOut * cMatch.rate.output) / 1e6;
-          }
+        stats.naiveTokens += snapTotal;
+        stats.reconciledEvents++;
+        stats.reconciledTokens += dTotal;
+
+        if (fileCount > 1 && !sid) {
+          // Cross-file cumulative-only without shared session id: ordering/baseline ambiguous.
+          stats.findings.ambiguousUsageRows++;
+          stats.unprovenEvents++;
           return;
         }
-        lastCodexSig = sig;
-        stats.reconciledEvents++;
-        stats.reconciledTokens += cTotal;
-        if (cMatch) {
-          var nonCached = Math.max(0, cIn - cCached);
-          var exactCost = (nonCached * cMatch.rate.input + cCached * (cMatch.rate.cacheRead || cMatch.rate.input) + cOut * cMatch.rate.output) / 1e6;
-          var naiveOpenAiCost = (cIn * cMatch.rate.input + cCached * (cMatch.rate.cacheRead || 0) + cOut * cMatch.rate.output) / 1e6;
-          stats.reconciledCostUsd += exactCost;
-          stats.naiveCostUsd += naiveOpenAiCost;
-          stats.pricedEvents++;
-          if (cCached > 0 && naiveOpenAiCost > exactCost) {
-            stats.findings.openaiInclusiveTrapRows++;
-            stats.findings.openaiDoubleChargeUsd += (naiveOpenAiCost - exactCost);
-          }
-        } else {
-          stats.findings.unknownModelRows++;
-          stats.unprovenEvents++;
+        if (dTotal > 0) {
+          var effIn = dIn !== null ? dIn : dTotal;
+          var effOut = dOut !== null ? dOut : 0;
+          priceCodex(effIn, 0, effOut, cModel, isAssumedModel);
         }
         return;
       }
@@ -331,7 +451,12 @@
         stats.findings.unknownModelRows++;
         stats.unprovenEvents++;
       }
+      });
     });
+
+    stats.unknownModelRows = stats.findings.unknownModelRows;
+    stats.codexReemits = stats.findings.codexReemits;
+    stats.ambiguousRows = stats.findings.ambiguousUsageRows;
 
     stats.inflationRatio = stats.reconciledTokens > 0
       ? (stats.naiveTokens / stats.reconciledTokens) : 1.0;
@@ -344,7 +469,7 @@
     if (stats.findings.missingUsageSpans > 0) bugCount++;
     stats.triggeredClasses = bugCount;
 
-    if (stats.usageRows === 0 && stats.unprovenEvents === 0) {
+    if (stats.usageRows === 0) {
       stats.verdict = "EMPTY";
     } else if (bugCount > 0) {
       stats.verdict = "HAZARDS_FOUND";
@@ -417,8 +542,11 @@
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
     }
 
+    var isEmpty = !stats || stats.usageRows === 0;
+    var hasUnproven = !isEmpty && stats.unprovenEvents > 0;
+
     // Top phosphor accent line
-    ctx.fillStyle = stats.triggeredClasses > 0 ? "#EF714B" : "#C5ED70";
+    ctx.fillStyle = isEmpty || hasUnproven ? "#F2C94C" : (stats.triggeredClasses > 0 ? "#EF714B" : "#C5ED70");
     ctx.fillRect(0, 0, W, 6);
 
     // Header kicker
@@ -438,18 +566,29 @@
     // Headline
     ctx.fillStyle = "#F5F6F1";
     ctx.font = "700 40px -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif";
-    var title = stats.triggeredClasses > 0
-      ? (isZh ? "检出 " + stats.triggeredClasses + " 类常见 AI 计费误差风险" : stats.triggeredClasses + " AI Billing Hazard Class" + (stats.triggeredClasses > 1 ? "es" : "") + " Detected")
-      : (isZh ? "本批日志未检出已知计费陷阱" : "No Known Billing Hazards Detected");
+    var title;
+    if (isEmpty) {
+      title = isZh ? "无法核验：未识别到有效用量记录" : "NO USAGE RECORDS RECOGNIZED (UNVERIFIED)";
+    } else if (stats.triggeredClasses > 0) {
+      title = isZh ? "检出 " + stats.triggeredClasses + " 类常见 AI 计费日志风险（非账单结论）"
+        : stats.triggeredClasses + " Log Accounting Risk Class" + (stats.triggeredClasses > 1 ? "es" : "") + " Detected";
+    } else if (hasUnproven) {
+      title = isZh ? "存在未证实项（UNPROVEN）· 价格或用量未完全核实"
+        : "UNPROVEN ITEMS PRESENT — USAGE OR PRICE UNVERIFIED";
+    } else {
+      title = isZh ? "未检出已知日志计费陷阱（非付款通过）" : "No Known Log Traps (Not Invoice Approval)";
+    }
     ctx.fillText(title, 56, 134);
 
     // 4 Metric tiles
     var tiles = [
       {
         k: isZh ? "朴素累加 vs 核清 Token" : "NAIVE VS RECONCILED TOKENS",
-        v: stats.inflationRatio.toFixed(2) + "x",
-        sub: fmtInt(stats.naiveTokens) + " → " + fmtInt(stats.reconciledTokens),
-        color: stats.inflationRatio > 1.05 ? "#EF714B" : "#C5ED70"
+        v: isEmpty ? "—" : (stats.inflationRatio.toFixed(2) + "x"),
+        sub: isEmpty
+          ? (isZh ? ("解析 " + stats.rowsTotal + " 行 · 有效用量 0 行") : (stats.rowsTotal + " rows parsed · 0 usable usage"))
+          : (fmtInt(stats.naiveTokens) + " → " + fmtInt(stats.reconciledTokens)),
+        color: isEmpty ? "#F2C94C" : (stats.inflationRatio > 1.05 ? "#EF714B" : "#F5F6F1")
       },
       {
         k: isZh ? "重复消息 / 重复事件" : "DUPLICATE / RE-EMIT ROWS",
@@ -467,7 +606,7 @@
         k: isZh ? "UNPROVEN（未臆造为 $0）" : "UNPROVEN (NOT COERCED TO $0)",
         v: String(stats.unprovenEvents),
         sub: isZh ? "缺失用量 / 未知模型单价" : "missing usage / unknown model",
-        color: stats.unprovenEvents > 0 ? "#F2C94C" : "#C5ED70"
+        color: stats.unprovenEvents > 0 ? "#F2C94C" : "#F5F6F1"
       }
     ];
 
@@ -523,21 +662,31 @@
   }
 
   function buildShareText(stats, lang) {
-    if (lang === "zh") {
-      return "刚用 Verovo 零上传浏览器体检工具跑了一下本机 AI Coding 日志：\n" +
-        "• 朴素累加 vs 核清倍率：" + stats.inflationRatio.toFixed(2) + "x（" + fmtInt(stats.naiveTokens) + " → " + fmtInt(stats.reconciledTokens) + " tokens）\n" +
-        "• 重复块/重发事件：" + (stats.findings.multiblockDupes + stats.findings.codexReemits) + " 行｜缓存计价陷阱：" + (stats.findings.cache1hMismatchRows + stats.findings.openaiInclusiveTrapRows) + " 行｜UNPROVEN 未臆造为 $0：" + stats.unprovenEvents + " 行\n" +
-        "30 秒本地自查（不上传任何日志）：https://roy-tong.github.io/ovo/checkup/ · GitHub: https://github.com/roy-tong/Verovo";
+    var vm = buildViewModel(stats, lang);
+    var isZh = lang === "zh";
+    if (vm.isEmpty) {
+      return isZh
+        ? "用 Verovo 零上传工具检查本机 AI Coding 日志：解析 " + stats.rowsTotal + " 行，未识别到有效用量记录，结果无法核验（NO USAGE / UNVERIFIED）。\n边界：日志工具不作付款或续约判断。\nhttps://roy-tong.github.io/ovo/checkup/ · GitHub: https://github.com/roy-tong/Verovo"
+        : "Checked local AI coding logs with Verovo (zero upload): " + stats.rowsTotal + " rows parsed, no usable usage records recognized — insufficient data to verify (NO USAGE / UNVERIFIED).\nBoundary: log patterns never approve or reject a payment.\nhttps://roy-tong.github.io/ovo/checkup/en.html · GitHub: https://github.com/roy-tong/Verovo";
     }
-    return "Just ran my local AI coding logs through Verovo's zero-upload browser Bill Health Check:\n" +
+    if (lang === "zh") {
+      return "刚用 Verovo 零上传浏览器工具检查了本机 AI Coding 日志模式（非账单/付款核验结论）：\n" +
+        "• 状态：" + (stats.unprovenEvents > 0 ? "存在 UNPROVEN 未证实项 " + stats.unprovenEvents + " 行" : (stats.triggeredClasses > 0 ? "检出 " + stats.triggeredClasses + " 类日志计费风险" : "未检出已知日志计费陷阱（非付款通过）")) + "\n" +
+        "• 朴素累加 vs 核清倍率：" + stats.inflationRatio.toFixed(2) + "x（" + fmtInt(stats.naiveTokens) + " → " + fmtInt(stats.reconciledTokens) + " tokens）\n" +
+        "• 重复块/重发事件：" + (stats.findings.multiblockDupes + stats.findings.codexReemits) + " 行｜缓存计价陷阱：" + (stats.findings.cache1hMismatchRows + stats.findings.openaiInclusiveTrapRows) + " 行｜UNPROVEN：" + stats.unprovenEvents + " 行\n" +
+        "本地自查（不上传日志）：https://roy-tong.github.io/ovo/checkup/ · GitHub: https://github.com/roy-tong/Verovo";
+    }
+    return "Checked my local AI coding log patterns with Verovo's zero-upload tool (not an invoice/payment verdict):\n" +
+      "• State: " + (stats.unprovenEvents > 0 ? "UNPROVEN items (" + stats.unprovenEvents + " rows)" : (stats.triggeredClasses > 0 ? stats.triggeredClasses + " log accounting risk classes" : "No known log traps detected (not invoice approval)")) + "\n" +
       "• Naive vs reconciled ratio: " + stats.inflationRatio.toFixed(2) + "x (" + fmtInt(stats.naiveTokens) + " → " + fmtInt(stats.reconciledTokens) + " tokens)\n" +
       "• Duplicate/re-emit rows: " + (stats.findings.multiblockDupes + stats.findings.codexReemits) +
       " | Cache traps: " + (stats.findings.cache1hMismatchRows + stats.findings.openaiInclusiveTrapRows) +
-      " | UNPROVEN (not coerced to $0): " + stats.unprovenEvents + "\n" +
-      "Check yours in 30s locally: https://roy-tong.github.io/ovo/checkup/en.html · https://github.com/roy-tong/Verovo";
+      " | UNPROVEN: " + stats.unprovenEvents + "\n" +
+      "Check locally: https://roy-tong.github.io/ovo/checkup/en.html · https://github.com/roy-tong/Verovo";
   }
 
   function computeHygieneScore(stats) {
+    if (!stats || stats.usageRows === 0) return null;
     var score = 100;
     if (stats.findings.multiblockDupes > 0) score -= 28;
     if (stats.findings.codexReemits > 0) score -= 24;
@@ -545,34 +694,111 @@
     if (stats.findings.openaiInclusiveTrapRows > 0) score -= 16;
     if (stats.findings.missingUsageSpans > 0) score -= 14;
     if (stats.findings.unknownModelRows > 0) score -= 8;
+    if (stats.findings.ambiguousUsageRows > 0) score -= Math.min(20, stats.findings.ambiguousUsageRows * 5);
     return Math.max(0, score);
   }
 
+  function buildViewModel(stats, lang) {
+    var isEn = lang === "en";
+    var isEmpty = !stats || stats.usageRows === 0;
+    var verdict = isEmpty ? "EMPTY" : stats.verdict;
+    var score = isEmpty ? null : computeHygieneScore(stats);
+    var boundaryNote = isEn
+      ? "Boundary: this checkup inspects local log patterns only. Payment or renewal decisions require contract terms, the provider's official invoice, and delivery acceptance evidence."
+      : "边界说明：本工具仅检查本机日志的重复记录与计价字段模式；付款或续约决策须核对合同条款、供应商正式账单与交付验收证据。";
+    var bannerClass, bannerText, scoreNote, disputeEnabled = true;
+
+    if (isEmpty) {
+      bannerClass = "warn";
+      disputeEnabled = false;
+      bannerText = isEn
+        ? "Insufficient usage data — Unable to verify (NO_USAGE / EMPTY): parsed " + stats.rowsTotal + " rows, recognized 0 usable usage records" + (stats.parseErrors ? " (" + stats.parseErrors + " parse errors)" : "") + ". No score or billing finding is issued."
+        : "无法核验（NO_USAGE / EMPTY）：解析了 " + stats.rowsTotal + " 行记录，仅识别出 0 行有效用量记录" + (stats.parseErrors ? "（" + stats.parseErrors + " 行解析失败）" : "") + "。不生成通过评分或计费结论。";
+      scoreNote = isEn ? ("Parsed " + stats.rowsTotal + " · usable usage 0") : ("解析 " + stats.rowsTotal + " 行 · 有效用量 0 行");
+    } else if (verdict === "PARTIAL_UNPROVEN" || stats.unprovenEvents > 0) {
+      bannerClass = "warn";
+      bannerText = isEn
+        ? "UNPROVEN items — price or usage not fully verified: " + stats.unprovenEvents + " UNPROVEN rows (unknown model price: " + stats.findings.unknownModelRows + ", missing usage: " + stats.findings.missingUsageSpans + (stats.findings.ambiguousUsageRows ? ", ambiguous baseline/order: " + stats.findings.ambiguousUsageRows : "") + ")" +
+          (stats.triggeredClasses > 0 ? "; also detected " + stats.triggeredClasses + " log trap class(es)." : ". Review these items before drawing any billing conclusion.")
+        : "存在未证实项（UNPROVEN）——价格或用量未完全核实：" + stats.unprovenEvents + " 行 UNPROVEN（未知模型单价 " + stats.findings.unknownModelRows + "、缺失用量 " + stats.findings.missingUsageSpans + (stats.findings.ambiguousUsageRows ? "、基线/顺序不明 " + stats.findings.ambiguousUsageRows : "") + "）" +
+          (stats.triggeredClasses > 0 ? "，另检出 " + stats.triggeredClasses + " 类日志风险" : "。核实前不能得出账单结论");
+      scoreNote = isEn ? "Reference score only · UNPROVEN present" : "仅供参考 · 含未证实项，不作通过判断";
+    } else if (verdict === "HAZARDS_FOUND") {
+      bannerClass = "bad";
+      bannerText = isEn
+        ? "Detected " + stats.triggeredClasses + " log accounting risk class(es) (" + stats.inflationRatio.toFixed(2) + "x naive vs reconciled). Inspect expanded BAD items; this is a log-hygiene signal, not proof of invoice overcharge."
+        : "检出 " + stats.triggeredClasses + " 类日志计费模式风险（朴素/核清倍率 " + stats.inflationRatio.toFixed(2) + "×）。请查看展开的 BAD 项；这是日志模式信号，不等于账单多收结论。";
+      scoreNote = isEn ? "Log-pattern reference only · risks found" : "日志模式参考分 · 检出风险";
+    } else {
+      bannerClass = "ok";
+      bannerText = isEn
+        ? "No known log accounting traps detected (not invoice or delivery approval)"
+        : "未检出已知日志计费陷阱（不等于账单或交付已核验通过）";
+      scoreNote = isEn ? "Log patterns only · not a payment gate" : "仅反映日志模式 · 非付款门槛";
+    }
+
+    return {
+      verdict: verdict,
+      isEmpty: isEmpty,
+      hasUnproven: !isEmpty && stats.unprovenEvents > 0,
+      hasHazards: !isEmpty && stats.triggeredClasses > 0,
+      score: score,
+      scoreText: score === null ? "—" : (score + " / 100"),
+      scoreNote: scoreNote,
+      bannerClass: bannerClass,
+      bannerText: bannerText,
+      boundaryNote: boundaryNote,
+      disputeEnabled: disputeEnabled,
+      parsedRows: stats ? stats.rowsTotal : 0,
+      usageRows: stats ? stats.usageRows : 0
+    };
+  }
+
   function buildDisputeDraft(stats, lang) {
-    var score = computeHygieneScore(stats);
+    var isZh = lang === "zh";
+    var vm = buildViewModel(stats, lang);
     var dupes = stats.findings.multiblockDupes + stats.findings.codexReemits;
     var caches = stats.findings.cache1hMismatchRows + stats.findings.openaiInclusiveTrapRows;
-    if (lang === "zh") {
+    if (vm.isEmpty) {
       return {
-        subject: "AI 用量账单复核申请（Verovo 离线体检分 " + score + "/100 · 膨胀倍率 " + stats.inflationRatio.toFixed(2) + "x）",
-        body: "你好，\n\n我们使用开源离线工具 Verovo 对本周期 AI Coding / Agent 日志进行了零上传复算，发现账单统计健康分为 " + score + "/100（< 75 警戒线）：\n" +
-          "- 朴素累加 vs 核清倍率：" + stats.inflationRatio.toFixed(2) + "x（" + fmtInt(stats.naiveTokens) + " → " + fmtInt(stats.reconciledTokens) + " tokens）\n" +
-          "- 重复多块/重发事件：" + dupes + " 行\n" +
-          "- 缓存计价陷阱：" + caches + " 行（1h 写入 / OpenAI 包含式缓存）\n" +
-          "- UNPROVEN 未盲补 $0 行：" + stats.unprovenEvents + " 行\n" +
-          "- 已定价参考费用：朴素 " + fmtUsd(stats.naiveCostUsd) + " → 核清 " + fmtUsd(stats.reconciledCostUsd) + "\n\n" +
-          "请协助按去重后的真实事件粒度复核账单，并保留缺失用量行的独立审计口径。\n复核工具（免登录零上传）：https://roy-tong.github.io/ovo/verovo-check/"
+        neutralOnly: true,
+        subject: isZh ? "申请提供逐项 AI 用量明细（本地日志未识别到有效用量记录）" : "Request for itemized AI usage records (no usable usage recognized locally)",
+        body: isZh
+          ? "你好，\n\n我们在本地用零上传工具整理本周期日志时，解析了 " + stats.rowsTotal + " 行内容，但未识别到可用于复核的有效模型用量记录（无法核验）。\n因此本邮件不作任何多收费或扣费结论，仅申请提供本账期的逐项用量明细（时间、模型、输入/输出/缓存 token 数、计费单价与对应请求 ID），以便与合同和正式账单核对。\n\n工具说明：https://roy-tong.github.io/ovo/checkup/"
+          : "Hi team,\n\nWhile organizing this period's local logs with a zero-upload tool, we parsed " + stats.rowsTotal + " rows but recognized no usable model usage records to verify against.\nThis message makes no overcharge or refund claim. Could you please provide itemized usage records for the billing period (timestamps, model IDs, input/output/cache tokens, billed unit rates, and request IDs) so we can reconcile them against our contract and your official invoice?\n\nTool reference: https://roy-tong.github.io/ovo/checkup/en.html"
       };
     }
+    var score = vm.score;
+    var hasFindings = (dupes + caches) > 0;
+    if (isZh) {
+      var headZh = hasFindings
+        ? "我们在本地用零上传工具对本周期 AI Coding / Agent 日志模式进行了复算（日志模式参考分 " + score + "/100，仅反映日志重复与字段模式，非账单核验通过或付款结论）。"
+        : "我们在本地用零上传工具整理了本周期 AI Coding / Agent 日志（日志模式参考分 " + score + "/100，未直接确认多收费）。部分行存在未证实项，需结合贵方明细核对。";
+      return {
+        neutralOnly: false,
+        subject: "AI 用量明细与账单核对申请（本地日志参考 " + (hasFindings ? "检出待核对模式" : "含未证实项") + " · 倍率 " + stats.inflationRatio.toFixed(2) + "x）",
+        body: "你好，\n\n" + headZh + "\n" +
+          "- 朴素累加 vs 本地去重倍率：" + stats.inflationRatio.toFixed(2) + "x（" + fmtInt(stats.naiveTokens) + " → " + fmtInt(stats.reconciledTokens) + " tokens）\n" +
+          "- 重复多块/连续相同累计重发行：" + dupes + " 行\n" +
+          "- 缓存计价字段模式行：" + caches + " 行（1h 写入 / OpenAI 包含式缓存）\n" +
+          "- UNPROVEN 未证实行（缺失用量 / 未知模型单价 / 基线不明）：" + stats.unprovenEvents + " 行\n" +
+          "- 已识别单价的参考费用估算（未知单价未计入）：朴素 " + fmtUsd(stats.naiveCostUsd) + " → 本地参考 " + fmtUsd(stats.reconciledCostUsd) + "\n\n" +
+          "请协助提供逐项用量明细并按去重后的事件粒度核对正式账单；最终结算以合同、供应商账单与验收记录为准。\n本地自查工具（免登录零上传）：https://roy-tong.github.io/ovo/checkup/"
+      };
+    }
+    var headEn = hasFindings
+      ? "We ran a local zero-upload check on this period's AI coding / agent log patterns (log-pattern reference score " + score + "/100; this reflects log patterns only and is neither invoice approval nor proof of overcharge)."
+      : "We ran a local zero-upload pass over this period's AI coding / agent logs (log-pattern reference score " + score + "/100; no overcharge is asserted). Some rows remain unproven and need itemized detail.";
     return {
-      subject: "AI usage reconciliation review (Verovo hygiene " + score + "/100 · " + stats.inflationRatio.toFixed(2) + "x naive inflation)",
-      body: "Hi team,\n\nWe ran a local zero-upload reconciliation with Verovo on this period's AI coding / agent telemetry and scored " + score + "/100:\n" +
-        "- Naive vs reconciled ratio: " + stats.inflationRatio.toFixed(2) + "x (" + fmtInt(stats.naiveTokens) + " -> " + fmtInt(stats.reconciledTokens) + " tokens)\n" +
-        "- Duplicate / re-emitted rows: " + dupes + "\n" +
-        "- Cache-tier traps (1h 2.0x / OpenAI inclusive): " + caches + "\n" +
-        "- UNPROVEN rows (never coerced to $0.00): " + stats.unprovenEvents + "\n" +
-        "- Priced reference delta: naive " + fmtUsd(stats.naiveCostUsd) + " -> reconciled " + fmtUsd(stats.reconciledCostUsd) + "\n\n" +
-        "Please reconcile the invoice against deduplicated event records and keep missing-usage spans explicitly marked UNPROVEN.\nZero-upload browser checkup: https://roy-tong.github.io/ovo/verovo-check/en.html"
+      neutralOnly: false,
+      subject: "AI usage itemization & reconciliation request (local log reference: " + (hasFindings ? "patterns to review" : "unproven rows") + ", " + stats.inflationRatio.toFixed(2) + "x)",
+      body: "Hi team,\n\n" + headEn + "\n" +
+        "- Naive vs locally deduplicated ratio: " + stats.inflationRatio.toFixed(2) + "x (" + fmtInt(stats.naiveTokens) + " -> " + fmtInt(stats.reconciledTokens) + " tokens)\n" +
+        "- Multi-block / unchanged-cumulative re-emit rows: " + dupes + "\n" +
+        "- Cache-tier field pattern rows (1h write / OpenAI inclusive): " + caches + "\n" +
+        "- UNPROVEN rows (missing usage / unknown model rate / ambiguous baseline): " + stats.unprovenEvents + "\n" +
+        "- Reference cost for rate-matched rows only (unknown rates excluded): naive " + fmtUsd(stats.naiveCostUsd) + " -> local reference " + fmtUsd(stats.reconciledCostUsd) + "\n\n" +
+        "Please share itemized usage records and reconcile the official invoice against deduplicated event records. Settlement should follow our contract, provider invoice, and delivery acceptance evidence.\nZero-upload local checkup: https://roy-tong.github.io/ovo/checkup/en.html"
     };
   }
 
@@ -581,6 +807,7 @@
     drawShareCard: drawShareCard,
     buildShareText: buildShareText,
     computeHygieneScore: computeHygieneScore,
+    buildViewModel: buildViewModel,
     buildDisputeDraft: buildDisputeDraft,
     SAMPLES: SAMPLES,
     fmtInt: fmtInt,

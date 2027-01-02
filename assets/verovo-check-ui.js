@@ -22,7 +22,7 @@
     var replayTimer = null;
 
     function buildCheckItems(stats) {
-      return [
+      var items = [
         {
           id: "multiblock",
           status: stats.findings.multiblockDupes > 0 ? "bad" : "ok",
@@ -49,7 +49,7 @@
           detail: isEn
             ? "Codex rollout logs can emit consecutive identical total_token_usage snapshots; naively summing last_token_usage double-counts."
             : "Codex rollout 日志常连续发射相同的累计用量快照，直接累加 last_token_usage 会造成重复计费。",
-          fix: isEn ? "Track monotonic total_token_usage high-water marks." : "按累计高水位去重，不重复计入相同快照。"
+          fix: isEn ? "Only dedupe consecutive snapshots with unchanged finite cumulative totals." : "仅对连续且有限累计总量未变化的快照去重，不以单次用量相同判定重发。"
         },
         {
           id: "cache1h",
@@ -94,6 +94,15 @@
           fix: isEn ? "Cross-check UNPROVEN rows against provider invoice CSV via `verovo buyer-ledger`." : "使用 `verovo buyer-ledger` 结合厂商官方账单 CSV 复核未证行。"
         }
       ];
+      if (!stats.usageRows) {
+        items.forEach(function (it) {
+          it.status = "warn";
+          it.summary = isEn
+            ? "Not verified (" + stats.rowsTotal + " rows parsed, 0 usable usage records)"
+            : "未核验（解析 " + stats.rowsTotal + " 行，识别到 0 行有效用量）";
+        });
+      }
+      return items;
     }
 
     function renderCheckNode(item) {
@@ -145,25 +154,19 @@
     function renderStats(stats) {
       lastStats = stats;
       byId("vkResult").classList.remove("aud-hidden");
-      var score = engine.computeHygieneScore(stats);
+      var vm = engine.buildViewModel(stats, lang);
       var dupes = stats.findings.multiblockDupes + stats.findings.codexReemits;
       var cacheTraps = stats.findings.cache1hMismatchRows + stats.findings.openaiInclusiveTrapRows;
 
       var banner = byId("vkBanner");
-      banner.className = "aud-alert " + (score < 75 ? "bad" : (score < 95 ? "warn" : "ok"));
-      banner.textContent = score < 75
-        ? (isEn
-          ? "Billing Hygiene Warning (" + score + "/100 < 75): " + stats.triggeredClasses + " billing trap classes detected (" + stats.inflationRatio.toFixed(2) + "x inflation). Inspect expanded BAD items before approving invoice."
-          : "账单核验警告（" + score + "/100 < 75）：命中 " + stats.triggeredClasses + " 类计费陷阱（朴素倍率 " + stats.inflationRatio.toFixed(2) + "×），请先查看自动展开的 BAD 项再审批付款。")
-        : (isEn
-          ? "Billing Hygiene Passed (" + score + "/100 ≥ 75): No major double-counting inflation detected."
-          : "账单核验通过（" + score + "/100 ≥ 75）：未检出重大重复计费膨胀。");
+      banner.className = "aud-alert " + vm.bannerClass;
+      banner.textContent = vm.bannerText;
 
       var kpis = byId("vkKpis");
       clearEl(kpis);
       [
-        { cls: score < 75 ? "bad" : "ok", k: isEn ? "HYGIENE SCORE" : "账单核验分", v: score + " / 100", n: score < 75 ? (isEn ? "Below 75 approval gate" : "低于 75 付款红线") : (isEn ? "Clears ≥ 75 gate" : "通过 ≥ 75 门槛") },
-        { cls: stats.inflationRatio > 1.05 ? "bad" : "ok", k: isEn ? "NAIVE / RECONCILED" : "朴素 / 核清倍率", v: stats.inflationRatio.toFixed(2) + "x", n: engine.fmtInt(stats.naiveTokens) + " → " + engine.fmtInt(stats.reconciledTokens) + " tokens" },
+        { cls: vm.isEmpty || vm.hasUnproven ? "warn" : (vm.bannerClass === "ok" ? "ok" : "bad"), k: isEn ? "LOG PATTERN SCORE" : "日志模式参考分", v: vm.scoreText, n: vm.scoreNote },
+        { cls: !vm.isEmpty && stats.inflationRatio > 1.05 ? "bad" : (vm.isEmpty ? "warn" : "ok"), k: isEn ? "NAIVE / RECONCILED" : "朴素 / 核清倍率", v: vm.isEmpty ? "—" : (stats.inflationRatio.toFixed(2) + "x"), n: engine.fmtInt(stats.naiveTokens) + " → " + engine.fmtInt(stats.reconciledTokens) + " tokens" },
         { cls: (dupes + cacheTraps) > 0 ? "bad" : "ok", k: isEn ? "DUPES & CACHE TRAPS" : "重复块与缓存陷阱", v: String(dupes + cacheTraps), n: (isEn ? "Dupes " : "重复 ") + dupes + " · " + (isEn ? "Cache " : "缓存 ") + cacheTraps },
         { cls: stats.unprovenEvents > 0 ? "warn" : "ok", k: "UNPROVEN", v: String(stats.unprovenEvents), n: engine.fmtUsd(stats.naiveCostUsd) + " → " + engine.fmtUsd(stats.reconciledCostUsd) }
       ].forEach(function (c) {
@@ -174,41 +177,56 @@
         kpis.appendChild(box);
       });
 
-      byId("vkTermMeta").textContent = "$ verovo checkup --offline (" + stats.rowsTotal + " rows · 0 network requests)";
+      var boundaryEl = byId("vkBoundaryNote");
+      if (boundaryEl) boundaryEl.textContent = vm.boundaryNote;
+      byId("vkTermMeta").textContent = "$ verovo checkup --offline (" +
+        (isEn
+          ? stats.rowsTotal + " rows parsed · " + stats.usageRows + " usable usage rows"
+          : "解析 " + stats.rowsTotal + " 行 · 有效用量 " + stats.usageRows + " 行") +
+        " · 0 network requests)";
       var items = buildCheckItems(stats);
-      replayChecks(items, false, String(stats.naiveTokens) + ":" + String(stats.reconciledTokens));
+      replayChecks(items, false, String(stats.rowsTotal) + ":" + String(stats.naiveTokens) + ":" + String(stats.reconciledTokens));
 
       var draft = engine.buildDisputeDraft(stats, lang);
       byId("vkDisputeSubj").value = draft.subject;
       byId("vkDisputeBody").value = draft.body;
+      var copyDisputeBtn = byId("vkCopyDispute");
+      if (copyDisputeBtn) copyDisputeBtn.disabled = !vm.disputeEnabled;
+      var disputeHint = byId("vkDisputeHint");
+      if (disputeHint) {
+        disputeHint.textContent = vm.isEmpty
+          ? (isEn ? "Draft is a neutral request for itemized usage; overcharge claims disabled." : "已预填中性的用量明细索取说明；未识别有效用量时禁用多收结论复制。")
+          : "";
+      }
 
       engine.drawShareCard(byId("share-canvas"), stats, lang);
 
       var shareX = byId("share-x");
       if (shareX) {
-        var xTweet = isEn
-          ? ("Ran my local AI coding logs through Verovo's zero-upload Bill Check (via @elliwoodtong): " + score + "/100 hygiene · " + stats.inflationRatio.toFixed(2) + "x naive vs reconciled (" + dupes + " duplicate blocks, " + cacheTraps + " cache traps). Check yours locally: https://roy-tong.github.io/ovo/checkup/en.html")
-          : ("用 Verovo 零上传浏览器体检跑了本机 AI Coding 日志（via @elliwoodtong）：健康分 " + score + "/100 · 朴素/核清倍率 " + stats.inflationRatio.toFixed(2) + "x（重复块 " + dupes + " 行 · 缓存陷阱 " + cacheTraps + " 行）。30 秒本机离线自查：https://roy-tong.github.io/ovo/checkup/");
-        shareX.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(xTweet);
+        var shareBody = engine.buildShareText(stats, lang);
+        shareX.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(shareBody);
       }
 
       var repBtn = byId("report-demand");
       if (repBtn) {
         var fmts = Object.keys(stats.formatsDetected || {}).join(", ") || "unrecognized";
+        var scoreLabel = vm.score === null ? "N/A (no usage)" : (vm.score + "/100");
         var issTitle = isEn
-          ? ("[Real-world log / billing edge case] score " + score + "/100 · format: " + fmts)
-          : ("[真实账单/日志适配需求] 体检分 " + score + "/100 · 格式: " + fmts);
+          ? ("[Real-world log / billing edge case] verdict " + vm.verdict + " · score " + scoreLabel + " · format: " + fmts)
+          : ("[真实账单/日志适配需求] 判定 " + vm.verdict + " · 参考分 " + scoreLabel + " · 格式: " + fmts);
         var issBody = isEn
           ? ("### Redacted Offline Checkup Summary (Zero Prompts / Zero Local Paths)\n" +
-            "- Hygiene score: `" + score + "/100`\n" +
-            "- Rows scanned: `" + stats.rowsTotal + "` (detected formats: `" + fmts + "`)\n" +
-            "- Naive vs reconciled ratio: `" + stats.inflationRatio.toFixed(2) + "x` (`UNPROVEN` rows: `" + stats.unprovenEvents + "`)\n\n" +
+            "- Verdict: `" + vm.verdict + "` (log patterns only, not invoice/payment approval)\n" +
+            "- Log-pattern reference score: `" + scoreLabel + "`\n" +
+            "- Rows scanned: `" + stats.rowsTotal + "`, usable usage rows: `" + stats.usageRows + "` (detected formats: `" + fmts + "`)\n" +
+            "- Naive vs reconciled ratio: `" + (vm.isEmpty ? "N/A" : stats.inflationRatio.toFixed(2) + "x") + "` (`UNPROVEN` rows: `" + stats.unprovenEvents + "`)\n\n" +
             "### What tool / provider / billing mismatch are you running into?\n" +
             "<!-- Tell us which agent, IDE, gateway, or invoice format you want Verovo to support next (please DO NOT paste API keys or private prompts): -->\n\n")
           : ("### 离线体检脱敏摘要（不含任何 Prompt 或本机路径）\n" +
-            "- 账单核验分：`" + score + "/100`\n" +
-            "- 扫描行数：`" + stats.rowsTotal + "`（识别格式：`" + fmts + "`）\n" +
-            "- 朴素/核清倍率：`" + stats.inflationRatio.toFixed(2) + "x`（`UNPROVEN` 行数：`" + stats.unprovenEvents + "`）\n\n" +
+            "- 判定：`" + vm.verdict + "`（仅反映日志模式，不等于账单或付款核验通过）\n" +
+            "- 日志模式参考分：`" + scoreLabel + "`\n" +
+            "- 扫描行数：`" + stats.rowsTotal + "`，有效用量行：`" + stats.usageRows + "`（识别格式：`" + fmts + "`）\n" +
+            "- 朴素/核清倍率：`" + (vm.isEmpty ? "N/A" : stats.inflationRatio.toFixed(2) + "x") + "`（`UNPROVEN` 行数：`" + stats.unprovenEvents + "`）\n\n" +
             "### 你遇到了什么未支持的工具日志或对不上的真实账单场景？\n" +
             "<!-- 请写下你希望 Verovo 支持的 Coding Agent、网关、模型或怪异扣费问题（请勿粘贴 API Key 或私人对话原文）： -->\n\n");
         repBtn.href = "https://github.com/roy-tong/Verovo/issues/new?title=" + encodeURIComponent(issTitle) + "&body=" + encodeURIComponent(issBody);
@@ -273,6 +291,7 @@
     });
 
     byId("vkCopyDispute").addEventListener("click", async function () {
+      if (lastStats && lastStats.usageRows === 0) return;
       var txt = "Subject: " + byId("vkDisputeSubj").value + "\n\n" + byId("vkDisputeBody").value;
       try {
         await navigator.clipboard.writeText(txt);
