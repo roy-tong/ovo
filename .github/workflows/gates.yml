@@ -21,6 +21,12 @@ jobs:
           repository: roy-tong/Folovo
           ref: main
           path: Folovo
+      - name: Provision Verovo shared token vectors and CLI parity tests
+        uses: actions/checkout@v4
+        with:
+          repository: roy-tong/Verovo
+          ref: main
+          path: Verovo
       - uses: actions/setup-python@v5
         with:
           python-version: "3.9"
@@ -36,6 +42,18 @@ jobs:
       - name: 账单体检引擎与 UI 回归
         working-directory: website
         run: node tests/test-bill-checkup.js
+      - name: 账单体检增量定价回归
+        working-directory: website
+        run: node tests/test-bill-pricing-regression.js
+      - name: 共享 token 核算向量（浏览器引擎）
+        working-directory: website
+        run: node tests/test-shared-token-vectors.js
+      - name: 共享 token 核算向量与 Verovo main 逐字节一致
+        working-directory: website
+        run: diff -u tests/vectors/token-accounting-vectors.json ../Verovo/conformance/vectors/token-accounting-vectors.json
+      - name: 共享 token 核算向量（Verovo CLI 解析器）
+        working-directory: Verovo
+        run: PYTHONPATH=healthcheck python3 -m unittest discover -s healthcheck/tests -p 'test_shared_token_vectors.py'
       # 发布顺序守卫：官网可以先展示已发布的产品新版本，但不能声称尚未发布的版本。
       # 2026-12-17 Family CI 失败正是因为 versions.json 先于产品 Release 更新。
       - name: 官网不得声称尚未发布的产品版本

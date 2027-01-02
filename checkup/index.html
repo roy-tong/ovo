@@ -51,6 +51,21 @@
         </div>
       </section>
 
+      <section class="aud-card" aria-labelledby="vkSurfaceBoundaryTitle">
+        <h2 id="vkSurfaceBoundaryTitle">能力边界：本页浏览器体检、Verovo CLI 解析器与 review/recount 各自核验什么</h2>
+        <div class="aud-table-wrap">
+          <table class="aud-table">
+            <thead><tr><th>核验表面</th><th>读取的证据与计算口径</th><th>价格与结论边界</th></tr></thead>
+            <tbody>
+              <tr><td><strong>本浏览器体检（本页）</strong></td><td>解析 Codex <code>last_token_usage</code> 单轮用量与累计快照（裸 <code>type:"token_count"</code> 或 <code>event_msg</code> 信封），以及 Claude / OpenAI / OTel 用量行。</td><td>仅当输入/输出 token 拆分已知且模型 ID 精确匹配内置价目（或带日期快照后缀）时套用参考单价；缺拆分、未知模型单价或用量冲突一律保持 UNPROVEN。</td></tr>
+              <tr><td><strong>Verovo CLI 运行时日志解析器</strong>（<code>verovo sources</code> / <code>check</code>）</td><td>读取标准 Codex rollout <code>event_msg</code> 中的累计 <code>total_token_usage</code> 快照，要求具备完整 input/output/total 计数。</td><td>不完整或冲突计数标记为 <code>token_invalid</code> / 异常；输出非金融化 token 计数（<code>financialized: false</code>），不折算美元价格。</td></tr>
+              <tr><td><strong><code>verovo review</code> / <code>verovo recount</code></strong></td><td><code>review</code> 核对买方显式验收标准（charges vs delivery，如样例中的 <code>$100</code> 约定）；<code>recount</code> 按合同规则对供应商 CSV 明细行重新计价。</td><td>依赖显式合同条款、费用/交付凭证与供应商账单 CSV，证据类型不同于本页日志字段模式推断。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="aud-sub">跨仓一致性：共享回归向量 <a href="https://github.com/roy-tong/Verovo/blob/main/conformance/vectors/token-accounting-vectors.json">conformance/vectors/token-accounting-vectors.json</a>（<code>roy-tong/Verovo</code>）与本站 <code>tests/vectors/token-accounting-vectors.json</code> 在 CI 中逐字节比对，并分别驱动浏览器引擎与 CLI 解析器测试。</p>
+      </section>
+
       <section id="vkResult" class="aud-hidden" aria-live="polite">
         <div id="vkBanner" class="aud-alert warn"></div>
         <div id="vkKpis" class="aud-kpis"></div>

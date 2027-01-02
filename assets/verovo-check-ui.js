@@ -22,6 +22,11 @@
     var replayTimer = null;
 
     function buildCheckItems(stats) {
+      var missingSplit = stats.findings.missingTokenSplitRows || 0;
+      var usageConflicts = stats.findings.usageConflictRows || 0;
+      var ambiguousRows = stats.findings.ambiguousUsageRows || stats.ambiguousRows || 0;
+      var unprovenWarn = stats.unprovenEvents > 0 || stats.findings.missingUsageSpans > 0 ||
+        stats.findings.unknownModelRows > 0 || missingSplit > 0 || usageConflicts > 0 || ambiguousRows > 0;
       var items = [
         {
           id: "multiblock",
@@ -81,16 +86,16 @@
         },
         {
           id: "unproven",
-          status: (stats.findings.missingUsageSpans > 0 || stats.findings.unknownModelRows > 0) ? "warn" : "ok",
-          label: isEn ? "Missing Usage & Unknown Model Boundary (UNPROVEN)" : "缺失用量与未知单价边界（绝不补零）",
-          summary: stats.unprovenEvents > 0
+          status: unprovenWarn ? "warn" : "ok",
+          label: isEn ? "Missing Usage, Token Split & Unknown Model Boundary (UNPROVEN)" : "缺失用量、Token 拆分与未知单价边界（绝不补零）",
+          summary: unprovenWarn
             ? (isEn
-              ? stats.unprovenEvents + " UNPROVEN rows (missing usage: " + stats.findings.missingUsageSpans + ", unknown rate: " + stats.findings.unknownModelRows + ")"
-              : "保留 " + stats.unprovenEvents + " 行 UNPROVEN（缺失用量 " + stats.findings.missingUsageSpans + " · 未知单价 " + stats.findings.unknownModelRows + "）")
+              ? stats.unprovenEvents + " UNPROVEN rows (missing usage: " + stats.findings.missingUsageSpans + ", missing input/output split: " + missingSplit + ", unknown rate: " + stats.findings.unknownModelRows + ", usage conflicts: " + usageConflicts + (ambiguousRows ? ", ambiguous baseline/conflict rows: " + ambiguousRows : "") + ")"
+              : "保留 " + stats.unprovenEvents + " 行 UNPROVEN（缺失用量 " + stats.findings.missingUsageSpans + " · 缺输入/输出拆分 " + missingSplit + " · 未知单价 " + stats.findings.unknownModelRows + " · 用量冲突 " + usageConflicts + " 行" + (ambiguousRows ? " · 基线/冲突不明行 " + ambiguousRows : "") + "）")
             : (isEn ? "All events have verified usage & pricing rates" : "全部事件用量与单价均已核清"),
           detail: isEn
-            ? "Aborted spans or unrecognized model IDs are never silently coerced to $0.00—Verovo keeps them explicitly UNPROVEN for finance review."
-            : "中断 Span 或未知模型单价绝不静默填成 $0.00，Verovo 严格保留 UNPROVEN 供财务复核。",
+            ? "Aborted spans, rows missing input/output token split, conflicting cumulative/last usage counters, or unrecognized model IDs are never silently coerced to $0.00—Verovo keeps them explicitly UNPROVEN for finance review."
+            : "中断 Span、缺少输入/输出 token 拆分的行、累计与单轮用量冲突或无法精确匹配单价的模型 ID，绝不静默填成 $0.00，Verovo 严格保留 UNPROVEN 供财务复核。",
           fix: isEn ? "Cross-check UNPROVEN rows against provider invoice CSV via `verovo buyer-ledger`." : "使用 `verovo buyer-ledger` 结合厂商官方账单 CSV 复核未证行。"
         }
       ];

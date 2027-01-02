@@ -51,6 +51,21 @@
         </div>
       </section>
 
+      <section class="aud-card" aria-labelledby="vkSurfaceBoundaryTitle">
+        <h2 id="vkSurfaceBoundaryTitle">Capability boundary: what this browser checkup, the Verovo CLI parser, and review/recount each verify</h2>
+        <div class="aud-table-wrap">
+          <table class="aud-table">
+            <thead><tr><th>Surface</th><th>Evidence and accounting basis</th><th>Pricing and verdict boundary</th></tr></thead>
+            <tbody>
+              <tr><td><strong>This browser checkup (this page)</strong></td><td>Parses Codex <code>last_token_usage</code> turns and cumulative snapshots (bare <code>type:"token_count"</code> or <code>event_msg</code> envelopes), plus Claude / OpenAI / OTel usage rows.</td><td>Applies built-in reference model prices only when the input/output token split and an exact or date-snapshot model ID are known. Missing split, unknown model rates, and usage conflicts stay UNPROVEN.</td></tr>
+              <tr><td><strong>Verovo CLI runtime log parser</strong> (<code>verovo sources</code> / <code>check</code>)</td><td>Reads standard Codex rollout <code>event_msg</code> cumulative <code>total_token_usage</code> snapshots with complete input/output/total counters.</td><td>Incomplete or conflicting counters are flagged <code>token_invalid</code> / anomalies; reports non-financialized token counters (<code>financialized: false</code>) without USD repricing.</td></tr>
+              <tr><td><strong><code>verovo review</code> / <code>verovo recount</code></strong></td><td><code>review</code> checks explicit buyer criteria (charges vs delivery, e.g. the <code>$100</code> sample); <code>recount</code> reprices supplier CSV lines against contract rules.</td><td>Relies on explicit contract terms, charge/delivery evidence, and supplier invoice CSVs—different evidence from browser log field patterns.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="aud-sub">Cross-repo consistency: shared regression vectors <a href="https://github.com/roy-tong/Verovo/blob/main/conformance/vectors/token-accounting-vectors.json">conformance/vectors/token-accounting-vectors.json</a> (in <code>roy-tong/Verovo</code>) and <code>tests/vectors/token-accounting-vectors.json</code> (in this repo) are checked byte-identical in CI and run against both the browser engine and the CLI parser.</p>
+      </section>
+
       <section id="vkResult" class="aud-hidden" aria-live="polite">
         <div id="vkBanner" class="aud-alert warn"></div>
         <div id="vkKpis" class="aud-kpis"></div>

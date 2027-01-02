@@ -26,11 +26,18 @@
 
   function matchModel(rawModel) {
     if (!rawModel || typeof rawModel !== "string") return null;
-    var m = rawModel.toLowerCase().trim();
+    var parts = rawModel.toLowerCase().trim().split("/");
+    var seg = (parts[parts.length - 1] || "").trim();
+    if (!seg) return null;
     var keys = Object.keys(PRICING).sort(function (a, b) { return b.length - a.length; });
     for (var i = 0; i < keys.length; i++) {
-      if (m === keys[i] || m.indexOf(keys[i] + "-") === 0 || m.indexOf("/" + keys[i]) !== -1) {
-        return { key: keys[i], rate: PRICING[keys[i]] };
+      var key = keys[i];
+      if (seg === key) return { key: key, rate: PRICING[key] };
+      if (seg.indexOf(key) === 0) {
+        var suffix = seg.slice(key.length);
+        if (/^-\d{8}$/.test(suffix) || /^-\d{4}-\d{2}-\d{2}$/.test(suffix)) {
+          return { key: key, rate: PRICING[key] };
+        }
       }
     }
     return null;
@@ -123,20 +130,35 @@
     return (inT !== null || outT !== null) ? ((inT || 0) + (outT || 0)) : null;
   }
 
+  function lastUsageSignature(lastU) {
+    if (!lastU || typeof lastU !== "object") return null;
+    return stableSerialize({
+      input_tokens: numOrNull(lastU.input_tokens),
+      output_tokens: numOrNull(lastU.output_tokens),
+      cached_input_tokens: numOrNull(lastU.cached_input_tokens !== undefined ? lastU.cached_input_tokens : lastU.cached_tokens)
+    });
+  }
+
   // Supported Codex reconciliation boundary:
   // - Scope: state is kept per input file, or per explicit session_id / thread_id when present
   //   (a shared explicit session id may span files). Separate files never share previous-row state
   //   unless they carry the same explicit session id.
   // - With last_token_usage: count last_token_usage per distinct turn. Consecutive rows in the same
   //   scope dedupe ONLY when both report a finite total_token_usage.total_tokens and that cumulative
-  //   total is unchanged (covers byte-identical info and ignores sibling rate_limits). Equal
-  //   last_token_usage amounts alone, or non-consecutive repeats, never prove a re-emit.
+  //   total is unchanged AND last usage amounts match (ignores sibling rate_limits). Unchanged
+  //   cumulative with differing last usage is a usage conflict: flagged UNPROVEN/ambiguous and never
+  //   added to reconciled tokens or price. Equal last usage alone never proves a re-emit.
   // - Cumulative-only (total_token_usage without last_token_usage): in a single file (or explicit
   //   session id) monotonic sequence, sum deltas from baseline 0 for the first snapshot (100 -> 200 = 200).
-  //   A cumulative drop (cum < previous) starts a new session epoch from reset baseline 0 (never sums
-  //   pre-reset totals). Cumulative-only rows across multiple files without a shared explicit session
-  //   id have ambiguous baseline/order: tokens are kept in reconciledTokens but rows are marked
-  //   UNPROVEN (unprovenEvents, ambiguousUsageRows) rather than treated as verified usage.
+  //   Baseline input/output counters track cumulative input_tokens/output_tokens (including after a
+  //   last_token_usage turn that reported cumulative totals) so mixed turn/snapshot sequences do not
+  //   re-count cumulative input. Price is computed only when both cumulative input and output deltas
+  //   are known and non-negative; otherwise delta tokens stay in reconciledTokens as UNPROVEN with
+  //   missingTokenSplitRows incremented. Negative input/output deltas while total increases are
+  //   treated as usage conflicts. A cumulative drop (cum < previous) starts a new session epoch from
+  //   reset baseline 0 (never sums pre-reset totals). Cumulative-only rows across multiple files
+  //   without a shared explicit session id have ambiguous baseline/order: tokens are kept in
+  //   reconciledTokens but rows are marked UNPROVEN (unprovenEvents, ambiguousUsageRows).
   function analyzeLogs(texts, options) {
     options = options || {};
     var assumedModel = typeof options.assumedModel === "string" ? options.assumedModel.trim() : "";
@@ -172,7 +194,9 @@
         openaiDoubleChargeUsd: 0,
         missingUsageSpans: 0,
         unknownModelRows: 0,
-        ambiguousUsageRows: 0
+        ambiguousUsageRows: 0,
+        missingTokenSplitRows: 0,
+        usageConflictRows: 0
       },
       modelsSeen: {},
       formatsDetected: {}
@@ -258,7 +282,7 @@
         var scopeKey = sid ? ("sid:" + sid) : ("file:" + fileIdx);
         var scope = codexScopes[scopeKey];
         if (!scope) {
-          scope = codexScopes[scopeKey] = { prevCum: null, prevIn: null, prevOut: null, prevInfoSer: null };
+          scope = codexScopes[scopeKey] = { prevCum: null, prevIn: null, prevOut: null, prevLastUsageSig: null };
         }
         var realModel = codexPayload.model || rec.model || "";
         var cModel = realModel || assumedModel;
@@ -275,35 +299,51 @@
             stats.findings.missingUsageSpans++;
             stats.unprovenEvents++;
             if (cumTotal !== null) scope.prevCum = cumTotal;
-            scope.prevInfoSer = null;
+            scope.prevIn = ttu ? numOrNull(ttu.input_tokens) : null;
+            scope.prevOut = ttu ? numOrNull(ttu.output_tokens) : null;
+            scope.prevLastUsageSig = lastUsageSignature(lastU);
             return;
           }
           var lcIn = luIn || 0;
           var lcOut = luOut || 0;
           var lcCached = numOrNull(lastU.cached_input_tokens) || numOrNull(lastU.cached_tokens) || 0;
           var lcTotal = (luIn !== null || luOut !== null) ? (lcIn + lcOut) : luTot;
-          var infoSer = stableSerialize(info, "rate_limits");
-          // Equal token amounts alone never prove a re-emit: only dedupe consecutive
-          // snapshots in the same scope/epoch when finite cumulative total is unchanged
-          // and the re-emitted last usage is not itself a new cumulative advance.
-          var isReemit = (cumTotal !== null && scope.prevCum !== null && cumTotal === scope.prevCum);
+          var lastSig = lastUsageSignature(lastU);
+          // Re-emit requires unchanged cumulative total AND matching last usage amounts.
+          // Unchanged cumulative with conflicting last usage is ambiguous/conflict, never priced.
+          var cumUnchanged = (cumTotal !== null && scope.prevCum !== null && cumTotal === scope.prevCum);
+          var isReemit = cumUnchanged && lastSig !== null && lastSig === scope.prevLastUsageSig;
+          var isConflict = cumUnchanged && !isReemit;
           stats.usageRows++;
-          stats.naiveTokens += lcTotal;
           if (isReemit) {
+            stats.naiveTokens += lcTotal;
             stats.findings.codexReemits++;
             stats.findings.codexExtraTokens += lcTotal;
             if (cMatchModel) {
               stats.naiveCostUsd += (lcIn * cMatchModel.rate.input + lcCached * (cMatchModel.rate.cacheRead || 0) + lcOut * cMatchModel.rate.output) / 1e6;
             }
+            return;
+          }
+          if (isConflict) {
+            stats.naiveTokens += lcTotal;
+            stats.findings.usageConflictRows++;
+            stats.findings.ambiguousUsageRows++;
+            stats.unprovenEvents++;
+            return;
+          }
+          stats.naiveTokens += lcTotal;
+          stats.reconciledEvents++;
+          stats.reconciledTokens += lcTotal;
+          if (luIn === null && luOut === null) {
+            stats.findings.missingTokenSplitRows++;
+            stats.unprovenEvents++;
           } else {
-            stats.reconciledEvents++;
-            stats.reconciledTokens += lcTotal;
             priceCodex(lcIn, lcCached, lcOut, cModel, isAssumedModel);
           }
           if (cumTotal !== null) scope.prevCum = cumTotal;
-          scope.prevIn = null;
-          scope.prevOut = null;
-          scope.prevInfoSer = infoSer;
+          scope.prevIn = ttu ? numOrNull(ttu.input_tokens) : null;
+          scope.prevOut = ttu ? numOrNull(ttu.output_tokens) : null;
+          scope.prevLastUsageSig = lastSig;
           return;
         }
 
@@ -314,27 +354,34 @@
         }
 
         // Cumulative-only mode: sum deltas inside a file/session epoch starting from baseline 0.
-        var snapTotal = cumTotal;
-        var tIn = ttu ? numOrNull(ttu.input_tokens) : null;
-        var tOut = ttu ? numOrNull(ttu.output_tokens) : null;
+        var tIn = numOrNull(ttu.input_tokens);
+        var tOut = numOrNull(ttu.output_tokens);
         var dTotal, dIn, dOut;
-        if (scope.prevCum === null || cumTotal < scope.prevCum) {
-          // First snapshot baseline or session cumulative reset: new epoch from reset baseline.
+        var isFirstOrReset = (scope.prevCum === null || cumTotal < scope.prevCum);
+        if (isFirstOrReset) {
           dTotal = cumTotal;
-          dIn = tIn !== null ? tIn : null;
-          dOut = tOut !== null ? tOut : null;
+          dIn = tIn;
+          dOut = tOut;
         } else {
           dTotal = cumTotal - scope.prevCum;
-          dIn = tIn !== null ? Math.max(0, tIn - (scope.prevIn || 0)) : null;
-          dOut = tOut !== null ? Math.max(0, tOut - (scope.prevOut || 0)) : null;
+          dIn = (tIn !== null && scope.prevIn !== null) ? (tIn - scope.prevIn) : null;
+          dOut = (tOut !== null && scope.prevOut !== null) ? (tOut - scope.prevOut) : null;
         }
+        var negSplitDelta = !isFirstOrReset && dTotal > 0 &&
+          ((dIn !== null && dIn < 0) || (dOut !== null && dOut < 0));
         scope.prevCum = cumTotal;
-        if (tIn !== null) scope.prevIn = tIn;
-        if (tOut !== null) scope.prevOut = tOut;
-        scope.prevInfoSer = stableSerialize(info, "rate_limits");
+        scope.prevIn = tIn;
+        scope.prevOut = tOut;
+        scope.prevLastUsageSig = null;
 
         stats.usageRows++;
-        stats.naiveTokens += snapTotal;
+        stats.naiveTokens += dTotal;
+        if (negSplitDelta) {
+          stats.findings.usageConflictRows++;
+          stats.findings.ambiguousUsageRows++;
+          stats.unprovenEvents++;
+          return;
+        }
         stats.reconciledEvents++;
         stats.reconciledTokens += dTotal;
 
@@ -342,12 +389,16 @@
           // Cross-file cumulative-only without shared session id: ordering/baseline ambiguous.
           stats.findings.ambiguousUsageRows++;
           stats.unprovenEvents++;
+          if (dTotal > 0 && (dIn === null || dOut === null)) stats.findings.missingTokenSplitRows++;
           return;
         }
         if (dTotal > 0) {
-          var effIn = dIn !== null ? dIn : dTotal;
-          var effOut = dOut !== null ? dOut : 0;
-          priceCodex(effIn, 0, effOut, cModel, isAssumedModel);
+          if (dIn === null || dOut === null) {
+            stats.findings.missingTokenSplitRows++;
+            stats.unprovenEvents++;
+          } else {
+            priceCodex(dIn, 0, dOut, cModel, isAssumedModel);
+          }
         }
         return;
       }
@@ -457,6 +508,8 @@
     stats.unknownModelRows = stats.findings.unknownModelRows;
     stats.codexReemits = stats.findings.codexReemits;
     stats.ambiguousRows = stats.findings.ambiguousUsageRows;
+    stats.missingTokenSplitRows = stats.findings.missingTokenSplitRows;
+    stats.usageConflictRows = stats.findings.usageConflictRows;
 
     stats.inflationRatio = stats.reconciledTokens > 0
       ? (stats.naiveTokens / stats.reconciledTokens) : 1.0;
@@ -695,6 +748,8 @@
     if (stats.findings.missingUsageSpans > 0) score -= 14;
     if (stats.findings.unknownModelRows > 0) score -= 8;
     if (stats.findings.ambiguousUsageRows > 0) score -= Math.min(20, stats.findings.ambiguousUsageRows * 5);
+    if (stats.findings.missingTokenSplitRows > 0) score -= Math.min(20, stats.findings.missingTokenSplitRows * 6);
+    if (stats.findings.usageConflictRows > 0) score -= Math.min(24, stats.findings.usageConflictRows * 10);
     return Math.max(0, score);
   }
 
@@ -715,12 +770,17 @@
         ? "Insufficient usage data — Unable to verify (NO_USAGE / EMPTY): parsed " + stats.rowsTotal + " rows, recognized 0 usable usage records" + (stats.parseErrors ? " (" + stats.parseErrors + " parse errors)" : "") + ". No score or billing finding is issued."
         : "无法核验（NO_USAGE / EMPTY）：解析了 " + stats.rowsTotal + " 行记录，仅识别出 0 行有效用量记录" + (stats.parseErrors ? "（" + stats.parseErrors + " 行解析失败）" : "") + "。不生成通过评分或计费结论。";
       scoreNote = isEn ? ("Parsed " + stats.rowsTotal + " · usable usage 0") : ("解析 " + stats.rowsTotal + " 行 · 有效用量 0 行");
-    } else if (verdict === "PARTIAL_UNPROVEN" || stats.unprovenEvents > 0) {
+    } else if (verdict === "PARTIAL_UNPROVEN" || stats.unprovenEvents > 0 || stats.findings.usageConflictRows > 0 || stats.findings.ambiguousUsageRows > 0) {
       bannerClass = "warn";
+      var unknownRateN = stats.findings.unknownModelRows || 0;
+      var missingSplitN = stats.findings.missingTokenSplitRows || 0;
+      var missingAllN = (stats.findings.missingUsageSpans || 0) + missingSplitN;
+      var conflictN = stats.findings.usageConflictRows || 0;
+      var ambiguousN = stats.findings.ambiguousUsageRows || 0;
       bannerText = isEn
-        ? "UNPROVEN items — price or usage not fully verified: " + stats.unprovenEvents + " UNPROVEN rows (unknown model price: " + stats.findings.unknownModelRows + ", missing usage: " + stats.findings.missingUsageSpans + (stats.findings.ambiguousUsageRows ? ", ambiguous baseline/order: " + stats.findings.ambiguousUsageRows : "") + ")" +
+        ? "UNPROVEN items — price or usage not fully verified: " + stats.unprovenEvents + " UNPROVEN rows (unknown model price: " + unknownRateN + ", missing usage/token split: " + missingAllN + ", usage conflicts: " + conflictN + (ambiguousN ? ", ambiguous baseline/order rows: " + ambiguousN : "") + ")" +
           (stats.triggeredClasses > 0 ? "; also detected " + stats.triggeredClasses + " log trap class(es)." : ". Review these items before drawing any billing conclusion.")
-        : "存在未证实项（UNPROVEN）——价格或用量未完全核实：" + stats.unprovenEvents + " 行 UNPROVEN（未知模型单价 " + stats.findings.unknownModelRows + "、缺失用量 " + stats.findings.missingUsageSpans + (stats.findings.ambiguousUsageRows ? "、基线/顺序不明 " + stats.findings.ambiguousUsageRows : "") + "）" +
+        : "存在未证实项（UNPROVEN）——价格或用量未完全核实：" + stats.unprovenEvents + " 行 UNPROVEN（未知模型单价 " + unknownRateN + "、缺失用量或 token 拆分 " + missingAllN + "、用量冲突 " + conflictN + " 行" + (ambiguousN ? "、基线/顺序不明 " + ambiguousN + " 行" : "") + "）" +
           (stats.triggeredClasses > 0 ? "，另检出 " + stats.triggeredClasses + " 类日志风险" : "。核实前不能得出账单结论");
       scoreNote = isEn ? "Reference score only · UNPROVEN present" : "仅供参考 · 含未证实项，不作通过判断";
     } else if (verdict === "HAZARDS_FOUND") {
@@ -809,6 +869,7 @@
 
   root.VerovoBillCheckup = {
     analyzeLogs: analyzeLogs,
+    matchModel: matchModel,
     drawShareCard: drawShareCard,
     buildShareText: buildShareText,
     computeHygieneScore: computeHygieneScore,
