@@ -770,13 +770,16 @@
     }
     var score = vm.score;
     var hasFindings = (dupes + caches) > 0;
+    var hasUnproven = stats.unprovenEvents > 0;
     if (isZh) {
       var headZh = hasFindings
         ? "我们在本地用零上传工具对本周期 AI Coding / Agent 日志模式进行了复算（日志模式参考分 " + score + "/100，仅反映日志重复与字段模式，非账单核验通过或付款结论）。"
-        : "我们在本地用零上传工具整理了本周期 AI Coding / Agent 日志（日志模式参考分 " + score + "/100，未直接确认多收费）。部分行存在未证实项，需结合贵方明细核对。";
+        : (hasUnproven
+          ? "我们在本地用零上传工具整理了本周期 AI Coding / Agent 日志（日志模式参考分 " + score + "/100，未直接确认多收费）。部分行存在未证实项，需结合贵方明细核对。"
+          : "我们在本地用零上传工具整理了本周期 AI Coding / Agent 日志（日志模式参考分 " + score + "/100，未检出已知日志计费模式陷阱，非账单核验通过或付款结论）。");
       return {
         neutralOnly: false,
-        subject: "AI 用量明细与账单核对申请（本地日志参考 " + (hasFindings ? "检出待核对模式" : "含未证实项") + " · 倍率 " + stats.inflationRatio.toFixed(2) + "x）",
+        subject: "AI 用量明细与账单核对申请（本地日志参考 " + (hasFindings ? "检出待核对模式" : (hasUnproven ? "含未证实项" : "仅日志模式核对")) + " · 倍率 " + stats.inflationRatio.toFixed(2) + "x）",
         body: "你好，\n\n" + headZh + "\n" +
           "- 朴素累加 vs 本地去重倍率：" + stats.inflationRatio.toFixed(2) + "x（" + fmtInt(stats.naiveTokens) + " → " + fmtInt(stats.reconciledTokens) + " tokens）\n" +
           "- 重复多块/连续相同累计重发行：" + dupes + " 行\n" +
@@ -788,10 +791,12 @@
     }
     var headEn = hasFindings
       ? "We ran a local zero-upload check on this period's AI coding / agent log patterns (log-pattern reference score " + score + "/100; this reflects log patterns only and is neither invoice approval nor proof of overcharge)."
-      : "We ran a local zero-upload pass over this period's AI coding / agent logs (log-pattern reference score " + score + "/100; no overcharge is asserted). Some rows remain unproven and need itemized detail.";
+      : (hasUnproven
+        ? "We ran a local zero-upload pass over this period's AI coding / agent logs (log-pattern reference score " + score + "/100; no overcharge is asserted). Some rows remain unproven and need itemized detail."
+        : "We ran a local zero-upload pass over this period's AI coding / agent logs (log-pattern reference score " + score + "/100; no known log accounting traps detected — not invoice approval).");
     return {
       neutralOnly: false,
-      subject: "AI usage itemization & reconciliation request (local log reference: " + (hasFindings ? "patterns to review" : "unproven rows") + ", " + stats.inflationRatio.toFixed(2) + "x)",
+      subject: "AI usage itemization & reconciliation request (local log reference: " + (hasFindings ? "patterns to review" : (hasUnproven ? "unproven rows" : "log patterns only")) + ", " + stats.inflationRatio.toFixed(2) + "x)",
       body: "Hi team,\n\n" + headEn + "\n" +
         "- Naive vs locally deduplicated ratio: " + stats.inflationRatio.toFixed(2) + "x (" + fmtInt(stats.naiveTokens) + " -> " + fmtInt(stats.reconciledTokens) + " tokens)\n" +
         "- Multi-block / unchanged-cumulative re-emit rows: " + dupes + "\n" +
