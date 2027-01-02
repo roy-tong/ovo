@@ -190,8 +190,21 @@ test("explicit shared session_id across two files allows ordered cumulative-only
   var f2 = codexRow({ model: "gpt-5", cum: 200, sessionId: "sess-1" });
   var stats = engine.analyzeLogs([f1, f2]);
   assert.strictEqual(stats.reconciledTokens, 200);
-  assert.strictEqual(stats.unprovenEvents, 0);
+  // Intentional rule update: cumulative-only rows with total_tokens but no input/output split keep
+  // their reconciled delta tokens (200) and shared-session ordering, but stay UNPROVEN instead of
+  // guessing an all-input price. Split-bearing snapshots below remain fully verified.
+  assert.strictEqual(stats.missingTokenSplitRows, 2);
+  assert.strictEqual(stats.unprovenEvents, 2);
+  assert.strictEqual(stats.pricedEvents, 0);
   assert.strictEqual(stats.ambiguousRows, 0);
+
+  var g1 = codexRow({ model: "gpt-5", cum: 100, ttuIn: 90, ttuOut: 10, sessionId: "sess-2" });
+  var g2 = codexRow({ model: "gpt-5", cum: 200, ttuIn: 180, ttuOut: 20, sessionId: "sess-2" });
+  var splitStats = engine.analyzeLogs([g1, g2]);
+  assert.strictEqual(splitStats.reconciledTokens, 200);
+  assert.strictEqual(splitStats.unprovenEvents, 0);
+  assert.strictEqual(splitStats.pricedEvents, 2);
+  assert.strictEqual(splitStats.ambiguousRows, 0);
 });
 
 // d) missing model on Codex, Claude, OTel keeps tokens and stays UNPROVEN
