@@ -131,7 +131,7 @@
         "local task and billing registry resolution"
       ],
       "installation": {
-        "stable": "pipx install verovo==2.3.0"
+        "stable": "pipx install verovo==2.3.1"
       },
       "prerequisites": [
         "accessible local agent logs or supplier records",
